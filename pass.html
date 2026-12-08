@@ -80,36 +80,84 @@
 .rv .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--text-2)}
 .tag{font-size:13px;font-weight:700;color:var(--primary-dark);background:var(--primary-soft);border-radius:999px;padding:6px 12px}
 
+/* ===== 모바일 전용 요소 (PC에서는 숨김) ===== */
+.mo-only{display:none}
+
 /* ===== 반응형 ===== */
 @media (max-width:1100px){
   .pass-grid{grid-template-columns:1fr}
   .side{position:static}
 }
+/* ===== 모바일 (시안 mo시험합격 기준) ===== */
 @media (max-width:768px){
-  .pass-hero{padding:36px 0 56px}
-  .pass-title{font-size:28px;margin:6px 0 28px}
-  .course{display:grid;grid-template-columns:84px 1fr;padding:18px;gap:14px}
-  .course img{width:84px;height:56px}
-  .course .meta{gap:4px 10px;font-size:12px;margin-bottom:6px}
-  .course h4{font-size:18px}
-  .course .date{grid-column:1/-1;margin-left:0;text-align:left;width:100%;display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
-  .course .date small{margin:0}
-  .course .date b{font-size:16px}
-  .steps{padding:18px;gap:6px}
-  .steps > b{width:100%;margin-bottom:6px}
-  .step{font-size:13px;gap:5px}
-  .step i{width:20px;height:20px;font-size:11px}
-  .step.on{padding:4px 10px 4px 4px}
-  .steps .arrow{font-size:11px}
-  .steps .note{margin-left:0;width:100%}
-  .deadline{flex-wrap:wrap;padding:18px}
-  .deadline .note{margin-left:0;width:100%;font-size:13px}
-  .sec{padding:64px 0}
-  .sec-title{font-size:26px}
-  .checks{gap:12px;flex-direction:column;align-items:flex-start}
-  .checks small{border:0;padding:0}
-  .cert-grid,.rv-grid{grid-template-columns:1fr}
-  .reviews .sub{flex-direction:column;align-items:flex-start;gap:16px}
+  .pc-only{display:none !important}
+  .mo-only{display:block}
+  body{padding-bottom:84px}
+
+  .pass-hero{padding:32px 0 44px}
+  .pass-title{font-size:28px;margin:12px 0 12px}
+  .lead{font-size:15px;line-height:1.65;color:var(--text-2);margin-bottom:30px}
+  .row-head{margin-bottom:12px}
+  .row-head h3{font-size:18px}
+
+  .course{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:14px;border-radius:18px;border:0;box-shadow:0 2px 10px rgba(20,40,90,.04)}
+  .course img{width:118px;height:84px;border-radius:10px}
+  .course .meta{font-size:12px;margin-bottom:6px}
+  .course .meta img{width:15px;height:15px}
+  .course h4{font-size:18px;margin-bottom:8px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12px}
+  .kv dt{color:var(--text-3)}
+  .kv dd{font-weight:700;color:var(--text-2);font-size:13px}
+  .course .score{grid-column:1/-1;position:relative;display:flex;align-items:center;justify-content:center;height:46px;margin-top:14px;border:1.5px solid var(--text);border-radius:10px;font-size:15px;font-weight:700}
+  .course .score::before{content:"";position:absolute;left:-1px;right:-1px;top:-15px;border-top:1px solid var(--line)}
+
+  .deadline{display:grid;grid-template-columns:auto 1fr auto;gap:0 14px;align-items:center;padding:18px;margin-top:14px;background:#f2f4f8;border:1px solid #e3e6ec;border-radius:16px}
+  .deadline .ico{width:40px;height:40px;color:var(--text)}
+  .deadline small{font-size:13px;font-weight:500;color:var(--text-2);margin-bottom:2px}
+  .deadline .d{font-size:22px;color:var(--text)}
+  .deadline .d em{display:none}
+  .dl-date{text-align:right;font-size:14px;line-height:1.5}
+  .dl-date b{display:block}
+  .deadline .note{grid-column:1/-1;margin:14px 0 0;padding-top:14px;border-top:1px solid #dfe2e8;font-size:13px;line-height:1.6;color:var(--text-2)}
+
+  .mo-steps{margin-top:22px}
+  .mo-steps .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .mo-steps h3{font-size:18px;font-weight:700}
+  .mo-steps .head span{font-size:12px;color:var(--text-2)}
+  .mo-steps ol{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;padding:16px 8px 14px;border:0;border-radius:16px}
+  .mo-steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text-2)}
+  .mo-steps li i{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;border:1px solid #d6dae2;background:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--text-2)}
+  .mo-steps li + li::before{content:"";position:absolute;top:14px;right:50%;width:100%;border-top:1.5px solid #e1e4ea}
+  .mo-steps li.on{color:#5b8ff0}
+  .mo-steps li.on i{background:var(--primary);border-color:var(--primary);color:#fff}
+  .ask{display:flex;align-items:center;gap:6px;margin-top:16px;font-size:13px;color:var(--text-2)}
+  .ask i{width:16px;height:16px;border-radius:50%;background:#8a909b;color:#fff;font-style:normal;font-size:10px;font-weight:800;display:grid;place-items:center}
+  .ask a{border:1px solid #d6dae2;background:#fff;border-radius:999px;padding:4px 10px;font-weight:700;color:var(--text)}
+
+  .sec{padding:40px 0 48px}
+  .sec-label{font-size:13px}
+  .sec-title{font-size:25px;line-height:1.4;margin:12px 0 18px}
+  .checks{gap:10px;flex-direction:column;align-items:flex-start;font-size:14px;margin-bottom:26px}
+  .checks small{border:0;padding:0;margin-top:4px;color:var(--text-2)}
+  .cert-grid{grid-template-columns:1fr;gap:12px}
+  .cert{aspect-ratio:4/2.7}
+
+  .reviews{background:#0c1a36}
+  .reviews .sec-title{font-size:25px}
+  .reviews .sub{margin-bottom:22px;font-size:14px;line-height:1.6}
+  .rv-grid{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .rv-grid::-webkit-scrollbar{display:none}
+  .rv{flex:0 0 100%;scroll-snap-align:start}
+  .rv h4{font-size:16px;margin:10px 0 16px}
+  .rv .body{padding:16px 18px}
+  .rv .tag::before{content:"✓ "}
+  .rv-nav{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:22px}
+  .rv-nav button{width:46px;height:46px;border-radius:50%;border:1px solid #2c3a57;background:#13233f;color:#fff;font-size:20px}
+  .rv-nav span{border:1px solid #2c3a57;background:#13233f;border-radius:999px;padding:12px 18px;font-size:15px;color:#8d99ae}
+  .rv-nav b{color:#fff}
+
+  .mo-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  .mo-cta a{display:flex;align-items:center;justify-content:center;height:56px;border-radius:12px;background:var(--primary);color:#fff;font-size:17px;font-weight:700}
 }
 </style>
 </head>
@@ -124,10 +172,11 @@
       <div>
         <p class="sec-label">시험 합격 확인</p>
         <h1 class="pass-title">축하합니다, <span data-f="name"></span>님</h1>
+        <p class="mo-only lead">시험에 최종 합격하셨습니다.<br>이제 자격증 발급을 신청하실 수 있습니다.</p>
 
         <div class="row-head">
           <h3>합격 정보</h3>
-          <span class="chip-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>합격 판정 완료</span>
+          <span class="chip-done pc-only"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>합격 판정 완료</span>
         </div>
 
         <div class="card course">
@@ -135,14 +184,16 @@
           <div>
             <div class="meta">
               <span class="gov"><img src="assets/gov.png" alt=""><span data-f="ministry"></span></span>
-              <span>🛡 정식 등록번호 <span data-f="regNo"></span></span>
+              <span class="pc-only">🛡 정식 등록번호 <span data-f="regNo"></span></span>
             </div>
-            <h4><span data-f="course"></span> <span class="badge-pass">최종 합격</span></h4>
+            <h4><span data-f="course"></span> <span class="badge-pass pc-only">최종 합격</span></h4>
+            <dl class="mo-only kv"><dt>정식 등록번호</dt><dd data-f="regNo"></dd><dt>응시일</dt><dd data-f="examDate"></dd></dl>
           </div>
-          <div class="date"><small>응시일</small><b data-f="examDate"></b></div>
+          <div class="date pc-only"><small>응시일</small><b data-f="examDate"></b></div>
+          <a class="mo-only score" href="#">합격 성적 확인 ›</a>
         </div>
 
-        <div class="card steps">
+        <div class="card steps pc-only">
           <b>발급 절차</b>
           <span class="step on"><i>1</i>발급 신청</span><span class="arrow">›</span>
           <span class="step"><i>2</i>결제</span><span class="arrow">›</span>
@@ -157,11 +208,21 @@
             <small>발급 신청 기한</small>
             <span class="d" data-f="dday"></span>
           </div>
+          <div class="mo-only dl-date"><b data-f="deadline"></b><b>까지 신청</b></div>
           <span class="note">발급기간 경과 시 해당 학습 내용이 자동으로 초기화가 됩니다.</span>
+        </div>
+
+        <!-- 모바일 전용: 발급 절차 단계 표시 -->
+        <div class="mo-only mo-steps">
+          <div class="head"><h3>발급 절차</h3><span>총 4단계 · 신청부터 배송까지</span></div>
+          <ol class="card">
+            <li class="on"><i>1</i>발급 신청</li><li><i>2</i>결제</li><li><i>3</i>제작</li><li><i>4</i>배송</li>
+          </ol>
+          <p class="ask"><i>i</i>발급 관련 문의 <a href="tel:1600-6735">1600-6735</a> (평일 9시~18시)</p>
         </div>
       </div>
 
-      <aside class="side">
+      <aside class="side pc-only">
         <div class="card">
           <h3>자격증 발급 신청</h3>
           <p>시험에 최종 합격하셨습니다.<br>이제 자격증 발급을 신청하실 수 있습니다.</p>
@@ -176,7 +237,8 @@
   <section class="sec" id="cert">
     <div class="wrap">
       <p class="sec-label">자격증 발급 및 취득 안내</p>
-      <h2 class="sec-title">믿을 수 있는 정식 등록 자격증,<br>상장형과 카드형으로 동시에 발급됩니다</h2>
+      <h2 class="sec-title pc-only">믿을 수 있는 정식 등록 자격증,<br>상장형과 카드형으로 동시에 발급됩니다</h2>
+      <h2 class="sec-title mo-only">믿을 수 있는 정식 등록 자격증<br>상장형·카드형 동시 발급</h2>
       <div class="checks">
         <span>한국직업능력연구원 정식등록 자격증</span>
         <span>공식 협회 발급번호 부여</span>
@@ -195,15 +257,19 @@
     <div class="wrap">
       <p class="sec-label">취업 후기</p>
       <h2 class="sec-title">자격증을 발급받고<br>이렇게 활용했습니다</h2>
-      <div class="sub"><span>먼저 발급받으신 분들이 자격증을 어디에, 어떻게 쓰셨는지 확인해 보세요.</span><a class="more" href="#">합격후기 전체보기 <i>›</i></a></div>
-      <div class="rv-grid">
+      <div class="sub"><span>먼저 발급받으신 분들이 자격증을 어디에, 어떻게 쓰셨는지 확인해 보세요.</span><a class="more pc-only" href="#">합격후기 전체보기 <i>›</i></a></div>
+      <div class="rv-grid" id="rvGrid">
         <article class="rv"><a class="thumb" href="#"><img src="assets/review1.jpg" alt=""></a><div class="body"><p class="who">최○은 · 병원동행매니저</p><h4>병원동행매니저 자격증으로 시작된 인생 2막</h4><div class="foot"><span class="tag">취업 성공</span><span>종합병원 동행서비스 · 취득 후 3주</span></div></div></article>
         <article class="rv"><a class="thumb" href="#"><img src="assets/review2.jpg" alt=""></a><div class="body"><p class="who">장○연 · 병원코디네이터</p><h4>"20대 사회 초년생 자격증 덕에 취직했어요!"</h4><div class="foot"><span class="tag">취업 성공</span><span>피부과의원 · 취득 후 1개월</span></div></div></article>
         <article class="rv"><a class="thumb" href="#"><img src="assets/review3.jpg" alt=""></a><div class="body"><p class="who">한○진 · 커피바리스타전문가</p><h4>"자격증 취득 세 달만에 카페 매니저가 됐어요"</h4><div class="foot"><span class="tag">창업·부업</span><span>개인 카페 · 취득 후 3개월</span></div></div></article>
       </div>
+      <div class="mo-only rv-nav"><button type="button" data-dir="-1" aria-label="이전">‹</button><span><b id="rvNow">01</b> / 03</span><button type="button" data-dir="1" aria-label="다음">›</button></div>
     </div>
   </section>
 </main>
+
+<!-- 모바일 전용: 화면 아래 고정 발급 버튼 -->
+<div class="mo-only mo-cta"><a href="issue.html">자격증 발급 신청하기</a></div>
 
 <div id="footer"></div>
 
@@ -224,6 +290,16 @@ document.querySelectorAll('[data-f]').forEach(el => {
   const k = el.dataset.f;
   el.innerHTML = k === 'dday' ? `${PASS.dday}<em>${PASS.deadline}까지 신청</em>` : PASS[k];
 });
+
+/* 모바일 후기 슬라이드 (01 / 03) */
+const rvGrid = document.getElementById('rvGrid');
+const rvNow = document.getElementById('rvNow');
+const rvIndex = () => Math.round(rvGrid.scrollLeft / rvGrid.clientWidth);
+rvGrid.addEventListener('scroll', () => { rvNow.textContent = String(rvIndex() + 1).padStart(2, '0'); });
+document.querySelectorAll('.rv-nav button').forEach(b => b.addEventListener('click', () => {
+  const n = Math.max(0, Math.min(2, rvIndex() + Number(b.dataset.dir)));
+  rvGrid.scrollTo({ left: n * rvGrid.clientWidth, behavior: 'smooth' });
+}));
 document.querySelectorAll('[data-src]').forEach(el => el.src = PASS[el.dataset.src]);
 </script>
 </body>

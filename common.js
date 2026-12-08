@@ -3,12 +3,19 @@ const USER_NAME = '홍길동';
 const LOGO = 'https://korea-kca.com/StreamLine/theme/korea-kca/img/kca_logo_pc.webp';
 
 document.getElementById('header').outerHTML = `
+<div class="appbar" id="appbar">
+  <p><b><em>무료 수강권</em> 100% 발급!</b><small>앱설치 즉시!</small></p>
+  <img src="assets/app_char.png" alt="">
+  <a class="open" href="#">앱열기</a>
+  <button type="button" class="close" aria-label="닫기" onclick="document.getElementById('appbar').remove()">✕</button>
+</div>
 <div class="topbanner"><div class="wrap">
   <div class="chips"><a href="#">AI 교육</a><a href="#">시니어 교육</a><a href="#">글로벌 교육</a></div>
   <a class="proof" href="#">근거보기</a>
   <h2><em>144만</em> 회원의 선택, 한국자격증협회!</h2>
 </div></div>
 <header class="gnb"><div class="wrap">
+  <button class="hamburger" aria-label="메뉴" onclick="this.closest('.gnb').classList.toggle('open')">☰</button>
   <a class="logo" href="#"><img src="${LOGO}" alt=""><span><b>한국자격증협회</b><small>KOREA CERTIFICATION ASSOCIATION</small></span></a>
   <a class="allmenu" href="#">⠿ 전체 교육과정</a>
   <nav class="menu">
@@ -24,11 +31,16 @@ document.getElementById('header').outerHTML = `
     <span class="user"><i>${USER_NAME[0]}</i>${USER_NAME} 님 ⌄</span>
     <a class="myclass" href="#">▣ 나의 강의실</a>
   </div>
-  <button class="hamburger" aria-label="메뉴" onclick="this.closest('.gnb').classList.toggle('open')">☰</button>
+  <a class="mo-myclass" href="#">나의 강의실</a>
 </div></header>`;
 
 document.getElementById('footer').outerHTML = `
+<a class="mo-blog" href="#"><img src="assets/blog_icon.png" alt="">공식 블로그 바로가기</a>
 <footer class="footer">
+  <div class="mo-foot">
+    <button type="button" onclick="this.closest('.footer').classList.toggle('expand')"><img src="${LOGO}" alt=""><span><b>한국자격증협회</b><small>KOREA CERTIFICATION ASSOCIATION</small></span><i>⌄</i></button>
+    <p>Copyright ⓒ 2026 Korea Certification Association ON<br>PROMOTION OF PRIVATE CERTIFICATION<br>All Rights Reserved</p>
+  </div>
   <div class="wrap">
     <div class="top">
       <a class="logo" href="#"><img src="${LOGO}" alt=""><span><b>한국자격증협회</b><small>KOREA CERTIFICATION ASSOCIATION</small></span></a>

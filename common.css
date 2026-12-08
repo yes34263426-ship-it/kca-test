@@ -46,7 +46,8 @@ ul{list-style:none}
 .user{display:inline-flex;align-items:center;gap:8px;background:#f2f4f7;border-radius:999px;padding:6px 14px 6px 6px;font-size:14px;font-weight:600}
 .user i{width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px}
 .myclass{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:10px;padding:13px 18px;font-size:15px;font-weight:700}
-.hamburger{display:none;margin-left:auto;font-size:26px;background:none;border:0}
+.hamburger{display:none;font-size:26px;background:none;border:0;color:var(--text)}
+.appbar,.mo-myclass,.mo-blog,.mo-foot{display:none}
 
 /* 푸터 */
 .footer{background:#f8f9fb;border-top:1px solid var(--line);padding:56px 0 0;font-size:13px;color:var(--text-2)}
@@ -74,19 +75,47 @@ ul{list-style:none}
 @media (max-width:1024px){
   .menu,.gnb .right{display:none}
   .hamburger{display:block}
-  .gnb.open .menu{display:flex;flex-direction:column;align-items:flex-start;position:absolute;left:0;right:0;top:76px;background:#fff;padding:20px 32px;border-bottom:1px solid var(--line);gap:18px}
+  .gnb .wrap{position:relative}
+  .gnb.open .menu{display:flex;flex-direction:column;align-items:flex-start;position:absolute;left:0;right:0;top:100%;background:#fff;padding:20px 32px;border-bottom:1px solid var(--line);gap:18px}
 }
+/* ===== 모바일 (시안 mo시험합격 기준) ===== */
 @media (max-width:768px){
   .wrap{padding:0 20px}
-  .topbanner .wrap{height:64px}
-  .topbanner .chips,.topbanner .proof{display:none}
-  .topbanner h2{font-size:19px;margin:0}
-  .gnb .wrap{height:60px}
-  .gnb.open .menu{top:60px;padding:16px 20px}
-  .logo img{width:32px;height:32px}
-  .logo b{font-size:17px}
-  .footer .cols{gap:28px}
+  .topbanner{display:none}
+  .test-ribbon{bottom:84px;font-size:10px;padding:3px 8px;opacity:.9}
+
+  .appbar{display:flex;align-items:center;gap:6px;height:50px;padding:0 12px 0 16px;background:#141d5e;color:#fff;overflow:hidden}
+  .appbar p{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+  .appbar b{font-size:13px;font-weight:800;letter-spacing:-.03em}
+  .appbar b em{font-style:normal;color:#b8f05a}
+  .appbar small{font-size:10px;font-weight:700;opacity:.9}
+  .appbar img{height:50px;width:auto;margin-left:2px}
+  .appbar .open{margin-left:auto;background:#fff;color:#1b2447;border-radius:6px;padding:6px 11px;font-size:12px;font-weight:700}
+  .appbar .close{width:24px;height:24px;border-radius:50%;border:0;background:#d7deee;color:#1f3a8a;font-size:11px;font-weight:800;margin-left:6px}
+
+  .gnb .wrap{height:64px;display:grid;grid-template-columns:44px 1fr auto;gap:8px}
+  .hamburger{justify-self:start}
+  .logo{justify-self:center}
+  .logo img{width:36px;height:36px}
+  .logo b{font-size:19px}
+  .mo-myclass{display:block;font-size:13px;font-weight:700}
+  .gnb.open .menu{padding:16px 20px}
+
+  .mo-blog{display:flex;align-items:center;justify-content:center;gap:8px;background:#f1f2f4;padding:16px;font-size:14px;font-weight:600}
+  .mo-blog img{width:24px;height:24px}
+  .footer{background:#fff;border-top:0;padding:24px 0 20px;text-align:center}
+  .mo-foot{display:block}
+  .mo-foot button{display:inline-flex;align-items:center;gap:8px;background:none;border:0;font:inherit;color:var(--text);text-align:left}
+  .mo-foot button img{width:30px;height:30px}
+  .mo-foot b{display:block;font-size:17px;font-weight:800;line-height:1}
+  .mo-foot small{display:block;font-size:6px;letter-spacing:.04em;margin-top:3px}
+  .mo-foot i{font-style:normal;color:var(--text-3);margin-left:4px}
+  .mo-foot p{margin-top:12px;font-size:12px;line-height:1.6;color:#a4a9b3}
+  .footer > .wrap,.footer > .awards{display:none}
+  .footer.expand > .wrap{display:block;text-align:left;margin-top:24px}
+  .footer.expand .top > .logo{display:none}
+  .footer .cols{gap:24px}
   .footer .info span{display:block}
   .footer .info span+span::before{display:none}
-  .awards .wrap{display:grid;grid-template-columns:1fr 1fr}
+  .footer .copy{display:none}
 }
