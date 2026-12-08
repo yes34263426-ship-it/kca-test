@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>[테스트] 시험 합격 확인 | 한국자격증협회</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="common.css">
+<style>
+/* ===== 이 페이지 전용 ===== */
+.pass-hero{background:var(--bg-soft);padding:72px 0 96px}
+.pass-grid{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start}
+.pass-title{font-size:42px;font-weight:800;letter-spacing:-.02em;margin:10px 0 44px}
+.row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.row-head h3{font-size:17px;font-weight:700}
+.chip-done{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text-2);background:#fff;border:1px solid var(--line-blue);border-radius:999px;padding:7px 14px}
+.chip-done svg{color:var(--primary)}
+.card{background:#fff;border-radius:16px;border:1px solid var(--line)}
+.course{display:flex;align-items:center;gap:24px;padding:24px 28px}
+.course img{width:144px;height:96px;object-fit:cover;border-radius:10px;flex:none}
+.course .meta{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--text-2);margin-bottom:10px;flex-wrap:wrap}
+.course .meta span{display:inline-flex;align-items:center;gap:6px}
+.course .meta .gov{font-weight:600;color:var(--text)}
+.course .meta img{width:18px;height:18px;border-radius:50%}
+.course h4{font-size:22px;font-weight:700;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.badge-pass{font-size:13px;font-weight:700;color:var(--primary-dark);background:var(--primary-soft);border:1px solid var(--line-blue);border-radius:999px;padding:4px 10px}
+.course .date{margin-left:auto;text-align:right;flex:none}
+.course .date small{display:block;font-size:14px;color:var(--text-3);margin-bottom:8px}
+.course .date b{font-size:19px;font-weight:700}
+.steps{display:flex;align-items:center;gap:18px;padding:22px 28px;margin-top:14px;flex-wrap:wrap}
+.steps > b{font-size:15px;margin-right:4px}
+.step{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text-2)}
+.step i{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:inline-grid;place-items:center;font-style:normal;font-size:12px}
+.step.on{background:var(--primary-soft);border:1px solid var(--line-blue);border-radius:999px;padding:6px 14px 6px 6px;color:var(--primary-dark)}
+.step.on i{background:var(--primary);border-color:var(--primary);color:#fff}
+.steps .arrow{color:var(--text-3);font-size:13px}
+.steps .note{margin-left:auto;font-size:13px;color:var(--text-3)}
+.deadline{display:flex;align-items:center;gap:20px;padding:22px 28px;margin-top:14px;background:#eef3fe;border:1px solid var(--line-blue);border-radius:16px}
+.deadline .ico{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--primary-dark);flex:none}
+.deadline small{display:block;font-size:13px;font-weight:700;color:var(--primary);margin-bottom:4px}
+.deadline .d{font-size:24px;font-weight:800;color:var(--primary-dark)}
+.deadline .d em{font-style:normal;font-size:15px;font-weight:700;color:var(--text);margin-left:8px}
+.deadline .note{margin-left:auto;font-size:14px;color:var(--text-2)}
+.side{position:sticky;top:96px}
+.side .card{padding:28px 24px}
+.side h3{font-size:19px;font-weight:700;margin-bottom:12px}
+.side p{font-size:14px;color:var(--text-2);line-height:1.7;margin-bottom:24px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border-radius:12px;font-size:16px;font-weight:700}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-line{border:1px solid var(--text);background:#fff;margin-top:12px}
+.side .links{display:flex;justify-content:center;gap:28px;margin-top:22px;font-size:14px;font-weight:600;color:var(--text-2)}
+.side .links a::after{content:" ⌄";font-size:12px}
+
+.sec{padding:110px 0}
+.sec-label{font-size:14px;font-weight:700;color:var(--primary)}
+.sec-title{font-size:40px;font-weight:800;line-height:1.35;letter-spacing:-.02em;margin:14px 0 28px}
+.checks{display:flex;align-items:center;gap:28px;flex-wrap:wrap;font-size:15px;color:var(--text-2);margin-bottom:44px}
+.checks span{display:inline-flex;align-items:center;gap:10px}
+.checks span::before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:inline-grid;place-items:center;font-size:12px;font-weight:800}
+.checks small{color:var(--text-3);font-size:13px;padding-left:24px;border-left:1px solid var(--line)}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cert{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/2}
+.cert img{width:100%;height:100%;object-fit:cover}
+.cert b{position:absolute;right:22px;bottom:20px;color:#fff;font-size:19px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+
+.reviews{background:#1b2230;color:#fff}
+.reviews .sec-title{color:#fff;margin-bottom:12px}
+.reviews .sub{display:flex;justify-content:space-between;align-items:center;margin-bottom:44px;color:#aab3c2;font-size:15px}
+.more{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:15px}
+.more i{width:32px;height:32px;border-radius:50%;border:1px solid #4a5465;display:grid;place-items:center;font-style:normal}
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rv{background:#fff;color:var(--text);border-radius:16px;overflow:hidden}
+.rv .thumb{display:block;aspect-ratio:3/2}
+.rv .thumb img{width:100%;height:100%;object-fit:cover}
+.rv .body{padding:22px 24px}
+.rv .who{font-size:14px;color:var(--text-2)}
+.rv h4{font-size:18px;font-weight:700;margin:12px 0 22px}
+.rv .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--text-2)}
+.tag{font-size:13px;font-weight:700;color:var(--primary-dark);background:var(--primary-soft);border-radius:999px;padding:6px 12px}
+
+/* ===== 반응형 ===== */
+@media (max-width:1100px){
+  .pass-grid{grid-template-columns:1fr}
+  .side{position:static}
+}
+@media (max-width:768px){
+  .pass-hero{padding:36px 0 56px}
+  .pass-title{font-size:28px;margin:6px 0 28px}
+  .course{display:grid;grid-template-columns:84px 1fr;padding:18px;gap:14px}
+  .course img{width:84px;height:56px}
+  .course .meta{gap:4px 10px;font-size:12px;margin-bottom:6px}
+  .course h4{font-size:18px}
+  .course .date{grid-column:1/-1;margin-left:0;text-align:left;width:100%;display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+  .course .date small{margin:0}
+  .course .date b{font-size:16px}
+  .steps{padding:18px;gap:6px}
+  .steps > b{width:100%;margin-bottom:6px}
+  .step{font-size:13px;gap:5px}
+  .step i{width:20px;height:20px;font-size:11px}
+  .step.on{padding:4px 10px 4px 4px}
+  .steps .arrow{font-size:11px}
+  .steps .note{margin-left:0;width:100%}
+  .deadline{flex-wrap:wrap;padding:18px}
+  .deadline .note{margin-left:0;width:100%;font-size:13px}
+  .sec{padding:64px 0}
+  .sec-title{font-size:26px}
+  .checks{gap:12px;flex-direction:column;align-items:flex-start}
+  .checks small{border:0;padding:0}
+  .cert-grid,.rv-grid{grid-template-columns:1fr}
+  .reviews .sub{flex-direction:column;align-items:flex-start;gap:16px}
+}
+</style>
+</head>
+<body>
+<div class="test-ribbon">테스트 페이지 · 실제 서비스 화면이 아닙니다</div>
+
+<div id="header"></div>
+
+<main>
+  <section class="pass-hero">
+    <div class="wrap pass-grid">
+      <div>
+        <p class="sec-label">시험 합격 확인</p>
+        <h1 class="pass-title">축하합니다, <span data-f="name"></span>님</h1>
+
+        <div class="row-head">
+          <h3>합격 정보</h3>
+          <span class="chip-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>합격 판정 완료</span>
+        </div>
+
+        <div class="card course">
+          <img data-src="thumb" alt="">
+          <div>
+            <div class="meta">
+              <span class="gov"><img src="assets/gov.png" alt=""><span data-f="ministry"></span></span>
+              <span>🛡 정식 등록번호 <span data-f="regNo"></span></span>
+            </div>
+            <h4><span data-f="course"></span> <span class="badge-pass">최종 합격</span></h4>
+          </div>
+          <div class="date"><small>응시일</small><b data-f="examDate"></b></div>
+        </div>
+
+        <div class="card steps">
+          <b>발급 절차</b>
+          <span class="step on"><i>1</i>발급 신청</span><span class="arrow">›</span>
+          <span class="step"><i>2</i>결제</span><span class="arrow">›</span>
+          <span class="step"><i>3</i>제작</span><span class="arrow">›</span>
+          <span class="step"><i>4</i>배송</span>
+          <span class="note">총 4단계 · 신청부터 배송까지</span>
+        </div>
+
+        <div class="deadline">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div>
+            <small>발급 신청 기한</small>
+            <span class="d" data-f="dday"></span>
+          </div>
+          <span class="note">발급기간 경과 시 해당 학습 내용이 자동으로 초기화가 됩니다.</span>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="card">
+          <h3>자격증 발급 신청</h3>
+          <p>시험에 최종 합격하셨습니다.<br>이제 자격증 발급을 신청하실 수 있습니다.</p>
+          <a class="btn btn-primary" href="issue.html">지금 바로 발급하기</a>
+          <a class="btn btn-line" href="#">합격 성적 확인</a>
+        </div>
+        <div class="links"><a href="#cert">자격증 실물 보기</a><a href="#review">합격 후기</a></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" id="cert">
+    <div class="wrap">
+      <p class="sec-label">자격증 발급 및 취득 안내</p>
+      <h2 class="sec-title">믿을 수 있는 정식 등록 자격증,<br>상장형과 카드형으로 동시에 발급됩니다</h2>
+      <div class="checks">
+        <span>한국직업능력연구원 정식등록 자격증</span>
+        <span>공식 협회 발급번호 부여</span>
+        <span>상장형 · 카드형 동시 발급</span>
+        <small>* 자격증 발급 시 배송비 무료</small>
+      </div>
+      <div class="cert-grid">
+        <div class="cert"><img src="assets/cert_frame.jpg" alt=""><b>상장형 자격증</b></div>
+        <div class="cert"><img src="assets/cert_card.jpg" alt=""><b>카드형 자격증</b></div>
+        <div class="cert"><img src="assets/cert_case.jpg" alt=""><b>전용 상장 케이스</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec reviews" id="review">
+    <div class="wrap">
+      <p class="sec-label">취업 후기</p>
+      <h2 class="sec-title">자격증을 발급받고<br>이렇게 활용했습니다</h2>
+      <div class="sub"><span>먼저 발급받으신 분들이 자격증을 어디에, 어떻게 쓰셨는지 확인해 보세요.</span><a class="more" href="#">합격후기 전체보기 <i>›</i></a></div>
+      <div class="rv-grid">
+        <article class="rv"><a class="thumb" href="#"><img src="assets/review1.jpg" alt=""></a><div class="body"><p class="who">최○은 · 병원동행매니저</p><h4>병원동행매니저 자격증으로 시작된 인생 2막</h4><div class="foot"><span class="tag">취업 성공</span><span>종합병원 동행서비스 · 취득 후 3주</span></div></div></article>
+        <article class="rv"><a class="thumb" href="#"><img src="assets/review2.jpg" alt=""></a><div class="body"><p class="who">장○연 · 병원코디네이터</p><h4>"20대 사회 초년생 자격증 덕에 취직했어요!"</h4><div class="foot"><span class="tag">취업 성공</span><span>피부과의원 · 취득 후 1개월</span></div></div></article>
+        <article class="rv"><a class="thumb" href="#"><img src="assets/review3.jpg" alt=""></a><div class="body"><p class="who">한○진 · 커피바리스타전문가</p><h4>"자격증 취득 세 달만에 카페 매니저가 됐어요"</h4><div class="foot"><span class="tag">창업·부업</span><span>개인 카페 · 취득 후 3개월</span></div></div></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="footer"></div>
+
+<script src="common.js"></script>
+<script>
+/* ===== 예시 데이터: 여기만 바꾸면 화면 내용이 바뀝니다 ===== */
+const PASS = {
+  name: '홍길동',
+  course: '네트워크전문가 1급',
+  ministry: '과학기술정보통신부',
+  regNo: '2019 - 003798',
+  examDate: '2026. 09. 29.',
+  deadline: '12.09 (수)',
+  dday: 'D-1',
+  thumb: 'assets/course_network.jpg'
+};
+document.querySelectorAll('[data-f]').forEach(el => {
+  const k = el.dataset.f;
+  el.innerHTML = k === 'dday' ? `${PASS.dday}<em>${PASS.deadline}까지 신청</em>` : PASS[k];
+});
+document.querySelectorAll('[data-src]').forEach(el => el.src = PASS[el.dataset.src]);
+</script>
+</body>
+</html>
