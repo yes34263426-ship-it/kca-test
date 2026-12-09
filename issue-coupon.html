@@ -181,6 +181,16 @@ img{display:block;max-width:100%}
   .mbar .b .p strong{font-size:25px;font-weight:900;color:#1d4ed8;letter-spacing:-.5px}
   .mbar .btn{flex:1;font-size:17px;padding:15px;border-radius:10px}
 }
+
+.kit{margin:2px 0 16px;padding:14px 14px 12px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px}
+.kit .h{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:800;margin-bottom:10px}
+.kit .h em{font-style:normal;font-size:12px;font-weight:800;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;padding:2px 8px;border-radius:10px}
+.kit .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kit figure{margin:0;text-align:center;font-size:12px;font-weight:700;color:#374151}
+.kit figure img{width:100%;aspect-ratio:438/236;object-fit:cover;border-radius:6px;margin-bottom:4px}
+.kit p{margin:8px 0 0;font-size:12px;color:#6b7280;line-height:1.5}
+.two{font-size:12px;font-weight:700;color:#374151;background:#f3f4f6;border:1px solid #e5e7eb;padding:2px 8px;border-radius:12px;letter-spacing:0}
+@media (max-width:900px){.mkit{margin:16px 0 0}.mc .bot span.lab{display:flex;flex-direction:column;gap:2px}.mc .bot span.lab small{font-size:11.5px;color:#1d4ed8;font-weight:700}}
 </style>
 </head>
 <body>
@@ -231,6 +241,7 @@ img{display:block;max-width:100%}
         <div class="sum">
           <div class="row"><span>선택한 자격증</span><b class="js-cnt">1건</b></div>
           <div class="row"><span>자격 취득 비용</span><b class="js-sub">90,000원</b></div>
+          <div class="kit "><div class="h"><span>받는 자격증</span><em>상장형 + 카드형 2종 함께 발급</em></div><div class="ph"><figure><img src="assets/cert_frame.jpg" alt="상장형 자격증">상장형</figure><figure><img src="assets/cert_card.jpg" alt="카드형 자격증">카드형</figure><figure><img src="assets/cert_case.jpg" alt="상장 전용 케이스">전용 케이스</figure></div><p>상장형은 전용 케이스에 담아 드려요 · 발급비 외 추가 비용 없음</p></div>
           <div class="cbox js-cbox">
             <span class="ic">₩</span>
             <span class="t"><b class="js-cname">1만원 할인쿠폰</b><small>자동 적용됨 · <span class="js-expd">이번 달 말일</span> 소멸</small></span>
@@ -277,6 +288,7 @@ img{display:block;max-width:100%}
         <span class="timer js-timer">00:00:00</span>
       </div>
     </div>
+    <div class="kit mkit"><div class="h"><span>받는 자격증</span><em>상장형 + 카드형 2종 함께 발급</em></div><div class="ph"><figure><img src="assets/cert_frame.jpg" alt="상장형 자격증">상장형</figure><figure><img src="assets/cert_card.jpg" alt="카드형 자격증">카드형</figure><figure><img src="assets/cert_case.jpg" alt="상장 전용 케이스">전용 케이스</figure></div><p>상장형은 전용 케이스에 담아 드려요 · 발급비 외 추가 비용 없음</p></div>
     <div class="mcount">신청 가능 7건</div>
     <ul class="mlist" id="mList"></ul>
   </main>
@@ -314,7 +326,7 @@ img{display:block;max-width:100%}
     var li=document.createElement('li');li.className='item';li.dataset.i=i;
     li.innerHTML='<div class="th"><img src="'+IMG+it.k+'.jpg" alt="'+it.name+'"></div>'+
       '<div class="info"><div class="meta">'+gov+'<b>'+it.gov+'</b><span class="reg">'+shield+'정식 등록번호 '+it.reg+'</span></div>'+
-      '<div class="name">'+it.name+'<span class="ok">발급 가능</span></div></div>'+
+      '<div class="name">'+it.name+'<span class="ok">발급 가능</span><span class="two">상장형+카드형</span></div></div>'+
       '<div class="price"><span class="dl '+(urg?'urg':'nor')+'">'+clock+'신청 기한 '+dlText(it.d)+'</span><s>'+won(PRICE)+'</s><div class="cp"><span class="cpb">쿠폰가</span>'+won(PRICE-COUPON)+'</div></div>'+
       '<span class="chk">'+tick+'</span>';
     pc.appendChild(li);
@@ -323,7 +335,7 @@ img{display:block;max-width:100%}
       '<div class="info"><div class="meta">'+gov+'<span>'+it.gov+'</span></div><div class="name">'+it.name+'</div>'+
       '<div class="sub">등록번호 <b>'+it.reg+'</b><br>신청 기한 <span class="'+(urg?'urg':'')+'"><b>'+dlText(it.d)+'</b></span></div></div>'+
       '<span class="chk">'+tick+'</span></div>'+
-      '<div class="bot"><span>자격 취득 비용</span><div><s>'+won(PRICE)+'</s><div class="cp"><span class="cpb">쿠폰가</span>'+won(PRICE-COUPON)+'</div></div></div>';
+      '<div class="bot"><span class="lab">자격 취득 비용<small>상장형+카드형 2종</small></span><div><s>'+won(PRICE)+'</s><div class="cp"><span class="cpb">쿠폰가</span>'+won(PRICE-COUPON)+'</div></div></div>';
     m.appendChild(mc);
   });
   var sel=items.map(function(it){return !!it.on});
