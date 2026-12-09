@@ -140,7 +140,7 @@ img{display:block;max-width:100%}
   .mpage h1{margin:4px 0 18px;font-size:27px;font-weight:900;letter-spacing:-.8px}
   .mt{display:flex;border-radius:14px;background:linear-gradient(100deg,#0f2a6b 0%,#1a3fa0 60%,#2563eb 100%);color:#fff;overflow:hidden;box-shadow:0 8px 18px rgba(29,78,216,.25)}
   .mt .l{flex:1;min-width:0;padding:16px 8px 16px 14px}
-  .mt .r{width:112px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:2px dashed rgba(255,255,255,.45);position:relative;padding:8px 4px}
+  .mt .r{width:118px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:2px dashed rgba(255,255,255,.45);position:relative;padding:8px 4px}
   .mt .r:before,.mt .r:after{content:'';position:absolute;left:-9px;width:16px;height:16px;border-radius:50%;background:#fff}
   .mt .r:before{top:-8px}.mt .r:after{bottom:-8px}
   .mt .tag{font-size:12px;padding:3px 9px}
@@ -212,7 +212,7 @@ img{display:block;max-width:100%}
           <div class="l">
             <span class="tag">🎁 학우님 전용 할인쿠폰</span>
             <div class="tt">유가은 학우님, <em>1만원 할인쿠폰</em>이 적용됐어요</div>
-            <div class="ds">발급 신청 시 쿠폰이 자동으로 적용됩니다 · 쿠폰 1장당 자격증 1건</div>
+            <div class="ds">발급 신청 시 쿠폰이 자동으로 적용됩니다 · 자격증 1건마다 1만원 할인</div>
           </div>
           <div class="r">
             <div class="amt">10,000<small>원</small></div>
@@ -233,13 +233,13 @@ img{display:block;max-width:100%}
           <div class="row"><span>자격 취득 비용</span><b class="js-sub">90,000원</b></div>
           <div class="cbox js-cbox">
             <span class="ic">₩</span>
-            <span class="t"><b>1만원 할인쿠폰</b><small>자동 적용됨 · 오늘 자정 소멸</small></span>
-            <span class="m">-10,000원</span>
+            <span class="t"><b class="js-cname">1만원 할인쿠폰</b><small>자동 적용됨 · <span class="js-expd">이번 달 말일</span> 소멸</small></span>
+            <span class="m js-cdis">-10,000원</span>
           </div>
           <a class="chg" href="#" onclick="alert('테스트 페이지입니다. 쿠폰 변경은 실제 사이트에서 동작합니다.');return false">쿠폰 변경</a>
           <div class="hr"></div>
           <div class="fin"><span>최종 결제금액</span><div><s class="js-orig">90,000원</s><strong class="js-total">80,000원</strong></div></div>
-          <div class="saved js-saved">🎉 쿠폰으로 10,000원 할인받았어요</div>
+          <div class="saved js-saved">🎉 쿠폰으로 <span class="js-dis">10,000원</span> 할인받았어요</div>
           <button class="btn pri js-apply"><span class="js-total">80,000원</span> 발급 신청하기</button>
           <button class="btn out js-all">모두 신청하기</button>
         </div>
@@ -269,7 +269,7 @@ img{display:block;max-width:100%}
       <div class="l">
         <span class="tag">🎁 학우님 전용</span>
         <div class="tt">유가은 학우님,<br><em>1만원 할인쿠폰</em> 적용 완료!</div>
-        <div class="ds">신청 시 자동 적용 · 1장당 1건</div>
+        <div class="ds">신청 시 자동 적용 · 1건마다 1만원</div>
       </div>
       <div class="r">
         <div class="amt">10,000<small>원</small></div>
@@ -328,14 +328,17 @@ img{display:block;max-width:100%}
   });
   var sel=items.map(function(it){return !!it.on});
   function render(){
-    var n=sel.filter(Boolean).length,sub=PRICE*n,dis=n?COUPON:0,tot=sub-dis;
+    var n=sel.filter(Boolean).length,sub=PRICE*n,dis=COUPON*n,tot=sub-dis;
     document.querySelectorAll('.item,.mc').forEach(function(el){el.classList.toggle('on',sel[+el.dataset.i])});
     document.querySelectorAll('.js-cnt').forEach(function(e){e.textContent=n+'건'});
     document.querySelectorAll('.js-sub').forEach(function(e){e.textContent=won(sub)});
     document.querySelectorAll('.js-orig').forEach(function(e){e.textContent=won(sub);e.style.visibility=n?'visible':'hidden'});
     document.querySelectorAll('.js-total').forEach(function(e){e.textContent=won(tot)});
     document.querySelectorAll('.js-cbox,.js-saved').forEach(function(e){e.style.opacity=n?1:.4});
-    document.querySelectorAll('.js-mcp').forEach(function(e){e.textContent=n?'할인쿠폰 -10,000원 적용':'자격증을 선택해 주세요'});
+    document.querySelectorAll('.js-mcp').forEach(function(e){e.textContent=n?'할인쿠폰 -'+won(dis)+' 적용':'자격증을 선택해 주세요'});
+    document.querySelectorAll('.js-cdis').forEach(function(e){e.textContent='-'+won(n?dis:COUPON)});
+    document.querySelectorAll('.js-dis').forEach(function(e){e.textContent=won(dis)});
+    document.querySelectorAll('.js-cname').forEach(function(e){e.textContent=n>1?'1만원 할인쿠폰 × '+n+'장':'1만원 할인쿠폰'});
     document.querySelectorAll('.js-apply').forEach(function(e){e.classList.toggle('disabled',!n)});
   }
   document.addEventListener('click',function(e){
@@ -345,14 +348,15 @@ img{display:block;max-width:100%}
     if(e.target.closest('.js-apply')){alert('테스트 페이지입니다. 실제 발급 신청은 진행되지 않습니다.')}
   });
   render();
-  // 오늘 자정(한국 시간)까지 남은 시간
+  // 이번 달 말일 자정(한국 시간)까지 남은 시간
   function tickTimer(){
     var now=Date.now(),kst=new Date(now+9*3600e3);
-    var mid=Date.UTC(kst.getUTCFullYear(),kst.getUTCMonth(),kst.getUTCDate()+1)-9*3600e3;
+    var mid=Date.UTC(kst.getUTCFullYear(),kst.getUTCMonth()+1,1)-9*3600e3;
     var s=Math.max(0,Math.floor((mid-now)/1000)),h=Math.floor(s/3600),mi=Math.floor(s%3600/60),se=s%60;
-    var t=[h,mi,se].map(function(v){return String(v).padStart(2,'0')}).join(':');
+    var dd=Math.floor(h/24);h=h%24;var t=(dd?dd+'일 ':'')+[h,mi,se].map(function(v){return String(v).padStart(2,'0')}).join(':');
     document.querySelectorAll('.js-timer').forEach(function(e){e.textContent=t});
   }
+  (function(){var k=new Date(Date.now()+9*3600e3),last=new Date(Date.UTC(k.getUTCFullYear(),k.getUTCMonth()+1,0));document.querySelectorAll('.js-expd').forEach(function(e){e.textContent=(last.getUTCMonth()+1)+'월 '+last.getUTCDate()+'일'})})();
   tickTimer();setInterval(tickTimer,1000);
 })();
 </script>
