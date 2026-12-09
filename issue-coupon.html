@@ -451,6 +451,25 @@ body{letter-spacing:-.01em}
 .mc .bot .cp{display:flex;align-items:baseline;justify-content:flex-end;gap:8px;font-size:21px;font-weight:800;color:#111827}
 .mc .bot .cp s{font-size:12px;font-weight:400;color:#9ca3af}
 .mc .bot .spt{margin-top:2px;font-size:11.5px;font-weight:700;color:#1d4ed8;text-align:right}
+
+/* ===== 2026-12-09 발급쿠폰 시안 ===== */
+.ticket .tt{font-size:30px;font-weight:800}
+.ticket .tt em{color:#fcd34d}
+.ticket .ds{font-size:15px;color:#c9d3e8}
+.ticket .ds i{font-style:normal;margin:0 8px;opacity:.7}
+.ticket .ds s{color:#9aa6c4}
+.ticket .ds b{color:#fff;font-weight:700}
+.ticket .tag{font-weight:700}
+.ticket .amt{font-size:46px}
+.ticket .amt small{font-size:inherit}
+.ticket .exp{margin-top:10px}
+.ticket .due{font-size:17px;font-weight:800}
+.mt .tt em{color:#fcd34d}
+.mt .ds s{color:#9aa6c4}
+.mt .ds b{color:#fff}
+.mt .amt{font-size:24px}
+.warn{font-size:15px}
+.warn b{font-weight:800;color:#111827}
 </style>
 </head>
 <body>
@@ -497,17 +516,17 @@ body{letter-spacing:-.01em}
       <section>
         <div class="ticket">
           <div class="l">
-            <span class="tag">합격자 발급 혜택</span>
-            <div class="tt">자격증 발급비 <em>10,000원</em> 지원</div>
-            <div class="ds">유가은 학우님 · 합격 후 3일 안에 신청하면 자동 적용 · 자격증 1건마다 적용</div>
+            <span class="tag">합격자 전용 할인</span>
+            <div class="tt">자격증 발급비 <em>10,000원</em> 할인</div>
+            <div class="ds">유가은 학우님 전용<i>·</i>발급비 <s>90,000원</s> → <b>80,000원</b><i>·</i>결제 시 자동 적용<i>·</i>자격증 1건당 1회</div>
           </div>
           <div class="r">
-            <div class="amt">10,000<small>원</small></div>
-            <div class="exp">발급 지원 적용 기한</div>
-            <div class="due js-expd">-</div>
+            <div class="amt">-10,000<small>원</small></div>
+            <div class="exp">할인 마감</div>
+            <div class="due"><span class="js-expd">-</span>까지</div>
           </div>
         </div>
-        <div class="warn"><i>!</i><span>기한이 지나면 <b>수강·시험 기록이 초기화</b>돼 처음부터 다시 해야 해요</span></div>
+        <div class="warn"><i>!</i><span><b class="js-issuedl">-</b>까지 발급신청하지 않으면 학습 기록이 <b>자동 초기화</b>됩니다.</span></div>
         <div class="cnt2"><label class="allchk js-all"><span class="chk"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg></span>전체 선택</label><span class="ok2"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M2 7.5l3.2 3L12 3.5"/></svg>발급 가능 <b>7건</b></span><span>신청중 0건</span><span>발급 0건</span></div>
         <ul class="list" id="pcList"></ul>
       </section>
@@ -541,13 +560,13 @@ body{letter-spacing:-.01em}
     <h1 class="ht">이제 자격증 <em>발급신청</em>이 가능합니다</h1>
     <div class="mt">
       <div class="l">
-        <span class="tag">합격자 발급 혜택</span>
-        <div class="tt">발급비 <em>10,000원</em> 지원</div>
-        <div class="ds">유가은 학우님 · 1건마다 적용</div>
+        <span class="tag">합격자 전용 할인</span>
+        <div class="tt">발급비 <em>10,000원</em> 할인</div>
+        <div class="ds"><s>90,000원</s> → <b>80,000원</b> · 1건당 1회</div>
       </div>
       <div class="r">
-        <div class="amt">10,000<small>원</small></div>
-        <div class="exp">적용 기한</div>
+        <div class="amt">-10,000<small>원</small></div>
+        <div class="exp">할인 마감</div>
         <span class="due js-expds">-</span>
       </div>
     </div>
@@ -639,6 +658,8 @@ body{letter-spacing:-.01em}
     document.querySelectorAll('.js-expd').forEach(function(e){e.textContent=(k.getUTCMonth()+1)+'월 '+k.getUTCDate()+'일('+W+') '+hm});
     document.querySelectorAll('.js-expds').forEach(function(e){e.textContent=(k.getUTCMonth()+1)+'.'+k.getUTCDate()+'('+W+') '+hm})})();
   /* 실시간 카운트다운은 쓰지 않음 (2026-12-09 사용자 요청: 기한 날짜만 표기) */
+  /* 발급신청 기한: 합격일 + 7일 (시험 합격 페이지와 같은 기준) */
+  (function(){var d=new Date(start+9*3600e3+7*86400e3),W='일월화수목금토'[d.getUTCDay()];document.querySelectorAll('.js-issuedl').forEach(function(e){e.textContent=(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일('+W+')'})})();
 })();
 </script>
 <script src="kca-banner.js?v=1"></script>
