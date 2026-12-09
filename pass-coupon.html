@@ -354,8 +354,8 @@ document.querySelectorAll('[data-f]').forEach(el => {
   el.innerHTML = (k === 'dday' && !el.closest('.dday-box')) ? `${PASS.dday}<em>${PASS.deadline}까지 신청</em>` : PASS[k];
 });
 document.querySelectorAll('.js-dl').forEach(el => el.textContent = PASS.deadline);
-/* 쿠폰: 주소 끝에 ?coupon=0 을 붙이면 쿠폰 없는 학우 화면(할인 줄 없이 90,000원) */
-const FEE = 90000, COUPON = /[?&]coupon=0/.test(location.search) ? 0 : 10000;
+/* 쿠폰: 모든 합격자에게 1만원 할인쿠폰 자동 적용 */
+const FEE = 90000, COUPON = 10000;
 const won = n => n.toLocaleString('ko-KR') + '원';
 document.querySelectorAll('.js-fee').forEach(el => el.textContent = won(FEE));
 document.querySelectorAll('.js-total').forEach(el => el.textContent = won(FEE - COUPON));
