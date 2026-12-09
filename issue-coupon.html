@@ -460,7 +460,9 @@ body{letter-spacing:-.01em}
 .ticket .ds s{color:#9aa6c4}
 .ticket .ds b{color:#fff;font-weight:700}
 .ticket .tag{font-weight:700}
-.ticket .amt{font-size:46px}
+.ticket .amt{font-size:42px;white-space:nowrap}
+.ticket .ds{white-space:nowrap}
+.ticket .due{white-space:nowrap}
 .ticket .amt small{font-size:inherit}
 .ticket .exp{margin-top:10px}
 .ticket .due{font-size:17px;font-weight:800}
@@ -518,15 +520,15 @@ body{letter-spacing:-.01em}
           <div class="l">
             <span class="tag">합격자 전용 할인</span>
             <div class="tt">자격증 발급비 <em>10,000원</em> 할인</div>
-            <div class="ds">유가은 학우님 전용<i>·</i>발급비 <s>90,000원</s> → <b>80,000원</b><i>·</i>결제 시 자동 적용<i>·</i>자격증 1건당 1회</div>
+            <div class="ds">유가은 학우님 전용<i>·</i>자격증 1건당 발급비 <s>90,000원</s> → <b>80,000원</b><i>·</i>결제 시 자동 적용</div>
           </div>
           <div class="r">
             <div class="amt">-10,000<small>원</small></div>
-            <div class="exp">할인 마감</div>
-            <div class="due"><span class="js-expd">-</span>까지</div>
+            <div class="exp">할인 기간</div>
+            <div class="due">자격증별 합격 후 3일 이내</div>
           </div>
         </div>
-        <div class="warn"><i>!</i><span><b class="js-issuedl">-</b>까지 발급신청하지 않으면 학습 기록이 <b>자동 초기화</b>됩니다.</span></div>
+        <div class="warn"><i>!</i><span>합격 후 <b>7일 안에</b> 발급신청하지 않은 자격증은 학습 기록이 <b>자동 초기화</b>됩니다.</span></div>
         <div class="cnt2"><label class="allchk js-all"><span class="chk"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg></span>전체 선택</label><span class="ok2"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M2 7.5l3.2 3L12 3.5"/></svg>발급 가능 <b>7건</b></span><span>신청중 0건</span><span>발급 0건</span></div>
         <ul class="list" id="pcList"></ul>
       </section>
@@ -536,7 +538,7 @@ body{letter-spacing:-.01em}
           <h3 class="pt">결제 정보</h3>
           <div class="row"><span>선택한 자격증</span><b class="js-cnt">1건</b></div>
           <div class="row"><span>정상 발급비</span><b class="js-sub">90,000원</b></div>
-          <div class="row sup"><span>발급 지원금<small><span class="js-expd">-</span>까지 자동 적용</small></span><b class="js-cdis">−10,000원</b></div>
+          <div class="row sup"><span>발급 지원금<small>자격증별 합격 후 3일 이내 자동 적용</small></span><b class="js-cdis">−10,000원</b></div>
           <div class="hr"></div>
           <div class="fin"><span>최종 결제금액</span><div><strong class="js-total">80,000원</strong><small class="per">1건당 80,000원</small></div></div>
           <button class="btn pri js-apply">발급 신청하기</button>
@@ -562,12 +564,12 @@ body{letter-spacing:-.01em}
       <div class="l">
         <span class="tag">합격자 전용 할인</span>
         <div class="tt">발급비 <em>10,000원</em> 할인</div>
-        <div class="ds"><s>90,000원</s> → <b>80,000원</b> · 1건당 1회</div>
+        <div class="ds">1건당 <s>90,000원</s> → <b>80,000원</b></div>
       </div>
       <div class="r">
         <div class="amt">-10,000<small>원</small></div>
-        <div class="exp">할인 마감</div>
-        <span class="due js-expds">-</span>
+        <div class="exp">할인 기간</div>
+        <span class="due">합격 후 3일</span>
       </div>
     </div>
     <div class="kit mkit"><div class="h"><span>자격증 발급 구성</span><em>상장형 + 카드형 2종 함께 발급</em></div><div class="ph"><figure><img src="assets/cert_frame.jpg" alt="상장형 자격증">상장형</figure><figure><img src="assets/cert_card.jpg" alt="카드형 자격증">카드형</figure><figure><img src="assets/cert_case.jpg" alt="상장 전용 케이스">전용 케이스</figure></div><p>상장형 자격증 전용 케이스 제공 · 발급비 외 추가 비용 없음</p></div>
