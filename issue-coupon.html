@@ -349,6 +349,15 @@ body{letter-spacing:-.01em}
 .mt .due{font-size:12.5px;margin-top:2px}
 .mc .bot .pb{display:flex;gap:8px;justify-content:flex-end;font-size:11.5px;color:#6b7280}
 .mbar .b .p small{display:block;font-size:11.5px;color:#6b7280;line-height:1.1}
+
+/* ===== 전체 선택 ===== */
+.allchk{display:inline-flex;align-items:center;gap:8px;margin-right:auto;font-size:14px;font-weight:700;color:#111827;cursor:pointer;user-select:none}
+.allchk .chk{width:22px;height:22px;border-radius:5px}
+.allchk.on .chk{background:#2563eb;border-color:#2563eb}
+.allchk.on .chk svg{opacity:1}
+.cnt2{justify-content:flex-end}
+.mcount{display:flex;justify-content:space-between;align-items:center}
+.mcount .allchk{margin-right:0;font-size:14px}
 </style>
 </head>
 <body>
@@ -389,7 +398,7 @@ body{letter-spacing:-.01em}
           </div>
         </div>
         <div class="warn"><i>!</i><span>발급기간 경과 시 해당 학습 내용이 <b>자동으로 초기화</b>가 됩니다.</span></div>
-        <div class="cnt2"><span class="ok2"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M2 7.5l3.2 3L12 3.5"/></svg>발급 가능 <b>7건</b></span><span>신청중 0건</span><span>발급 0건</span></div>
+        <div class="cnt2"><label class="allchk js-all"><span class="chk"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg></span>전체 선택</label><span class="ok2"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M2 7.5l3.2 3L12 3.5"/></svg>발급 가능 <b>7건</b></span><span>신청중 0건</span><span>발급 0건</span></div>
         <ul class="list" id="pcList"></ul>
       </section>
 
@@ -446,7 +455,7 @@ body{letter-spacing:-.01em}
       </div>
     </div>
     <div class="kit mkit"><div class="h"><span>자격증 발급 구성</span><em>상장형 + 카드형 2종 함께 발급</em></div><div class="ph"><figure><img src="assets/cert_frame.jpg" alt="상장형 자격증">상장형</figure><figure><img src="assets/cert_card.jpg" alt="카드형 자격증">카드형</figure><figure><img src="assets/cert_case.jpg" alt="상장 전용 케이스">전용 케이스</figure></div><p>상장형 자격증 전용 케이스 제공 · 발급비 외 추가 비용 없음</p></div>
-    <div class="mcount">신청 가능 7건</div>
+    <div class="mcount"><span>신청 가능 7건</span><label class="allchk js-all"><span class="chk"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg></span>전체 선택</label></div>
     <ul class="mlist" id="mList"></ul>
   </main>
   <div class="mbar">
@@ -509,11 +518,12 @@ body{letter-spacing:-.01em}
     document.querySelectorAll('.js-dis').forEach(function(e){e.textContent=won(dis)});
     document.querySelectorAll('.js-cname').forEach(function(e){e.textContent=n>1?'발급 지원금 10,000원 × '+n+'건':'발급 지원금 10,000원'});
     document.querySelectorAll('.js-apply').forEach(function(e){e.classList.toggle('disabled',!n)});
+    document.querySelectorAll('.js-all').forEach(function(e){e.classList.toggle('on',n===items.length)});
   }
   document.addEventListener('click',function(e){
     var row=e.target.closest('.item,.mc');
     if(row){var i=+row.dataset.i;sel[i]=!sel[i];render();return}
-    if(e.target.closest('.js-all')){sel=items.map(function(){return true});render();return}
+    if(e.target.closest('.js-all')){e.preventDefault();var all=sel.every(Boolean);sel=items.map(function(){return !all});render();return}
     if(e.target.closest('.js-apply')){alert('테스트 페이지입니다. 실제 발급 신청은 진행되지 않습니다.')}
   });
   render();
