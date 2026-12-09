@@ -424,6 +424,33 @@ body{letter-spacing:-.01em}
   .k-mo-myclass{display:block;font-size:13px;font-weight:700}
   .k-gnb.k-open .k-menu{padding:16px 20px}
 }
+
+/* ===== 2026-12-09 결제 요약·가격줄 정리 시안 ===== */
+.pay2{padding:26px 24px 22px}
+.pay2 .pt{margin:0 0 18px;font-size:19px;font-weight:700;color:#111827}
+.pay2 .row{font-size:15px;color:#4b5563;margin-bottom:12px;align-items:flex-start}
+.pay2 .row b{font-size:15px;font-weight:700;color:#111827}
+.pay2 .row.sup b{color:#2563eb}
+.pay2 .row.sup small{display:block;margin-top:2px;font-size:12px;color:#9ca3af;font-weight:400}
+.pay2 .hr{margin:16px 0 18px}
+.pay2 .fin{align-items:flex-end}
+.pay2 .fin > span{font-size:16px;font-weight:700;color:#111827;padding-bottom:22px}
+.pay2 .fin strong{display:block;font-size:40px;font-weight:800;color:#111827;letter-spacing:-.02em;line-height:1.1}
+.pay2 .fin .per{display:block;margin-top:4px;font-size:12.5px;color:#9ca3af}
+.pay2 .btn.pri{margin-top:20px;background:#1d4ed8;font-size:18px;font-weight:700;padding:16px}
+.pay2 .rcv{margin:12px 0 0;text-align:center;font-size:13px;color:#9ca3af}
+.kit2{margin-top:14px;padding:20px 24px 18px}
+.kit2 h4{margin:0 0 12px;font-size:15px;font-weight:700;color:#111827}
+.kit2 .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kit2 figure{margin:0;text-align:center;font-size:13px;color:#4b5563}
+.kit2 figure img{width:100%;aspect-ratio:438/276;object-fit:cover;border-radius:8px;margin-bottom:6px}
+.side .help{margin-top:18px}
+.price .cp{display:flex;align-items:baseline;justify-content:flex-end;gap:10px;margin-top:12px;font-size:27px;font-weight:800;color:#111827}
+.price .cp s{font-size:14px;font-weight:400;color:#9ca3af}
+.price .spt{margin-top:4px;font-size:12.5px;font-weight:700;color:#1d4ed8}
+.mc .bot .cp{display:flex;align-items:baseline;justify-content:flex-end;gap:8px;font-size:21px;font-weight:800;color:#111827}
+.mc .bot .cp s{font-size:12px;font-weight:400;color:#9ca3af}
+.mc .bot .spt{margin-top:2px;font-size:11.5px;font-weight:700;color:#1d4ed8;text-align:right}
 </style>
 </head>
 <body>
@@ -486,22 +513,19 @@ body{letter-spacing:-.01em}
       </section>
 
       <aside class="side">
-        <p class="cap">합격하신 자격증을 확인하고 발급을 신청하세요</p>
-        <div class="sum">
+        <div class="sum pay2">
+          <h3 class="pt">결제 정보</h3>
           <div class="row"><span>선택한 자격증</span><b class="js-cnt">1건</b></div>
           <div class="row"><span>정상 발급비</span><b class="js-sub">90,000원</b></div>
-          <div class="kit "><div class="h"><span>자격증 발급 구성</span><em>상장형 + 카드형 2종 함께 발급</em></div><div class="ph"><figure><img src="assets/cert_frame.jpg" alt="상장형 자격증">상장형</figure><figure><img src="assets/cert_card.jpg" alt="카드형 자격증">카드형</figure><figure><img src="assets/cert_case.jpg" alt="상장 전용 케이스">전용 케이스</figure></div><p>상장형 자격증 전용 케이스 제공 · 발급비 외 추가 비용 없음</p></div>
-          <div class="cbox js-cbox">
-            <span class="ic">₩</span>
-            <span class="t"><b class="js-cname">발급 지원금</b><small>자동 적용 · <span class="js-expd">-</span>까지</small></span>
-            <span class="m js-cdis">-10,000원</span>
-          </div>
-          
+          <div class="row sup"><span>발급 지원금<small><span class="js-expd">-</span>까지 자동 적용</small></span><b class="js-cdis">−10,000원</b></div>
           <div class="hr"></div>
-          <div class="fin"><span>최종 결제금액</span><div><strong class="js-total">80,000원</strong></div></div>
-          <div class="saved js-saved">발급 지원 <span class="js-dis">10,000원</span>이 적용됐어요</div>
-          <button class="btn pri js-apply"><span class="js-total">80,000원</span> 발급 신청하기</button>
-          <p class="rcv">결제 후 2~3일 내 수령 · 발급비 외 추가 비용 없음</p>
+          <div class="fin"><span>최종 결제금액</span><div><strong class="js-total">80,000원</strong><small class="per">1건당 80,000원</small></div></div>
+          <button class="btn pri js-apply">발급 신청하기</button>
+          <p class="rcv">결제 후 2~3일 내 수령 · 추가 비용 없음</p>
+        </div>
+        <div class="sum kit2">
+          <h4>1건당 함께 받는 구성</h4>
+          <div class="ph"><figure><img src="assets/cert_frame.jpg" alt="상장형 자격증">상장형</figure><figure><img src="assets/cert_card.jpg" alt="카드형 자격증">카드형</figure><figure><img src="assets/cert_case.jpg" alt="상장 전용 케이스">전용 케이스</figure></div>
         </div>
         <p class="help">발급 신청이 어려우시면 고객센터로 문의해 주세요.<br><b>1600-6735</b> (평일 09:00~18:00)</p>
       </aside>
@@ -566,7 +590,7 @@ body{letter-spacing:-.01em}
     li.innerHTML='<div class="th"><img src="'+IMG+it.k+'.jpg" alt="'+it.name+'"></div>'+
       '<div class="info"><div class="name">'+it.name+'<span class="ok">발급 가능</span></div>'+
       '<div class="meta2"><b>'+it.gov+'</b><span>정식 등록번호 '+it.reg+'</span></div></div>'+
-      '<div class="price"><span class="dl '+(it.d<=1?'urg':'nor')+'">'+clock+'신청 기한 '+dlText(it.d)+'</span><div class="pb"><span>정상 발급비 '+won(PRICE)+'</span><span class="sp">발급 지원 −'+won(COUPON)+'</span></div><div class="cp"><span class="cpb">결제</span>'+won(PRICE-COUPON)+'</div></div>'+
+      '<div class="price"><span class="dl '+(it.d<=1?'urg':'nor')+'">'+clock+'신청 기한 '+dlText(it.d)+'</span><div class="cp"><s>'+won(PRICE)+'</s>'+won(PRICE-COUPON)+'</div><div class="spt">'+won(COUPON)+' 지원 적용</div></div>'+
       '<span class="chk">'+tick+'</span>';
     pc.appendChild(li);
     var mc=document.createElement('li');mc.className='mc';mc.dataset.i=i;
@@ -574,7 +598,7 @@ body{letter-spacing:-.01em}
       '<div class="info"><div class="meta">'+gov+'<span>'+it.gov+'</span></div><div class="name">'+it.name+'</div>'+
       '<div class="sub">등록번호 <b>'+it.reg+'</b><br>신청 기한 <span class="'+(urg?'urg':'')+'"><b>'+dlText(it.d)+'</b></span></div></div>'+
       '<span class="chk">'+tick+'</span></div>'+
-      '<div class="bot"><span class="lab">자격 취득 비용<small>상장형+카드형 2종</small></span><div><div class="pb"><span>정상 '+won(PRICE)+'</span><span class="sp">지원 −'+won(COUPON)+'</span></div><div class="cp"><span class="cpb">결제</span>'+won(PRICE-COUPON)+'</div></div></div>';
+      '<div class="bot"><span class="lab">자격 취득 비용<small>상장형+카드형 2종</small></span><div><div class="cp"><s>'+won(PRICE)+'</s>'+won(PRICE-COUPON)+'</div><div class="spt">'+won(COUPON)+' 지원 적용</div></div></div>';
     m.appendChild(mc);
   });
   var sel=items.map(function(){return true});
@@ -591,6 +615,7 @@ body{letter-spacing:-.01em}
     document.querySelectorAll('.js-dis').forEach(function(e){e.textContent=won(dis)});
     document.querySelectorAll('.js-cname').forEach(function(e){e.textContent=n>1?'발급 지원금 10,000원 × '+n+'건':'발급 지원금 10,000원'});
     document.querySelectorAll('.js-apply').forEach(function(e){e.classList.toggle('disabled',!n)});
+    document.querySelectorAll('.per').forEach(function(e){e.style.visibility=n?'visible':'hidden'});
     document.querySelectorAll('.js-all').forEach(function(e){e.classList.toggle('on',n===items.length)});
   }
   document.addEventListener('click',function(e){
