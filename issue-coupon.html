@@ -266,7 +266,6 @@ img{display:block;max-width:100%}
 
 /* ===== 2026-12-09 로열블루 시안(KCA_Issuance_Royal_Blue_1440) 적용 ===== */
 body{background:#f5f7fb}
-#brandBanner{background-color:#1e3a8a;background-image:radial-gradient(110% 25% at center bottom,rgba(147,197,253,.30) 0%,rgba(30,58,138,0) 100%),linear-gradient(90deg,#1b3580 0%,#2a4cb0 50%,#1b3580 100%);border-bottom:0;box-shadow:none}
 .ticket .r:before,.ticket .r:after{background:#f5f7fb}
 @media (min-width:901px){
 .gnb .all{background:#eef2f9;color:#0b1f4d;font-weight:800}
@@ -358,27 +357,108 @@ body{letter-spacing:-.01em}
 .cnt2{justify-content:flex-end}
 .mcount{display:flex;justify-content:space-between;align-items:center}
 .mcount .allchk{margin-right:0;font-size:14px}
+/* ===== 2026-12-09 상단(배너·메뉴)을 시험 합격 페이지(pass-coupon.html)와 동일하게 ===== */
+:where(#kcaTop) *{margin:0;padding:0}
+#kcaTop{font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;color:#191c22;letter-spacing:normal}
+.k-wrap{max-width:1400px;margin:0 auto;padding:0 32px}
+#kcaTop button{font:inherit}
+@media (max-width:900px){.k-wrap{padding:0 20px}#brandBanner{display:none!important}}
+/* 상단 배너 */
+.topbanner{background:linear-gradient(180deg,#0b1f4d 0%,#123a80 70%,#3d7be0 100%);color:#fff;position:relative;border-bottom:3px solid #5b9bff}
+.topbanner .k-wrap{position:relative;height:100px;display:flex;align-items:center;justify-content:center}
+.topbanner .k-chips{position:absolute;left:32px;top:10px;display:flex;gap:6px}
+.topbanner .k-chips a{font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:5px 9px;background:rgba(255,255,255,.05)}
+.topbanner .k-proof{position:absolute;right:32px;top:10px;font-size:11px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px}
+.topbanner h2{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:14px}
+.topbanner h2 em{font-style:normal;color:#6fb2ff}
+
+/* 메뉴 */
+.k-gnb{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e6e9ef}
+.k-gnb .k-wrap{height:76px;display:flex;align-items:center;gap:22px}
+.k-logo{display:flex;align-items:center;gap:8px;flex:none}
+.k-logo img{width:40px;height:40px}
+.k-logo b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.k-logo small{display:block;font-size:7px;letter-spacing:.06em;color:#555c68;margin-top:3px}
+.k-allmenu{display:inline-flex;align-items:center;gap:8px;background:#f2f4f7;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;color:#555c68;flex:none}
+.k-menu{display:flex;align-items:center;gap:30px;font-size:16px;font-weight:600}
+.k-menu .k-recruit{display:inline-flex;align-items:center;gap:6px;margin-left:6px;font-size:13px;color:#1f6bff;background:#eaf1ff;border-radius:999px;padding:5px 10px}
+.k-menu .k-recruit::before{content:"";width:6px;height:6px;border-radius:50%;background:#1f6bff}
+.k-gnb .k-right{margin-left:auto;display:flex;align-items:center;gap:14px;flex:none}
+.k-gnb .k-search{font-size:15px;color:#555c68;display:inline-flex;align-items:center;gap:6px}
+.k-user{display:inline-flex;align-items:center;gap:8px;background:#f2f4f7;border-radius:999px;padding:6px 14px 6px 6px;font-size:14px;font-weight:600}
+.k-user i{width:28px;height:28px;border-radius:50%;background:#1f6bff;color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px}
+.k-myclass{display:inline-flex;align-items:center;gap:8px;background:#0f2a5c;color:#fff;border-radius:10px;padding:13px 18px;font-size:15px;font-weight:700}
+.k-hamburger{display:none;font-size:26px;background:none;border:0;color:#191c22}
+.k-appbar,.k-mo-myclass,.mo-blog,.mo-foot{display:none}
+
+
+@media (max-width:1280px){
+  .k-allmenu,.k-gnb .k-search{display:none}
+  .k-menu{gap:20px;font-size:15px}
+}
+@media (max-width:1024px){
+  .k-menu,.k-gnb .k-right{display:none}
+  .k-hamburger{display:block}
+  .k-gnb .k-wrap{position:relative}
+  .k-gnb.k-open .k-menu{display:flex;flex-direction:column;align-items:flex-start;position:absolute;left:0;right:0;top:100%;background:#fff;padding:20px 32px;border-bottom:1px solid #e6e9ef;gap:18px}
+}
+@media (max-width:900px){
+  .k-wrap{padding:0 20px}
+  .topbanner{display:none}
+  .k-appbar{display:flex;align-items:center;gap:6px;height:50px;padding:0 12px 0 16px;background:#141d5e;color:#fff;overflow:hidden}
+  .k-appbar p{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+  .k-appbar b{font-size:13px;font-weight:800;letter-spacing:-.03em}
+  .k-appbar b em{font-style:normal;color:#b8f05a}
+  .k-appbar small{font-size:10px;font-weight:700;opacity:.9}
+  .k-appbar img{height:50px;width:auto;margin-left:2px}
+  .k-appbar .k-open{margin-left:auto;background:#fff;color:#1b2447;border-radius:6px;padding:6px 11px;font-size:12px;font-weight:700}
+  .k-appbar .k-close{width:24px;height:24px;border-radius:50%;border:0;background:#d7deee;color:#1f3a8a;font-size:11px;font-weight:800;margin-left:6px}
+  .k-gnb .k-wrap{height:64px;display:grid;grid-template-columns:44px 1fr auto;gap:8px}
+  .k-hamburger{justify-self:start}
+  .k-logo{justify-self:center}
+  .k-logo img{width:36px;height:36px}
+  .k-logo b{font-size:19px}
+  .k-mo-myclass{display:block;font-size:13px;font-weight:700}
+  .k-gnb.k-open .k-menu{padding:16px 20px}
+}
 </style>
 </head>
 <body>
+<div id="kcaTop">
+<div class="k-appbar" id="appbar">
+  <p><b><em>무료 수강권</em> 100% 발급!</b><small>앱설치 즉시!</small></p>
+  <img src="assets/app_char.png" alt="">
+  <a class="k-open" href="#">앱열기</a>
+  <button type="button" class="k-close" aria-label="닫기" onclick="document.getElementById('appbar').remove()">✕</button>
+</div>
+<div class="topbanner"><div class="k-wrap">
+  <div class="k-chips"><a href="#">AI 교육</a><a href="#">시니어 교육</a><a href="#">글로벌 교육</a></div>
+  <a class="k-proof" href="#">근거보기</a>
+  <h2><em>144만</em> 회원의 선택, 한국자격증협회!</h2>
+</div></div>
+<header class="k-gnb"><div class="k-wrap">
+  <button class="k-hamburger" aria-label="메뉴" onclick="this.closest('.k-gnb').classList.toggle('open')">☰</button>
+  <a class="k-logo" href="#"><img src="https://korea-kca.com/StreamLine/theme/korea-kca/img/kca_logo_pc.webp" alt=""><span><b>한국자격증협회</b><small>KOREA CERTIFICATION ASSOCIATION</small></span></a>
+  <a class="k-allmenu" href="#">⠿ 전체 교육과정</a>
+  <nav class="k-menu">
+    <a href="#">협회소개</a>
+    <a href="#">수강신청<span class="k-recruit">모집중</span></a>
+    <a href="#">시험응시</a>
+    <a href="issue.html">자격증 발급</a>
+    <a href="#">합격후기</a>
+    <a href="#">고객센터</a>
+  </nav>
+  <div class="k-right">
+    <a class="k-search" href="#">⌕ 검색</a>
+    <span class="k-user"><i>유</i>유가은 님 ⌄</span>
+    <a class="k-myclass" href="#">▣ 나의 강의실</a>
+  </div>
+  <a class="k-mo-myclass" href="#">나의 강의실</a>
+</div></header></div>
 
 <!-- ===================== PC ===================== -->
 <div class="pc-only">
-  <div class="topban"><div class="in">
-    <div class="chips"><span>AI 교육</span><span>시니어 교육</span><span>글로벌 교육</span></div>
-    <span class="ev">근거보기</span>
-    <h2><b>22만</b> 합격수기의 증명, 한국자격증협회!</h2>
-  </div></div>
-  <header class="gnb"><div class="in">
-    <a class="logo" href="#"><img src="https://korea-kca.com/StreamLine/theme/korea-kca/img/kca_logo_pc.webp" alt="한국자격증협회"><span class="lt"><b>한국자격증협회</b><small>Korea Certification Association</small></span></a>
-    <span class="all"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#4b5563" stroke-width="1.5"><circle cx="4" cy="4" r="2.5"/><circle cx="12" cy="4" r="2.5"/><circle cx="4" cy="12" r="2.5"/><circle cx="12" cy="12" r="2.5"/></svg>전체 교육과정</span>
-    <nav><a href="#">협회소개</a><a href="#">수강신청<span class="live">모집중</span></a><a href="#">시험응시</a><a href="#" class="cur">자격증 발급</a><a href="#">합격후기</a><a href="#">고객센터</a></nav>
-    <div class="right">
-      <span class="srch"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="#4b5563" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>검색</span>
-      <span class="user"><i><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="7" r="3.5"/><path d="M3.5 17c1.2-3.2 3.7-4.8 6.5-4.8s5.3 1.6 6.5 4.8"/></svg></i>유가은 님 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#374151" stroke-width="1.6"><path d="M2 4l4 4 4-4"/></svg></span>
-      <a class="myroom" href="#"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.7"><rect x="2" y="3" width="16" height="11" rx="2"/><path d="M8 7l4 2.5L8 12z" fill="#fff"/><path d="M6 17h8"/></svg>나의 강의실</a>
-    </div>
-  </div></header>
+  
 
   <main class="page">
     <div class="crumb hb">🎉 합격을 축하드려요</div>
@@ -428,17 +508,7 @@ body{letter-spacing:-.01em}
 
 <!-- ===================== Mobile ===================== -->
 <div class="m-only">
-  <div class="appban">
-    <p>무료 수강권 100% 발급!<span>앱설치 즉시!</span></p>
-    <img src="assets/app_char.png" alt="">
-    <span class="open">앱열기</span>
-    <span class="x">✕</span>
-  </div>
-  <header class="mh">
-    <span class="ham"><i></i><i></i><i></i></span>
-    <a class="logo" href="#"><img src="https://korea-kca.com/StreamLine/theme/korea-kca/img/kca_logo_pc.webp" alt="한국자격증협회"><span class="lt"><b>한국자격증협회</b><small>Korea Certification Association</small></span></a>
-    <a class="my" href="#">나의 강의실</a>
-  </header>
+  
   <main class="mpage">
     <div class="crumb hb">🎉 합격을 축하드려요</div>
     <h1 class="ht">합격한 자격증, 이제 <em>발급만</em> 남았어요</h1>
