@@ -28,7 +28,7 @@ img{display:block;max-width:100%}
 /* ===== PC header ===== */
 .gnb{background:#fff;border-bottom:1px solid #e5e7eb}
 .gnb .in{max-width:1400px;margin:0 auto;height:78px;display:flex;align-items:center;gap:16px}.gnb *{white-space:nowrap}
-.gnb .logo{display:flex;align-items:center;gap:8px}.gnb .logo img{height:46px}.lt{display:flex;flex-direction:column;line-height:1}.lt b{font-size:23px;font-weight:900;letter-spacing:-.8px;color:#0f1f3d}.lt small{font-size:7.5px;font-weight:700;letter-spacing:.3px;color:#374151;margin-top:4px}
+.gnb .logo{display:flex;align-items:center;gap:8px}.gnb .logo img{width:47px;height:47px}.lt{display:flex;flex-direction:column;line-height:1}.lt b{font-size:23px;font-weight:700;color:#000;line-height:23px}.lt small{font-size:7.2px;font-weight:400;letter-spacing:.5px;text-transform:uppercase;color:#000005;margin-top:1px}
 .gnb .all{display:flex;align-items:center;gap:8px;background:#f1f3f6;border-radius:22px;padding:10px 18px;font-size:14px;font-weight:600;color:#374151}
 .gnb nav{display:flex;align-items:center;gap:26px;margin-left:6px;font-size:17px;font-weight:700;color:#111827}
 .gnb .live{display:inline-flex;align-items:center;gap:6px;margin-left:8px;background:#eef2ff;color:#1d4ed8;font-size:13px;font-weight:800;padding:4px 10px;border-radius:14px}
@@ -133,7 +133,7 @@ img{display:block;max-width:100%}
   .appban .x{width:22px;height:22px;border-radius:50%;background:#e5e7eb;color:#0f1f4d;font-size:14px;font-weight:900;display:grid;place-items:center;margin-left:2px;flex:none}
   .mh{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 16px;background:#fff}
   .mh .ham{width:26px;display:grid;gap:5px}.mh .ham i{display:block;height:3px;background:#111827;border-radius:2px}
-  .mh .logo{display:flex;align-items:center;gap:6px}.mh .logo img{height:40px}.mh .lt b{font-size:20px}.mh .lt small{font-size:6.5px}
+  .mh .logo{display:flex;align-items:center;gap:6px}.mh .logo img{width:40px;height:40px}.mh .lt b{font-size:20px;line-height:20px}.mh .lt small{font-size:6.2px;letter-spacing:.4px}
   .mh .my{font-size:13px;font-weight:700}
   .mpage{padding:4px 16px 170px;background:#fff}
   .mpage .crumb{font-size:14px}
@@ -193,7 +193,7 @@ img{display:block;max-width:100%}
     <h2><b>22만</b> 합격수기의 증명, 한국자격증협회!</h2>
   </div></div>
   <header class="gnb"><div class="in">
-    
+    <a class="logo" href="#"><img src="https://korea-kca.com/StreamLine/theme/korea-kca/img/kca_logo_pc.webp" alt="한국자격증협회"><span class="lt"><b>한국자격증협회</b><small>Korea Certification Association</small></span></a>
     <span class="all"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#4b5563" stroke-width="1.5"><circle cx="4" cy="4" r="2.5"/><circle cx="12" cy="4" r="2.5"/><circle cx="4" cy="12" r="2.5"/><circle cx="12" cy="12" r="2.5"/></svg>전체 교육과정</span>
     <nav><a href="#">협회소개</a><a href="#">수강신청<span class="live">모집중</span></a><a href="#">시험응시</a><a href="#">자격증 발급</a><a href="#">합격후기</a><a href="#">고객센터</a></nav>
     <div class="right">
@@ -212,7 +212,7 @@ img{display:block;max-width:100%}
           <div class="l">
             <span class="tag">🎁 학우님 전용 할인쿠폰</span>
             <div class="tt">유가은 학우님, <em>1만원 할인쿠폰</em>이 적용됐어요</div>
-            <div class="ds">발급 신청 시 쿠폰이 자동으로 적용됩니다 · 자격증 1건마다 1만원 할인</div>
+            <div class="ds">합격 후 3일 안에 신청하면 자동 적용 · 자격증 1건마다 1만원 할인</div>
           </div>
           <div class="r">
             <div class="amt">10,000<small>원</small></div>
@@ -259,7 +259,7 @@ img{display:block;max-width:100%}
   </div>
   <header class="mh">
     <span class="ham"><i></i><i></i><i></i></span>
-    
+    <a class="logo" href="#"><img src="https://korea-kca.com/StreamLine/theme/korea-kca/img/kca_logo_pc.webp" alt="한국자격증협회"><span class="lt"><b>한국자격증협회</b><small>Korea Certification Association</small></span></a>
     <a class="my" href="#">나의 강의실</a>
   </header>
   <main class="mpage">
@@ -269,7 +269,7 @@ img{display:block;max-width:100%}
       <div class="l">
         <span class="tag">🎁 학우님 전용</span>
         <div class="tt">유가은 학우님,<br><em>1만원 할인쿠폰</em> 적용 완료!</div>
-        <div class="ds">신청 시 자동 적용 · 1건마다 1만원</div>
+        <div class="ds">합격 후 3일 · 1건마다 1만원</div>
       </div>
       <div class="r">
         <div class="amt">10,000<small>원</small></div>
@@ -348,15 +348,17 @@ img{display:block;max-width:100%}
     if(e.target.closest('.js-apply')){alert('테스트 페이지입니다. 실제 발급 신청은 진행되지 않습니다.')}
   });
   render();
-  // 이번 달 말일 자정(한국 시간)까지 남은 시간
+  // 합격 시점(테스트: 첫 방문 시각)부터 3일(72시간) 뒤 소멸
   function tickTimer(){
     var now=Date.now(),kst=new Date(now+9*3600e3);
-    var mid=Date.UTC(kst.getUTCFullYear(),kst.getUTCMonth()+1,1)-9*3600e3;
+    var mid=EXP;
     var s=Math.max(0,Math.floor((mid-now)/1000)),h=Math.floor(s/3600),mi=Math.floor(s%3600/60),se=s%60;
     var dd=Math.floor(h/24);h=h%24;var t=(dd?dd+'일 ':'')+[h,mi,se].map(function(v){return String(v).padStart(2,'0')}).join(':');
     document.querySelectorAll('.js-timer').forEach(function(e){e.textContent=t});
   }
-  (function(){var k=new Date(Date.now()+9*3600e3),last=new Date(Date.UTC(k.getUTCFullYear(),k.getUTCMonth()+1,0));document.querySelectorAll('.js-expd').forEach(function(e){e.textContent=(last.getUTCMonth()+1)+'월 '+last.getUTCDate()+'일'})})();
+  var KEY='kca_coupon_start_v1',start;try{if(/[?&]reset=1/.test(location.search))localStorage.removeItem(KEY);start=+localStorage.getItem(KEY);if(!start){start=Date.now();localStorage.setItem(KEY,String(start))}}catch(e){start=Date.now()}
+  var EXP=start+72*3600e3;
+  (function(){var k=new Date(EXP+9*3600e3);var s=(k.getUTCMonth()+1)+'월 '+k.getUTCDate()+'일 '+String(k.getUTCHours()).padStart(2,'0')+':'+String(k.getUTCMinutes()).padStart(2,'0');document.querySelectorAll('.js-expd').forEach(function(e){e.textContent=s})})();
   tickTimer();setInterval(tickTimer,1000);
 })();
 </script>
