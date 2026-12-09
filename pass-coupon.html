@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>[테스트] 시험 합격 확인 · 쿠폰 적용 | 한국자격증협회</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="common.css?v=2">
+<style>
+/* ===== 이 페이지 전용 ===== */
+.pass-hero{background:var(--bg-soft);padding:72px 0 96px}
+.pass-grid{display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:start}
+.pass-title{font-size:42px;font-weight:800;letter-spacing:-.02em;margin:10px 0 44px}
+.row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.row-head h3{font-size:17px;font-weight:700}
+.chip-done{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text-2);background:#fff;border:1px solid var(--line-blue);border-radius:999px;padding:7px 14px}
+.chip-done svg{color:var(--primary)}
+.card{background:#fff;border-radius:16px;border:1px solid var(--line)}
+.course{display:flex;align-items:center;gap:24px;padding:24px 28px}
+.course img{width:144px;height:96px;object-fit:cover;border-radius:10px;flex:none}
+.course .meta{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--text-2);margin-bottom:10px;flex-wrap:wrap}
+.course .meta span{display:inline-flex;align-items:center;gap:6px}
+.course .meta .gov{font-weight:600;color:var(--text)}
+.course .meta img{width:18px;height:18px;border-radius:50%}
+.course h4{font-size:22px;font-weight:700;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.badge-pass{font-size:13px;font-weight:700;color:var(--primary-dark);background:var(--primary-soft);border:1px solid var(--line-blue);border-radius:999px;padding:4px 10px}
+.course .date{margin-left:auto;text-align:right;flex:none}
+.course .date small{display:block;font-size:14px;color:var(--text-3);margin-bottom:8px}
+.course .date b{font-size:19px;font-weight:700}
+.steps{display:flex;align-items:center;gap:18px;padding:22px 28px;margin-top:14px;flex-wrap:wrap}
+.steps > b{font-size:15px;margin-right:4px}
+.step{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text-2)}
+.step i{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:inline-grid;place-items:center;font-style:normal;font-size:12px}
+.step.on{background:var(--primary-soft);border:1px solid var(--line-blue);border-radius:999px;padding:6px 14px 6px 6px;color:var(--primary-dark)}
+.step.on i{background:var(--primary);border-color:var(--primary);color:#fff}
+.steps .arrow{color:var(--text-3);font-size:13px}
+.steps .note{margin-left:auto;font-size:13px;color:var(--text-3)}
+.deadline{display:flex;align-items:center;gap:20px;padding:22px 28px;margin-top:14px;background:#eef3fe;border:1px solid var(--line-blue);border-radius:16px}
+.deadline .ico{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--primary-dark);flex:none}
+.deadline small{display:block;font-size:13px;font-weight:700;color:var(--primary);margin-bottom:4px}
+.deadline .d{font-size:24px;font-weight:800;color:var(--primary-dark)}
+.deadline .d em{font-style:normal;font-size:15px;font-weight:700;color:var(--text);margin-left:8px}
+.deadline .note{margin-left:auto;font-size:14px;color:var(--text-2)}
+.side{position:sticky;top:96px}
+.side .card{padding:28px 24px}
+.side h3{font-size:19px;font-weight:700;margin-bottom:12px}
+.side p{font-size:14px;color:var(--text-2);line-height:1.7;margin-bottom:24px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border-radius:12px;font-size:16px;font-weight:700}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-line{border:1px solid var(--text);background:#fff;margin-top:12px}
+.side .links{display:flex;justify-content:center;gap:28px;margin-top:22px;font-size:14px;font-weight:600;color:var(--text-2)}
+.side .links a::after{content:" ⌄";font-size:12px}
+
+.sec{padding:110px 0}
+.sec-label{font-size:14px;font-weight:700;color:var(--primary)}
+.sec-title{font-size:40px;font-weight:800;line-height:1.35;letter-spacing:-.02em;margin:14px 0 28px}
+.checks{display:flex;align-items:center;gap:28px;flex-wrap:wrap;font-size:15px;color:var(--text-2);margin-bottom:44px}
+.checks span{display:inline-flex;align-items:center;gap:10px}
+.checks span::before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:inline-grid;place-items:center;font-size:12px;font-weight:800}
+.checks small{color:var(--text-3);font-size:13px;padding-left:24px;border-left:1px solid var(--line)}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cert{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/2}
+.cert img{width:100%;height:100%;object-fit:cover}
+.cert b{position:absolute;right:22px;bottom:20px;color:#fff;font-size:19px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+
+.reviews{background:#1b2230;color:#fff}
+.reviews .sec-title{color:#fff;margin-bottom:12px}
+.reviews .sub{display:flex;justify-content:space-between;align-items:center;margin-bottom:44px;color:#aab3c2;font-size:15px}
+.more{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:15px}
+.more i{width:32px;height:32px;border-radius:50%;border:1px solid #4a5465;display:grid;place-items:center;font-style:normal}
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rv{background:#fff;color:var(--text);border-radius:16px;overflow:hidden}
+.rv .thumb{display:block;aspect-ratio:3/2}
+.rv .thumb img{width:100%;height:100%;object-fit:cover}
+.rv .body{padding:22px 24px}
+.rv .who{font-size:14px;color:var(--text-2)}
+.rv h4{font-size:18px;font-weight:700;margin:12px 0 22px}
+.rv .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--text-2)}
+.tag{font-size:13px;font-weight:700;color:var(--primary-dark);background:var(--primary-soft);border-radius:999px;padding:6px 12px}
+
+/* ===== 쿠폰 적용 신청 카드 (시안: 발급신청 페이지 시안) ===== */
+.dday-box{background:#fff4f4;border:1.5px solid #fbcaca;border-radius:16px;padding:18px 22px;margin:0 0 22px}
+.dday-box b{display:block;font-size:19px;font-weight:800;color:var(--text)}
+.dday-box b em{font-style:normal;color:#dc2626}
+.dday-box span{display:block;margin-top:6px;font-size:15px;color:#dc2626}
+.pay .r{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:var(--text-2);margin-bottom:14px}
+.pay .r b{font-weight:500;color:var(--text-2)}
+.pay .r .cp{font-weight:800;color:#2563eb}
+.pay hr{border:0;border-top:1px solid var(--line);margin:4px 0 22px}
+.pay .tot{display:flex;justify-content:space-between;align-items:center}
+.pay .tot > span{font-size:17px;font-weight:800;color:var(--text)}
+.pay .tot div{display:flex;align-items:baseline;gap:10px}
+.pay .tot s{font-size:15px;color:#9aa3b2}
+.pay .tot strong{font-size:32px;font-weight:900;letter-spacing:-.02em;color:var(--text)}
+.pay .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.pay .chips span{font-size:14px;color:var(--text-2);background:#f1f4f9;border-radius:999px;padding:7px 14px}
+.btn-apply{display:flex;align-items:center;justify-content:center;width:100%;height:60px;border-radius:14px;background:#2563eb;color:#fff;font-size:19px;font-weight:800;box-shadow:0 10px 22px rgba(37,99,235,.28)}
+.btn-apply:hover{background:#1d4ed8}
+.score-link{display:block;width:max-content;margin:20px auto 0;font-size:15px;color:var(--text-2);text-decoration:underline;text-underline-offset:4px}
+.side .card.apply{padding:30px 28px 30px}
+.side .card.apply h3{font-size:24px;font-weight:800;margin-bottom:8px}
+.side .card.apply > p{font-size:16px;margin-bottom:20px}
+
+/* ===== 모바일 전용 요소 (PC에서는 숨김) ===== */
+.mo-only{display:none}
+
+/* ===== 반응형 ===== */
+@media (max-width:1100px){
+  .pass-grid{grid-template-columns:1fr}
+  .side{position:static}
+}
+/* ===== 모바일 (시안 mo시험합격 기준) ===== */
+@media (max-width:768px){
+  .pc-only{display:none !important}
+  .mo-only{display:block}
+  body{padding-bottom:84px}
+
+  .pass-hero{padding:32px 0 44px}
+  .pass-title{font-size:28px;margin:12px 0 12px}
+  .lead{font-size:15px;line-height:1.65;color:var(--text-2);margin-bottom:30px}
+  .row-head{margin-bottom:12px}
+  .row-head h3{font-size:18px}
+
+  .course{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:14px;border-radius:18px;border:0;box-shadow:0 2px 10px rgba(20,40,90,.04)}
+  .course img{width:118px;height:84px;border-radius:10px}
+  .course .meta{font-size:12px;margin-bottom:6px}
+  .course .meta img{width:15px;height:15px}
+  .course h4{font-size:18px;margin-bottom:8px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12px}
+  .kv dt{color:var(--text-3)}
+  .kv dd{font-weight:700;color:var(--text-2);font-size:13px}
+  .course .score{grid-column:1/-1;position:relative;display:flex;align-items:center;justify-content:center;height:46px;margin-top:14px;border:1.5px solid var(--text);border-radius:10px;font-size:15px;font-weight:700}
+  .course .score::before{content:"";position:absolute;left:-1px;right:-1px;top:-15px;border-top:1px solid var(--line)}
+
+  .deadline{display:grid;grid-template-columns:auto 1fr auto;gap:0 14px;align-items:center;padding:18px;margin-top:14px;background:#f2f4f8;border:1px solid #e3e6ec;border-radius:16px}
+  .deadline .ico{width:40px;height:40px;color:var(--text)}
+  .deadline small{font-size:13px;font-weight:500;color:var(--text-2);margin-bottom:2px}
+  .deadline .d{font-size:22px;color:var(--text)}
+  .deadline .d em{display:none}
+  .dl-date{text-align:right;font-size:14px;line-height:1.5}
+  .dl-date b{display:block}
+  .deadline .note{grid-column:1/-1;margin:14px 0 0;padding-top:14px;border-top:1px solid #dfe2e8;font-size:13px;line-height:1.6;color:var(--text-2)}
+
+  .mo-steps{margin-top:22px}
+  .mo-steps .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .mo-steps h3{font-size:18px;font-weight:700}
+  .mo-steps .head span{font-size:12px;color:var(--text-2)}
+  .mo-steps ol{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;padding:16px 8px 14px;border:0;border-radius:16px}
+  .mo-steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text-2)}
+  .mo-steps li i{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;border:1px solid #d6dae2;background:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--text-2)}
+  .mo-steps li + li::before{content:"";position:absolute;top:14px;right:50%;width:100%;border-top:1.5px solid #e1e4ea}
+  .mo-steps li.on{color:#5b8ff0}
+  .mo-steps li.on i{background:var(--primary);border-color:var(--primary);color:#fff}
+  .ask{display:flex;align-items:center;gap:6px;margin-top:16px;font-size:13px;color:var(--text-2)}
+  .ask i{width:16px;height:16px;border-radius:50%;background:#8a909b;color:#fff;font-style:normal;font-size:10px;font-weight:800;display:grid;place-items:center}
+  .ask a{border:1px solid #d6dae2;background:#fff;border-radius:999px;padding:4px 10px;font-weight:700;color:var(--text)}
+
+  .sec{padding:40px 0 48px}
+  .sec-label{font-size:13px}
+  .sec-title{font-size:25px;line-height:1.4;margin:12px 0 18px}
+  .checks{gap:10px;flex-direction:column;align-items:flex-start;font-size:14px;margin-bottom:26px}
+  .checks small{border:0;padding:0;margin-top:4px;color:var(--text-2)}
+  .cert-grid{grid-template-columns:1fr;gap:12px}
+  .cert{aspect-ratio:4/2.7}
+
+  .reviews{background:#0c1a36}
+  .reviews .sec-title{font-size:25px}
+  .reviews .sub{margin-bottom:22px;font-size:14px;line-height:1.6}
+  .rv-grid{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .rv-grid::-webkit-scrollbar{display:none}
+  .rv{flex:0 0 100%;scroll-snap-align:start}
+  .rv h4{font-size:16px;margin:10px 0 16px}
+  .rv .body{padding:16px 18px}
+  .rv .tag::before{content:"✓ "}
+  .rv-nav{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:22px}
+  .rv-nav button{width:46px;height:46px;border-radius:50%;border:1px solid #2c3a57;background:#13233f;color:#fff;font-size:20px}
+  .rv-nav span{border:1px solid #2c3a57;background:#13233f;border-radius:999px;padding:12px 18px;font-size:15px;color:#8d99ae}
+  .rv-nav b{color:#fff}
+
+  .course .when{font-size:13px;color:var(--text-3);margin-top:4px}
+  .m-pay{margin-top:14px}
+  .m-pay .dday-box{margin:0 0 14px;padding:16px 18px}
+  .m-pay .dday-box b{font-size:17px}
+  .m-pay .dday-box span{font-size:14px}
+  .m-pay .card{padding:20px 18px;border:0;border-radius:18px;box-shadow:0 2px 10px rgba(20,40,90,.05)}
+  .m-pay .tot strong{font-size:28px}
+  .m-pay .chips span{font-size:13px;padding:6px 12px}
+  .m-pay .btn-apply{height:56px;font-size:17px}
+  .mo-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  .mo-cta a{display:flex;align-items:center;justify-content:center;height:56px;border-radius:12px;background:var(--primary);color:#fff;font-size:17px;font-weight:700}
+}
+</style>
+</head>
+<body>
+<div class="test-ribbon">테스트 페이지 · 실제 서비스 화면이 아닙니다</div>
+
+<div id="header"></div>
+
+<main>
+  <section class="pass-hero">
+    <div class="wrap pass-grid">
+      <div>
+        <p class="sec-label">시험 합격 확인</p>
+        <h1 class="pass-title">축하합니다, <span data-f="name"></span>님</h1>
+        <p class="mo-only lead">이제 자격증 발급만 남았어요</p>
+
+        <div class="row-head">
+          <h3>합격 정보</h3>
+          <span class="chip-done pc-only"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>합격 판정 완료</span>
+        </div>
+
+        <div class="card course">
+          <img data-src="thumb" alt="">
+          <div>
+            <div class="meta">
+              <span class="gov"><img src="assets/gov.png" alt=""><span data-f="ministry"></span></span>
+              <span class="pc-only">🛡 정식 등록번호 <span data-f="regNo"></span></span><span class="mo-only">· 자격등록 <span data-f="regNo"></span></span>
+            </div>
+            <h4><span data-f="course"></span> <span class="badge-pass">최종 합격</span></h4>
+            <p class="mo-only when">응시일 <span data-f="examDate"></span></p>
+          </div>
+          <div class="date pc-only"><small>응시일</small><b data-f="examDate"></b></div>
+          
+        </div>
+
+        <div class="card steps pc-only">
+          <b>발급 절차</b>
+          <span class="step on"><i>1</i>발급 신청</span><span class="arrow">›</span>
+          <span class="step"><i>2</i>결제</span><span class="arrow">›</span>
+          <span class="step"><i>3</i>제작</span><span class="arrow">›</span>
+          <span class="step"><i>4</i>배송</span>
+          <span class="note">총 4단계 · 신청부터 배송까지</span>
+        </div>
+
+        <div class="deadline pc-only">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div>
+            <small>발급 신청 기한</small>
+            <span class="d" data-f="dday"></span>
+          </div>
+          <div class="mo-only dl-date"><b data-f="deadline"></b><b>까지 신청</b></div>
+          <span class="note">발급기간 경과 시 해당 학습 내용이 자동으로 초기화가 됩니다.</span>
+        </div>
+
+        <!-- 모바일 전용: 쿠폰 적용 신청 영역 (시안) -->
+        <div class="mo-only m-pay">
+          <div class="dday-box"><b><em data-f="dday"></em> · <span class="js-dl"></span>까지 신청</b><span>기한이 지나면 학습 내용이 초기화돼요</span></div>
+          <div class="card"><div class="pay">
+            <div class="r"><span>자격증 발급비</span><b class="js-fee">90,000원</b></div>
+            <div class="r js-cprow"><span>학우님 할인쿠폰 (자동 적용)</span><b class="cp">−10,000원</b></div>
+            <hr>
+            <div class="tot"><span>결제 금액</span><div><s class="js-orig">90,000원</s><strong class="js-total">80,000원</strong></div></div>
+            <div class="chips"><span>상장형 + 카드형</span><span>상장 케이스</span><span>배송비 무료</span></div>
+            <a class="btn-apply" href="issue-coupon.html"><span class="js-total">80,000원</span>으로 발급 신청하기</a>
+            <a class="score-link" href="#">합격 성적 확인하기</a>
+          </div></div>
+        </div>
+
+        <!-- 모바일 전용: 발급 절차 단계 표시 -->
+        <div class="mo-only mo-steps">
+          <div class="head"><h3>발급 절차</h3><span>총 4단계 · 신청부터 배송까지</span></div>
+          <ol class="card">
+            <li class="on"><i>1</i>발급 신청</li><li><i>2</i>결제</li><li><i>3</i>제작</li><li><i>4</i>배송</li>
+          </ol>
+          <p class="ask"><i>i</i>발급 관련 문의 <a href="tel:1600-6735">1600-6735</a> (평일 9시~18시)</p>
+        </div>
+      </div>
+
+      <aside class="side pc-only">
+        <div class="card apply">
+          <h3>자격증 발급 신청</h3>
+          <p>이제 자격증 발급만 남았어요</p>
+          <div class="dday-box"><b><em data-f="dday"></em> · <span class="js-dl"></span>까지 신청</b><span>기한이 지나면 학습 내용이 초기화돼요</span></div>
+          <div class="pay">
+            <div class="r"><span>자격증 발급비</span><b class="js-fee">90,000원</b></div>
+            <div class="r js-cprow"><span>학우님 할인쿠폰 (자동 적용)</span><b class="cp">−10,000원</b></div>
+            <hr>
+            <div class="tot"><span>결제 금액</span><div><s class="js-orig">90,000원</s><strong class="js-total">80,000원</strong></div></div>
+            <div class="chips"><span>상장형 + 카드형</span><span>상장 케이스</span><span>배송비 무료</span></div>
+            <a class="btn-apply" href="issue-coupon.html"><span class="js-total">80,000원</span>으로 발급 신청하기</a>
+            <a class="score-link" href="#">합격 성적 확인하기</a>
+          </div>
+        </div>
+        <div class="links"><a href="#cert">자격증 실물 보기</a><a href="#review">합격 후기</a></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" id="cert">
+    <div class="wrap">
+      <p class="sec-label">자격증 발급 및 취득 안내</p>
+      <h2 class="sec-title pc-only">믿을 수 있는 정식 등록 자격증,<br>상장형과 카드형으로 동시에 발급됩니다</h2>
+      <h2 class="sec-title mo-only">믿을 수 있는 정식 등록 자격증<br>상장형·카드형 동시 발급</h2>
+      <div class="checks">
+        <span>한국직업능력연구원 정식등록 자격증</span>
+        <span>공식 협회 발급번호 부여</span>
+        <span>상장형 · 카드형 동시 발급</span>
+        <small>* 자격증 발급 시 배송비 무료</small>
+      </div>
+      <div class="cert-grid">
+        <div class="cert"><img src="assets/cert_frame.jpg" alt=""><b>상장형 자격증</b></div>
+        <div class="cert"><img src="assets/cert_card.jpg" alt=""><b>카드형 자격증</b></div>
+        <div class="cert"><img src="assets/cert_case.jpg" alt=""><b>전용 상장 케이스</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec reviews" id="review">
+    <div class="wrap">
+      <p class="sec-label">취업 후기</p>
+      <h2 class="sec-title">자격증을 발급받고<br>이렇게 활용했습니다</h2>
+      <div class="sub"><span>먼저 발급받으신 분들이 자격증을 어디에, 어떻게 쓰셨는지 확인해 보세요.</span><a class="more pc-only" href="#">합격후기 전체보기 <i>›</i></a></div>
+      <div class="rv-grid" id="rvGrid">
+        <article class="rv"><a class="thumb" href="#"><img src="assets/review1.jpg" alt=""></a><div class="body"><p class="who">최○은 · 병원동행매니저</p><h4>병원동행매니저 자격증으로 시작된 인생 2막</h4><div class="foot"><span class="tag">취업 성공</span><span>종합병원 동행서비스 · 취득 후 3주</span></div></div></article>
+        <article class="rv"><a class="thumb" href="#"><img src="assets/review2.jpg" alt=""></a><div class="body"><p class="who">장○연 · 병원코디네이터</p><h4>"20대 사회 초년생 자격증 덕에 취직했어요!"</h4><div class="foot"><span class="tag">취업 성공</span><span>피부과의원 · 취득 후 1개월</span></div></div></article>
+        <article class="rv"><a class="thumb" href="#"><img src="assets/review3.jpg" alt=""></a><div class="body"><p class="who">한○진 · 커피바리스타전문가</p><h4>"자격증 취득 세 달만에 카페 매니저가 됐어요"</h4><div class="foot"><span class="tag">창업·부업</span><span>개인 카페 · 취득 후 3개월</span></div></div></article>
+      </div>
+      <div class="mo-only rv-nav"><button type="button" data-dir="-1" aria-label="이전">‹</button><span><b id="rvNow">01</b> / 03</span><button type="button" data-dir="1" aria-label="다음">›</button></div>
+    </div>
+  </section>
+</main>
+
+<!-- 모바일 전용: 화면 아래 고정 발급 버튼 -->
+<div class="mo-only mo-cta"><a href="issue-coupon.html"><span class="js-total">80,000원</span>으로 발급 신청하기</a></div>
+
+<div id="footer"></div>
+
+<script src="common.js?v=2"></script>
+<script>
+/* ===== 예시 데이터: 여기만 바꾸면 화면 내용이 바뀝니다 ===== */
+const PASS = {
+  name: '유가은',
+  course: '네트워크전문가 1급',
+  ministry: '과학기술정보통신부',
+  regNo: '2019-003798',
+  examDate: '2026.09.29',
+  deadline: '오늘 23:59',
+  dday: 'D-Day',
+  thumb: 'assets/course_network.jpg'
+};
+document.querySelectorAll('[data-f]').forEach(el => {
+  const k = el.dataset.f;
+  el.innerHTML = (k === 'dday' && !el.closest('.dday-box')) ? `${PASS.dday}<em>${PASS.deadline}까지 신청</em>` : PASS[k];
+});
+document.querySelectorAll('.js-dl').forEach(el => el.textContent = PASS.deadline);
+/* 쿠폰: 주소 끝에 ?coupon=0 을 붙이면 쿠폰 없는 학우 화면(할인 줄 없이 90,000원) */
+const FEE = 90000, COUPON = /[?&]coupon=0/.test(location.search) ? 0 : 10000;
+const won = n => n.toLocaleString('ko-KR') + '원';
+document.querySelectorAll('.js-fee').forEach(el => el.textContent = won(FEE));
+document.querySelectorAll('.js-total').forEach(el => el.textContent = won(FEE - COUPON));
+document.querySelectorAll('.js-cprow,.js-orig').forEach(el => { if (!COUPON) el.style.display = 'none'; });
+/* 머리말 이름도 예시 학우 이름으로 */
+document.querySelectorAll('.gnb .user').forEach(el => { el.innerHTML = '<i>' + PASS.name[0] + '</i>' + PASS.name + ' 님 ⌄'; });
+
+/* 모바일 후기 슬라이드 (01 / 03) */
+const rvGrid = document.getElementById('rvGrid');
+const rvNow = document.getElementById('rvNow');
+const rvIndex = () => Math.round(rvGrid.scrollLeft / rvGrid.clientWidth);
+rvGrid.addEventListener('scroll', () => { rvNow.textContent = String(rvIndex() + 1).padStart(2, '0'); });
+document.querySelectorAll('.rv-nav button').forEach(b => b.addEventListener('click', () => {
+  const n = Math.max(0, Math.min(2, rvIndex() + Number(b.dataset.dir)));
+  rvGrid.scrollTo({ left: n * rvGrid.clientWidth, behavior: 'smooth' });
+}));
+document.querySelectorAll('[data-src]').forEach(el => el.src = PASS[el.dataset.src]);
+</script>
+</body>
+</html>
