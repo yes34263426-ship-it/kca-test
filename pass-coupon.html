@@ -84,7 +84,8 @@
 .dday-box{background:#fff4f4;border:1.5px solid #fbcaca;border-radius:16px;padding:18px 22px;margin:0 0 22px}
 .dday-box b{display:block;font-size:19px;font-weight:800;color:var(--text)}
 .dday-box b em{font-style:normal;color:#dc2626}
-.dday-box span{display:block;margin-top:6px;font-size:15px;color:#dc2626}
+.dday-box .sub{display:block;margin-top:6px;font-size:15px;color:#dc2626}
+.course .meta .mo-only{display:none}
 .pay .r{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:var(--text-2);margin-bottom:14px}
 .pay .r b{font-weight:500;color:var(--text-2)}
 .pay .r .cp{font-weight:800;color:#2563eb}
@@ -183,7 +184,14 @@
   .m-pay{margin-top:14px}
   .m-pay .dday-box{margin:0 0 14px;padding:16px 18px}
   .m-pay .dday-box b{font-size:17px}
-  .m-pay .dday-box span{font-size:14px}
+  .m-pay .dday-box .sub{font-size:14px}
+  .course .meta .mo-only{display:inline}
+  .course .meta{gap:4px;flex-wrap:nowrap;white-space:nowrap}
+  .course .meta .gov{flex:none}
+  .course .meta .gov img{display:none}
+  .mo-cta{transition:transform .2s}
+  .mo-cta.hide{transform:translateY(110%)}
+  .course > div{min-width:0}
   .m-pay .card{padding:20px 18px;border:0;border-radius:18px;box-shadow:0 2px 10px rgba(20,40,90,.05)}
   .m-pay .tot strong{font-size:28px}
   .m-pay .chips span{font-size:13px;padding:6px 12px}
@@ -246,7 +254,7 @@
 
         <!-- 모바일 전용: 쿠폰 적용 신청 영역 (시안) -->
         <div class="mo-only m-pay">
-          <div class="dday-box"><b><em data-f="dday"></em> · <span class="js-dl"></span>까지 신청</b><span>기한이 지나면 학습 내용이 초기화돼요</span></div>
+          <div class="dday-box"><b><em data-f="dday"></em> · <span class="js-dl"></span>까지 신청</b><span class="sub">기한이 지나면 학습 내용이 초기화돼요</span></div>
           <div class="card"><div class="pay">
             <div class="r"><span>자격증 발급비</span><b class="js-fee">90,000원</b></div>
             <div class="r js-cprow"><span>학우님 할인쿠폰 (자동 적용)</span><b class="cp">−10,000원</b></div>
@@ -272,7 +280,7 @@
         <div class="card apply">
           <h3>자격증 발급 신청</h3>
           <p>이제 자격증 발급만 남았어요</p>
-          <div class="dday-box"><b><em data-f="dday"></em> · <span class="js-dl"></span>까지 신청</b><span>기한이 지나면 학습 내용이 초기화돼요</span></div>
+          <div class="dday-box"><b><em data-f="dday"></em> · <span class="js-dl"></span>까지 신청</b><span class="sub">기한이 지나면 학습 내용이 초기화돼요</span></div>
           <div class="pay">
             <div class="r"><span>자격증 발급비</span><b class="js-fee">90,000원</b></div>
             <div class="r js-cprow"><span>학우님 할인쿠폰 (자동 적용)</span><b class="cp">−10,000원</b></div>
@@ -351,6 +359,9 @@ const won = n => n.toLocaleString('ko-KR') + '원';
 document.querySelectorAll('.js-fee').forEach(el => el.textContent = won(FEE));
 document.querySelectorAll('.js-total').forEach(el => el.textContent = won(FEE - COUPON));
 document.querySelectorAll('.js-cprow,.js-orig').forEach(el => { if (!COUPON) el.style.display = 'none'; });
+/* 모바일: 카드 안 신청 버튼이 보일 때는 하단 고정 버튼을 숨겨 버튼이 두 개로 보이지 않게 */
+const moCta = document.querySelector('.mo-cta'), inBtn = document.querySelector('.m-pay .btn-apply');
+if (moCta && inBtn && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => moCta.classList.toggle('hide', e.isIntersecting || e.boundingClientRect.top > innerHeight))).observe(inBtn);
 /* 머리말 이름도 예시 학우 이름으로 */
 document.querySelectorAll('.gnb .user').forEach(el => { el.innerHTML = '<i>' + PASS.name[0] + '</i>' + PASS.name + ' 님 ⌄'; });
 
