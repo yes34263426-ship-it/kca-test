@@ -200,6 +200,13 @@
   .mo-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
   .mo-cta a{display:flex;align-items:center;justify-content:center;height:56px;border-radius:12px;background:var(--primary);color:#fff;font-size:17px;font-weight:700}
 }
+
+/* 기한 여유(D-3 이상)일 때는 빨간 경고 대신 차분한 파랑 */
+.dday-box.calm{background:#f3f6fd;border-color:#d6e0f5}
+.dday-box.calm b em{color:#2563eb}
+.dday-box.calm .sub{color:#4b5563}
+.pay .r .spu{display:block;margin-top:2px;font-size:12.5px;color:#9aa3b2}
+.pay .r{align-items:flex-start}
 </style>
 </head>
 <body>
@@ -258,7 +265,7 @@
           <div class="dday-box"><b><em data-f="dday"></em> · <span class="js-dl"></span>까지 신청</b><span class="sub">기한이 지나면 수강·시험 기록이 초기화돼 처음부터 다시 해야 해요</span></div>
           <div class="card"><div class="pay">
             <div class="r"><span>자격증 발급비</span><b class="js-fee">90,000원</b></div>
-            <div class="r js-cprow"><span>학우님 할인쿠폰 (자동 적용)</span><b class="cp">−10,000원</b></div>
+            <div class="r js-cprow"><span>학우님 할인쿠폰 (자동 적용)<small class="spu"><span class="js-spu"></span>까지 신청 시</small></span><b class="cp">−10,000원</b></div>
             <hr>
             <div class="tot"><span>결제 금액</span><div><s class="js-orig">90,000원</s><strong class="js-total">80,000원</strong></div></div>
             <div class="chips"><span>상장형 + 카드형</span><span>상장 케이스</span><span>배송비 무료</span></div>
@@ -284,7 +291,7 @@
           <div class="dday-box"><b><em data-f="dday"></em> · <span class="js-dl"></span>까지 신청</b><span class="sub">기한이 지나면 수강·시험 기록이 초기화돼 처음부터 다시 해야 해요</span></div>
           <div class="pay">
             <div class="r"><span>자격증 발급비</span><b class="js-fee">90,000원</b></div>
-            <div class="r js-cprow"><span>학우님 할인쿠폰 (자동 적용)</span><b class="cp">−10,000원</b></div>
+            <div class="r js-cprow"><span>학우님 할인쿠폰 (자동 적용)<small class="spu"><span class="js-spu"></span>까지 신청 시</small></span><b class="cp">−10,000원</b></div>
             <hr>
             <div class="tot"><span>결제 금액</span><div><s class="js-orig">90,000원</s><strong class="js-total">80,000원</strong></div></div>
             <div class="chips"><span>상장형 + 카드형</span><span>상장 케이스</span><span>배송비 무료</span></div>
@@ -347,10 +354,29 @@ const PASS = {
   ministry: '과학기술정보통신부',
   regNo: '2019-003798',
   examDate: '2026.09.29',
-  deadline: '오늘 23:59',
-  dday: 'D-Day',
+  deadline: '',   // 아래에서 자동 계산 (합격 후 7일째 23:59)
+  dday: '',
   thumb: 'assets/course_network.jpg'
 };
+/* 발급 신청 기한: 합격일 포함 7일째 23:59 (과정 안내 "합격 후 7일 이내")
+   발급 지원(1만원)은 합격 후 3일(72시간). 합격 시각은 테스트용으로 첫 방문 시각을 씀 (발급신청 페이지와 같은 값 공유).
+   ?reset=1 : 첫 방문 시각 초기화, ?d=숫자 : 남은 일수 미리보기 */
+const ISSUE_DAYS = 7, SUPPORT_HOURS = 72;
+const KEY = 'kca_coupon_start_v1';
+let START; try { if (/[?&]reset=1/.test(location.search)) localStorage.removeItem(KEY); START = +localStorage.getItem(KEY); if (!START) { START = Date.now(); localStorage.setItem(KEY, String(START)); } } catch (e) { START = Date.now(); }
+const kst = t => new Date(t + 9 * 3600e3);
+const dayNo = t => Math.floor((t + 9 * 3600e3) / 86400e3);
+const W = '일월화수목금토';
+let left = dayNo(START) + (ISSUE_DAYS - 1) - dayNo(Date.now());
+const mq = location.search.match(/[?&]d=(\d+)/); if (mq) left = +mq[1];
+left = Math.max(0, left);
+const dl = kst(Date.now() + left * 86400e3);
+PASS.dday = left === 0 ? 'D-Day' : 'D-' + left;
+PASS.deadline = left === 0 ? '오늘 23:59' : (dl.getUTCMonth() + 1) + '월 ' + dl.getUTCDate() + '일(' + W[dl.getUTCDay()] + ') 23:59';
+const sp = kst(START + SUPPORT_HOURS * 3600e3);
+const SUPPORT_UNTIL = (sp.getUTCMonth() + 1) + '월 ' + sp.getUTCDate() + '일(' + W[sp.getUTCDay()] + ') ' + String(sp.getUTCHours()).padStart(2, '0') + ':' + String(sp.getUTCMinutes()).padStart(2, '0');
+document.querySelectorAll('.dday-box').forEach(b => b.classList.toggle('calm', left >= 3));
+document.querySelectorAll('.js-spu').forEach(e => e.textContent = SUPPORT_UNTIL);
 document.querySelectorAll('[data-f]').forEach(el => {
   const k = el.dataset.f;
   el.innerHTML = (k === 'dday' && !el.closest('.dday-box')) ? `${PASS.dday}<em>${PASS.deadline}까지 신청</em>` : PASS[k];
