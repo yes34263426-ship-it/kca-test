@@ -207,6 +207,15 @@
 .dday-box.calm .sub{color:#4b5563}
 .pay .r .spu{display:block;margin-top:2px;font-size:12.5px;color:#9aa3b2}
 .pay .r{align-items:flex-start}
+
+/* ===== 2026-12-09 발급신청 경고강조 시안 ===== */
+.dday-box{background:#fff5f5;border:2px solid #f26b6b;border-radius:16px;padding:20px 22px}
+.dday-box b{font-size:19px;font-weight:800;color:#111827}
+.dday-box b em{color:#e5484d}
+.dday-box .sub{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed #f5a3a3;font-size:15px;font-weight:700;line-height:1.55;color:#c81e1e}
+.dday-box .sub .ex{flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:14px;font-weight:900;display:grid;place-items:center}
+.dday-box .sub mark{background:linear-gradient(transparent 55%,#fdd3d3 55%);color:inherit;padding:0 1px}
+@media (max-width:768px){.m-pay .dday-box{padding:16px 16px}.m-pay .dday-box b{font-size:16.5px}.m-pay .dday-box .sub{font-size:14px;gap:8px}}
 </style>
 </head>
 <body>
@@ -262,7 +271,7 @@
 
         <!-- 모바일 전용: 쿠폰 적용 신청 영역 (시안) -->
         <div class="mo-only m-pay">
-          <div class="dday-box"><b><em data-f="dday"></em> · <span class="js-dl"></span>까지 신청</b><span class="sub">기한이 지나면 수강·시험 기록이 초기화돼 처음부터 다시 해야 해요</span></div>
+          <div class="dday-box"><b><em data-f="dday"></em> · <span class="js-dl"></span>까지 신청</b><span class="sub"><i class="ex">!</i><span>기한이 지나면 <mark>수강·시험 기록이 초기화</mark>돼<br>처음부터 다시 해야 해요</span></span></div>
           <div class="card"><div class="pay">
             <div class="r"><span>자격증 발급비</span><b class="js-fee">90,000원</b></div>
             <div class="r js-cprow"><span>학우님 할인쿠폰 (자동 적용)<small class="spu"><span class="js-spu"></span>까지 신청 시</small></span><b class="cp">−10,000원</b></div>
@@ -288,7 +297,7 @@
         <div class="card apply">
           <h3>자격증 발급 신청</h3>
           <p>이제 자격증 발급만 남았어요</p>
-          <div class="dday-box"><b><em data-f="dday"></em> · <span class="js-dl"></span>까지 신청</b><span class="sub">기한이 지나면 수강·시험 기록이 초기화돼 처음부터 다시 해야 해요</span></div>
+          <div class="dday-box"><b><em data-f="dday"></em> · <span class="js-dl"></span>까지 신청</b><span class="sub"><i class="ex">!</i><span>기한이 지나면 <mark>수강·시험 기록이 초기화</mark>돼<br>처음부터 다시 해야 해요</span></span></div>
           <div class="pay">
             <div class="r"><span>자격증 발급비</span><b class="js-fee">90,000원</b></div>
             <div class="r js-cprow"><span>학우님 할인쿠폰 (자동 적용)<small class="spu"><span class="js-spu"></span>까지 신청 시</small></span><b class="cp">−10,000원</b></div>
@@ -375,7 +384,7 @@ PASS.dday = left === 0 ? 'D-Day' : 'D-' + left;
 PASS.deadline = left === 0 ? '오늘 23:59' : (dl.getUTCMonth() + 1) + '월 ' + dl.getUTCDate() + '일(' + W[dl.getUTCDay()] + ') 23:59';
 const sp = kst(START + SUPPORT_HOURS * 3600e3);
 const SUPPORT_UNTIL = (sp.getUTCMonth() + 1) + '월 ' + sp.getUTCDate() + '일(' + W[sp.getUTCDay()] + ') ' + String(sp.getUTCHours()).padStart(2, '0') + ':' + String(sp.getUTCMinutes()).padStart(2, '0');
-document.querySelectorAll('.dday-box').forEach(b => b.classList.toggle('calm', left >= 3));
+/* 기한 박스는 남은 일수와 관계없이 항상 빨간 경고 (2026-12-09 경고강조 시안) */
 document.querySelectorAll('.js-spu').forEach(e => e.textContent = SUPPORT_UNTIL);
 document.querySelectorAll('[data-f]').forEach(el => {
   const k = el.dataset.f;
