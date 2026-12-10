@@ -255,6 +255,25 @@
   .course .meta .mo-only.reg{display:block;width:100%;white-space:normal}
 }
 </style>
+<style id="steps2-1210">
+/* 2026-12-10 PC 발급 절차 카드 개선: 단계별 설명·문의 추가, 왼쪽 빈 공간 줄임 */
+.steps2{margin-top:14px;padding:24px 28px 20px}
+.steps2 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.steps2 .hd b{font-size:16px;font-weight:700}
+.steps2 .hd span{font-size:13px;color:var(--text-3)}
+.steps2 ol{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;margin:0;padding:0}
+.steps2 li{position:relative;padding-right:14px}
+.steps2 li:not(:last-child)::after{content:"";position:absolute;top:15px;left:40px;right:10px;border-top:1.5px dashed #d6dae2}
+.steps2 li i{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;border:1px solid #d6dae2;background:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;color:var(--text-2)}
+.steps2 li b{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:15px;font-weight:700;color:var(--text)}
+.steps2 li small{display:block;margin-top:4px;font-size:13px;color:var(--text-2);line-height:1.5}
+.steps2 li.on i{background:var(--primary);border-color:var(--primary);color:#fff}
+.steps2 li.on b{color:var(--primary-dark)}
+.steps2 li.on em{font-style:normal;font-size:11px;font-weight:700;color:var(--primary);background:var(--primary-soft);border-radius:999px;padding:3px 8px}
+.steps2 .ask{display:flex;align-items:center;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--text-2)}
+.steps2 .ask i{width:18px;height:18px;border-radius:50%;background:#8a909b;color:#fff;font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center}
+.steps2 .ask a{border:1px solid #d6dae2;background:#fff;border-radius:999px;padding:4px 12px;font-weight:700;color:var(--text)}
+</style>
 </head>
 <body>
 <div class="test-ribbon">테스트 페이지 · 실제 서비스 화면이 아닙니다</div>
@@ -288,13 +307,15 @@
           
         </div>
 
-        <div class="card steps pc-only">
-          <b>발급 절차</b>
-          <span class="step on"><i>1</i>발급 신청</span><span class="arrow">›</span>
-          <span class="step"><i>2</i>결제</span><span class="arrow">›</span>
-          <span class="step"><i>3</i>제작</span><span class="arrow">›</span>
-          <span class="step"><i>4</i>배송</span>
-          <span class="note">총 4단계 · 신청부터 배송까지</span>
+        <div class="card steps2 pc-only">
+          <div class="hd"><b>발급 절차</b><span>총 4단계 · 신청부터 배송까지</span></div>
+          <ol>
+            <li class="on"><i>1</i><b>발급 신청<em>지금 단계</em></b><small>자격증 확인 후 신청</small></li>
+            <li><i>2</i><b>결제</b><small>합격자 할인 자동 적용</small></li>
+            <li><i>3</i><b>제작</b><small>상장형 · 카드형 · 전용 케이스</small></li>
+            <li><i>4</i><b>배송</b><small>결제 후 2~3일 내 택배 수령</small></li>
+          </ol>
+          <p class="ask"><i>i</i>발급 관련 문의 <a href="tel:1600-6735">1600-6735</a> (평일 9시~18시)</p>
         </div>
 
         <!-- 모바일 전용: 쿠폰 적용 신청 영역 (시안) -->
