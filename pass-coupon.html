@@ -286,7 +286,7 @@
 </style>
 <style id="pay-why">
 /* 2026-12-10 발급 신청 카드에 취득 장점 3줄 (발급 신청 페이지와 동일 문구) */
-.pay .chips:has(+ .why){margin-bottom:0}
+.pay .kit3-note + .why{margin-top:0}
 .pay .why{list-style:none;margin:16px 0 20px;padding:14px 16px;background:#f6f8fd;border-radius:12px;display:grid;gap:8px}
 .pay .why li{position:relative;padding-left:24px;font-size:14.5px;color:#374151;line-height:1.45}
 .pay .why li:before{content:'';position:absolute;left:1px;top:2px;width:16px;height:16px;border-radius:50%;background:#2563eb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
@@ -335,6 +335,15 @@
 .ps-pay{display:block;width:100%;height:56px;border:0;border-radius:14px;background:#2563eb;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
 .ps-note{margin-top:8px;text-align:center;font-size:12px;color:#8a909b}
 .ps-toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#191c22;color:#fff;font-size:14px;padding:12px 18px;border-radius:10px;z-index:2147483002;display:none;white-space:nowrap}
+</style>
+<style id="kit3">
+/* 2026-12-10 발급 카드: 글자 칩 대신 실물 사진 3장 (첫 화면에서 받게 될 실물 노출) */
+.pay .kit3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0}
+.pay .kit3 figure{margin:0}
+.pay .kit3 img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid #e6eaf2}
+.pay .kit3 figcaption{margin-top:6px;text-align:center;font-size:13px;font-weight:600;color:#374151}
+.pay .kit3-note{margin:8px 0 20px;text-align:center;font-size:12.5px;color:#6b7280}
+@media (max-width:768px){.pay .kit3{gap:6px}.pay .kit3 figcaption{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -388,7 +397,7 @@
             <div class="r js-cprow"><span>합격자 할인 (자동 적용)</span><b class="cp">−10,000원</b></div>
             <hr>
             <div class="tot"><span>결제 금액</span><div><s class="js-orig">90,000원</s><strong class="js-total">80,000원</strong></div></div>
-            <div class="chips"><span>상장형 + 카드형</span><span>전용 케이스</span><span>택배비 포함</span></div>
+            <div class="kit3"><figure><img src="assets/cert_frame.jpg" alt="상장형 자격증"><figcaption>상장형</figcaption></figure><figure><img src="assets/cert_card.jpg?v=2" alt="카드형 자격증"><figcaption>카드형</figcaption></figure><figure><img src="assets/cert_case.jpg" alt="전용 케이스"><figcaption>전용 케이스</figcaption></figure></div><p class="kit3-note">3종 모두 발송 · 택배비 포함</p>
             <ul class="why"><li>한국직업능력연구원 정식등록 자격증</li><li>협회 발급번호 부여 · 자격 진위 확인 가능</li><li>이력서 자격 사항에 바로 기재</li></ul>
             <a class="btn-apply" href="issue-coupon.html?c=network"><span class="js-total">80,000원</span>으로 발급 신청하기</a>
             <a class="score-link" href="#">합격 성적 확인하기</a>
@@ -415,7 +424,7 @@
             <div class="r js-cprow"><span>합격자 할인 (자동 적용)</span><b class="cp">−10,000원</b></div>
             <hr>
             <div class="tot"><span>결제 금액</span><div><s class="js-orig">90,000원</s><strong class="js-total">80,000원</strong></div></div>
-            <div class="chips"><span>상장형 + 카드형</span><span>전용 케이스</span><span>택배비 포함</span></div>
+            <div class="kit3"><figure><img src="assets/cert_frame.jpg" alt="상장형 자격증"><figcaption>상장형</figcaption></figure><figure><img src="assets/cert_card.jpg?v=2" alt="카드형 자격증"><figcaption>카드형</figcaption></figure><figure><img src="assets/cert_case.jpg" alt="전용 케이스"><figcaption>전용 케이스</figcaption></figure></div><p class="kit3-note">3종 모두 발송 · 택배비 포함</p>
             <ul class="why"><li>한국직업능력연구원 정식등록 자격증</li><li>협회 발급번호 부여 · 자격 진위 확인 가능</li><li>이력서 자격 사항에 바로 기재</li></ul>
             <a class="btn-apply" href="issue-coupon.html?c=network"><span class="js-total">80,000원</span>으로 발급 신청하기</a>
             <a class="score-link" href="#">합격 성적 확인하기</a>
