@@ -552,6 +552,11 @@ body.expired .pnote{display:none}
 .pnote svg{margin-top:0;width:18px;height:18px;color:#2563eb}
 .pnote b{color:#1d4ed8;font-weight:800}
 @media (max-width:900px){.pnote{align-items:flex-start;padding:12px 14px;font-size:13.5px}.pnote svg{margin-top:2px;width:16px;height:16px}}
+
+/* ===== 2026-12-10 할인 종료 화면: '할인 끝' 대신 받는 것 중심 ===== */
+body.expired .ticket{background:#0f1f4d}
+body.expired .ticket .tt em,body.expired .mt .tt em{color:#fcd34d}
+body.expired .warn,body.expired .price .dl{display:none!important}
 </style>
 </head>
 <body>
@@ -707,7 +712,7 @@ body.expired .pnote{display:none}
     var mc=document.createElement('li');mc.className='mc';mc.dataset.i=i;
     mc.innerHTML='<div class="top"><div class="th"><img src="'+IMG+it.k+'.jpg" alt="'+it.name+'"></div>'+
       '<div class="info"><div class="meta">'+gov+'<span>'+it.gov+'</span></div><div class="name">'+it.name+'</div>'+
-      '<div class="sub">등록번호 <b>'+it.reg+'</b><br>'+(EXPIRED?'정상가 발급':'할인 기한 <span class="'+(urg?'urg':'')+'"><b>'+dlText(it.d)+'</b></span>')+'</div></div>'+
+      '<div class="sub">등록번호 <b>'+it.reg+'</b><br>'+(EXPIRED?'결제 후 2~3일 내 택배 수령':'할인 기한 <span class="'+(urg?'urg':'')+'"><b>'+dlText(it.d)+'</b></span>')+'</div></div>'+
       '<span class="chk">'+tick+'</span></div>'+
       '<div class="bot"><span class="lab">발급비<small>상장형 · 카드형 · 전용 케이스</small></span><div><div class="cp"><s>'+won(PRICE)+'</s>'+won(PRICE-COUPON)+'</div></div></div>';
     m.appendChild(mc);
@@ -739,14 +744,14 @@ body.expired .pnote{display:none}
   if(EXPIRED){
     document.body.classList.add('expired');
     document.querySelectorAll('.ticket').forEach(function(t){
-      t.querySelector('.l').innerHTML='<span class="tag">할인 기간 종료</span><div class="tt">할인 기간은 끝났지만 <em>지금도 발급할 수 있어요</em></div><div class="ds">유가은 학우님<i>·</i>자격증 1건당 정상 발급비 <b>90,000원</b><i>·</i>상장형·카드형·전용 케이스 그대로 발급</div>';
-      t.querySelector('.r').innerHTML='<div class="amt">90,000<small>원</small></div><div class="exp">자격증 1건당 발급비</div><div class="due">기간 제한 없이 신청 가능</div>';
+      t.querySelector('.l').innerHTML='<span class="tag">합격자 발급 안내</span><div class="tt">합격한 자격증, <em>이제 받아보세요</em></div><div class="ds">유가은 학우님<i>·</i>상장형 + 카드형 + 전용 케이스<i>·</i>택배비 포함</div>';
+      t.querySelector('.r').innerHTML='<span class="pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>택배 수령</span><div class="big">결제 후 2~3일</div><div class="bsub">신청하신 주소로 바로 배송</div>';
     });
     document.querySelectorAll('.mt').forEach(function(t){
-      t.querySelector('.l').innerHTML='<span class="tag">할인 기간 종료</span><div class="tt"><em>지금도 발급 가능</em>해요</div><div class="ds">1건당 정상 발급비 90,000원</div>';
-      t.querySelector('.r').innerHTML='<div class="amt">90,000<small>원</small></div><div class="exp">1건당 발급비</div><span class="due">언제든 신청</span>';
+      t.querySelector('.l').innerHTML='<span class="tag">합격자 발급 안내</span><div class="tt">자격증 <em>3종 구성</em> 발급</div><div class="ds">상장형·카드형·케이스 · 택배비 포함</div>';
+      t.querySelector('.r').innerHTML='<span class="pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>택배 수령</span><div class="big">2~3일</div><div class="bsub">결제 후 배송</div>';
     });
-    document.querySelectorAll('.warn span').forEach(function(w){w.innerHTML='할인 기간(합격 후 3일)은 끝났어요. 지금 신청해도 자격증은 <b>정상 발급</b>됩니다.'});
+    document.querySelectorAll('.pay2 .row span').forEach(function(s){if(s.textContent==='정상 발급비')s.textContent='발급비'});
   }
   // 합격 시점(테스트: 첫 방문 시각)부터 3일(72시간) 뒤 소멸
   function tickTimer(){
