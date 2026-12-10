@@ -509,6 +509,18 @@ body.expired .warn i{border-color:#2563eb;color:#2563eb}
 .kset figcaption span{display:block;margin-top:3px;font-size:11px;color:#6b7280;letter-spacing:-.04em;word-break:keep-all;line-height:1.35}
 .kset .kf{margin-top:12px;background:#eff4ff;border-radius:10px;padding:11px 8px;text-align:center;font-size:12.5px;color:#4b5563;letter-spacing:-.03em;word-break:keep-all}
 .kset .kf b{color:#0f1f4d;font-weight:800}
+
+/* ===== 2026-12-10 택배비 포함 표기, 발급 구성 사진 원본 비율 ===== */
+.pay2 .row.ship b{color:#16a34a;font-weight:800}
+.pay2 .row.ship b small{color:#6b7280;font-weight:500;font-size:12px}
+.kset .kh{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px}
+.kset .kh p{grid-column:1/-1}
+.kset figure img{aspect-ratio:438/236}
+.kset .kf .kship{display:block;margin-top:4px;color:#16a34a;font-weight:800}
+.kset.mo .kh p{font-size:12px}
+.kset.mo .kb{font-size:10.5px;padding:5px 9px}
+.kset.mo figcaption b{font-size:13px}
+.kset.mo figcaption span{font-size:10.5px}
 </style>
 </head>
 <body>
@@ -575,16 +587,17 @@ body.expired .warn i{border-color:#2563eb;color:#2563eb}
           <h3 class="pt">결제 정보</h3>
           <div class="row"><span>선택한 자격증</span><b class="js-cnt">1건</b></div>
           <div class="row"><span>정상 발급비</span><b class="js-sub">90,000원</b></div>
+          <div class="row ship"><span>택배비</span><b>무료 <small>(발급비에 포함)</small></b></div>
           <div class="row sup"><span>발급 지원금<small>자격증별 합격 후 3일 이내 자동 적용</small></span><b class="js-cdis">−10,000원</b></div>
           <div class="hr"></div>
           <div class="fin"><span>최종 결제금액</span><div><strong class="js-total">80,000원</strong><small class="per">1건당 80,000원</small></div></div>
           <button class="btn pri js-apply">발급 신청하기</button>
-          <p class="rcv">결제 후 2~3일 내 수령 · 추가 비용 없음</p>
+          <p class="rcv">결제 후 2~3일 내 택배 수령 · 택배비 포함 · 추가 비용 없음</p>
         </div>
         <div class="kset pc">
-          <div class="kh"><div><h4>자격증별 발급 구성</h4><p>발급비 한 번이면 <em>아래 3가지를 모두</em> 받아요</p></div><span class="kb">✔ 3종 모두 포함</span></div>
+          <div class="kh"><h4>자격증별 발급 구성</h4><span class="kb">✔ 3종 + 택배비 포함</span><p>발급비 한 번이면 <em>아래 3가지를 모두</em> 받아요</p></div>
           <div class="kg"><figure><i>1</i><img src="assets/cert_frame.jpg" alt="상장형 자격증"><figcaption><b>상장형</b><span>액자에 넣는 정식 자격증</span></figcaption></figure><figure><i>2</i><img src="assets/cert_card.jpg" alt="카드형 자격증"><figcaption><b>카드형</b><span>지갑에 넣는 휴대용</span></figcaption></figure><figure><i>3</i><img src="assets/cert_case.jpg" alt="전용 케이스"><figcaption><b>전용 케이스</b><span>보관용 고급 케이스</span></figcaption></figure></div>
-          <div class="kf">자격증 1건당 <b>상장형 + 카드형 + 전용 케이스</b> 함께 발송</div>
+          <div class="kf">자격증 1건당 <b>상장형 + 카드형 + 전용 케이스</b> 함께 발송<span class="kship">🚚 택배비 포함 · 추가 비용 없음</span></div>
         </div>
         <p class="help">발급 신청이 어려우시면 고객센터로 문의해 주세요.<br><b>1600-6735</b> (평일 09:00~18:00)</p>
       </aside>
@@ -611,9 +624,9 @@ body.expired .warn i{border-color:#2563eb;color:#2563eb}
       </div>
     </div>
     <div class="kset mo">
-          <div class="kh"><div><h4>자격증별 발급 구성</h4><p>발급비 한 번이면 <em>아래 3가지를 모두</em> 받아요</p></div><span class="kb">✔ 3종 모두 포함</span></div>
+          <div class="kh"><h4>자격증별 발급 구성</h4><span class="kb">✔ 3종 + 택배비 포함</span><p>발급비 한 번이면 <em>아래 3가지를 모두</em> 받아요</p></div>
           <div class="kg"><figure><i>1</i><img src="assets/cert_frame.jpg" alt="상장형 자격증"><figcaption><b>상장형</b><span>액자에 넣는 정식 자격증</span></figcaption></figure><figure><i>2</i><img src="assets/cert_card.jpg" alt="카드형 자격증"><figcaption><b>카드형</b><span>지갑에 넣는 휴대용</span></figcaption></figure><figure><i>3</i><img src="assets/cert_case.jpg" alt="전용 케이스"><figcaption><b>전용 케이스</b><span>보관용 고급 케이스</span></figcaption></figure></div>
-          <div class="kf">자격증 1건당 <b>상장형 + 카드형 + 전용 케이스</b> 함께 발송</div>
+          <div class="kf">자격증 1건당 <b>상장형 + 카드형 + 전용 케이스</b> 함께 발송<span class="kship">🚚 택배비 포함 · 추가 비용 없음</span></div>
         </div>
     <div class="mcount"><span>신청 가능 7건</span><label class="allchk js-all"><span class="chk"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg></span>전체 선택</label></div>
     <ul class="mlist" id="mList"></ul>
