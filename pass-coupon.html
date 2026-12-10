@@ -321,7 +321,7 @@
           <div class="hd"><b>발급 절차</b><span>총 4단계 · 신청부터 배송까지</span></div>
           <ol>
             <li class="on"><i>1</i><b>발급 신청<em>지금 단계</em></b><small>자격증 확인 후 신청</small></li>
-            <li><i>2</i><b>결제</b><small>합격자 할인 자동 적용</small></li>
+            <li><i>2</i><b>결제</b><small class="js-pay-desc">합격자 할인 자동 적용</small></li>
             <li><i>3</i><b>제작</b><small>상장형 · 카드형 · 전용 케이스</small></li>
             <li><i>4</i><b>배송</b><small>결제 후 2~3일 내 택배 수령</small></li>
           </ol>
@@ -460,6 +460,8 @@ document.querySelectorAll('.js-dl').forEach(el => el.textContent = PASS.deadline
 document.querySelectorAll('a[href^="issue-coupon.html"]').forEach(a => a.setAttribute('href', a.getAttribute('href') + (EXPIRED ? '&expired=1' : '&d=' + left)));
 /* 할인 기간이 끝난 뒤: 초기화 경고 대신 '지금도 발급 가능' 안내 */
 if (EXPIRED) {
+  /* 2026-12-10 발급 절차 2번 결제 설명: 할인 종료 후에는 할인 문구 대신 정상가 안내 */
+  document.querySelectorAll('.js-pay-desc').forEach(e => e.textContent = '발급비 90,000원 · 택배비 포함');
   document.querySelectorAll('.dday-box').forEach(b => { b.classList.add('done'); b.innerHTML = '<b>합격한 자격증,<br><span class="hl2">이제 받아보세요</span></b><span class="sub">상장형 · 카드형 · 전용 케이스를 결제 후 2~3일 안에 택배로 보내드려요</span>'; });
   document.querySelectorAll('.deadline').forEach(b => { const d = b.querySelector('.d'); if (d) d.innerHTML = '발급 가능<em>할인 기간 종료</em>'; const n = b.querySelector('.note'); if (n) n.textContent = '지금 신청해도 자격증은 정상 발급됩니다.'; const s = b.querySelector('small'); if (s) s.textContent = '발급 신청'; });
 }
