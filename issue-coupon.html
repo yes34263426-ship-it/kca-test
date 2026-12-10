@@ -557,6 +557,18 @@ body.expired .pnote{display:none}
 body.expired .ticket{background:#0f1f4d}
 body.expired .ticket .tt em,body.expired .mt .tt em{color:#fcd34d}
 body.expired .warn,body.expired .price .dl{display:none!important}
+
+/* ===== 2026-12-10 발급률 개선: 합격 자격증 1개 선택 + 함께 신청, 발급 이유, 23:59 기한 ===== */
+.list .grp,.mlist .grp{list-style:none;cursor:default;font-size:15px;font-weight:800;color:#111827;margin:6px 0 -4px}
+.list .grp.more,.mlist .grp.more{margin-top:18px}
+.grp b{color:#2563eb}
+.grp span{display:block;margin-top:3px;font-size:13px;font-weight:500;color:#6b7280}
+.why{list-style:none;margin:14px 0 16px;padding:12px 14px;background:#f6f8fd;border-radius:10px;display:grid;gap:6px}
+.why li{position:relative;padding-left:22px;font-size:13.5px;color:#374151;line-height:1.45}
+.why li:before{content:'';position:absolute;left:2px;top:3px;width:14px;height:14px;border-radius:50%;background:#2563eb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/10px no-repeat}
+.mwhy{margin:20px 0 0;padding:18px 16px;background:#fff;border:1px solid #e6eaf2;border-radius:16px}
+.mwhy h4{margin:0;font-size:16px;font-weight:800;color:#111827}
+.mwhy .why{margin:12px 0 0}
 </style>
 </head>
 <body>
@@ -610,10 +622,10 @@ body.expired .warn,body.expired .price .dl{display:none!important}
           <div class="r">
             <span class="pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>할인 기간</span>
             <div class="big">합격 후 3일</div>
-            <div class="bsub">자격증별 합격일 기준</div>
+            <div class="bsub">합격일 포함 3일째 23:59까지</div>
           </div>
         </div>
-        <p class="pnote"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg><span>합격 후 3일이 지나면 할인 없이 정상가 <b>90,000원</b>으로 발급됩니다. 발급 신청은 기간 제한 없이 언제든 가능해요.</span></p>
+        <p class="pnote"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg><span>합격일 포함 3일째 23:59가 지나면 할인 없이 정상가 <b>90,000원</b>으로 발급됩니다. 발급 신청은 기간 제한 없이 언제든 가능해요.</span></p>
         <div class="warn"><i>!</i><span>합격 후 <b>3일 안에</b> 신청하면 자격증 1건당 <b>10,000원</b>이 할인됩니다. 이후에도 발급은 가능해요.</span></div>
         <div class="cnt2"><label class="allchk js-all"><span class="chk"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg></span>전체 선택</label><span class="ok2"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M2 7.5l3.2 3L12 3.5"/></svg>신청 가능 <b>7건</b></span></div>
         <ul class="list" id="pcList"></ul>
@@ -630,9 +642,10 @@ body.expired .warn,body.expired .price .dl{display:none!important}
           <div class="row"><span>선택한 자격증</span><b class="js-cnt">1건</b></div>
           <div class="row"><span>정상 발급비</span><b class="js-sub">90,000원</b></div>
           <div class="row ship"><span>택배비</span><b>무료 <small>(발급비에 포함)</small></b></div>
-          <div class="row sup"><span>합격자 할인<small>자격증별 합격 후 3일 이내 자동 적용</small></span><b class="js-cdis">−10,000원</b></div>
+          <div class="row sup"><span>합격자 할인<small>자격증별 합격일 포함 3일째 23:59까지 자동 적용</small></span><b class="js-cdis">−10,000원</b></div>
           <div class="hr"></div>
           <div class="fin"><span>최종 결제금액</span><div><strong class="js-total">80,000원</strong><small class="per">1건당 80,000원</small></div></div>
+          <ul class="why"><li>한국직업능력연구원 정식등록 자격증</li><li>협회 발급번호 부여 · 자격 진위 확인 가능</li><li>이력서 자격 사항에 바로 기재</li></ul>
           <button class="btn pri js-apply">발급 신청하기</button>
           <p class="rcv">결제 후 2~3일 내 택배 수령 · 택배비 포함 · 추가 비용 없음</p>
         </div>
@@ -657,12 +670,13 @@ body.expired .warn,body.expired .price .dl{display:none!important}
       <div class="r">
         <span class="pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>할인 기간</span>
         <div class="big">합격 후 3일</div>
-        <div class="bsub">합격일 기준</div>
+        <div class="bsub">3일째 23:59까지</div>
       </div>
     </div>
-    <p class="pnote"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg><span>합격 후 3일이 지나면 할인 없이 정상가 <b>90,000원</b>으로 발급됩니다. 발급 신청은 기간 제한 없이 언제든 가능해요.</span></p>
+    <p class="pnote"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg><span>합격일 포함 3일째 23:59가 지나면 할인 없이 정상가 <b>90,000원</b>으로 발급됩니다. 발급 신청은 기간 제한 없이 언제든 가능해요.</span></p>
     <div class="mcount"><span>신청 가능 7건</span><label class="allchk js-all"><span class="chk"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg></span>전체 선택</label></div>
     <ul class="mlist" id="mList"></ul>
+    <div class="mwhy"><h4>발급받으면 이렇게 쓸 수 있어요</h4><ul class="why"><li>한국직업능력연구원 정식등록 자격증</li><li>협회 발급번호 부여 · 자격 진위 확인 가능</li><li>이력서 자격 사항에 바로 기재</li></ul></div>
     <div class="kset mo">
           <div class="kh"><h4>자격증별 발급 구성</h4><span class="kb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7"/></svg>3종 + 택배비 포함</span><p>발급비 한 번이면 <em>아래 3가지를 모두</em> 받아요</p></div>
           <div class="kg"><figure><i>1</i><img src="assets/cert_frame.jpg" alt="상장형 자격증"><figcaption><b>상장형</b><span>액자에 넣는 정식 자격증</span></figcaption></figure><figure><i>2</i><img src="assets/cert_card.jpg" alt="카드형 자격증"><figcaption><b>카드형</b><span>지갑에 넣는 휴대용</span></figcaption></figure><figure><i>3</i><img src="assets/cert_case.jpg" alt="전용 케이스"><figcaption><b>전용 케이스</b><span>보관용 고급 케이스</span></figcaption></figure></div>
@@ -681,16 +695,16 @@ body.expired .warn,body.expired .price .dl{display:none!important}
 <script>
 (function(){
   /* 2026-12-10 할인 종료 화면: 합격 후 72시간이 지났거나 ?expired=1 이면 할인 없이 정상가 + '지금도 발급 가능' 안내 */
-  var EXPIRED=(function(){if(/[?&]expired=1/.test(location.search))return true;try{var s0=+localStorage.getItem('kca_coupon_start_v1');return !!s0&&Date.now()>s0+72*3600e3}catch(e){return false}})();
+  var EXPIRED=(function(){if(/[?&]expired=1/.test(location.search))return true;try{var s0=+localStorage.getItem('kca_coupon_start_v1');return !!s0&&Date.now()>(Math.floor((s0+9*3600e3)/86400e3)+2)*86400e3+86340e3-9*3600e3}catch(e){return false}})();
   var IMG='assets/issue_coupon_';
   var items=[
-    {k:'saenghwal',gov:'보건복지부',reg:'2022-003023',name:'생활지원사 1급',d:3},
-    {k:'undong',gov:'문화체육관광부',reg:'2018-000473',name:'운동처방사 1급',d:2},
-    {k:'network',gov:'과학기술정보통신부',reg:'2019-003798',name:'네트워크전문가 1급',d:1},
+    {k:'saenghwal',gov:'보건복지부',reg:'2022-003023',name:'생활지원사 1급',d:2},
+    {k:'undong',gov:'문화체육관광부',reg:'2018-000473',name:'운동처방사 1급',d:1},
+    {k:'network',gov:'과학기술정보통신부',reg:'2019-003798',name:'네트워크전문가 1급',d:2},
     {k:'chatgpt',gov:'과학기술정보통신부',reg:'2025-006453',name:'ChatGPT활용전문가 1급',d:0,on:true},
-    {k:'welldying',gov:'보건복지부',reg:'2026-005470',name:'웰다잉지도사 1급',d:3},
-    {k:'parkgolf',gov:'문화체육관광부',reg:'2026-001175',name:'파크골프지도자 1급',d:3},
-    {k:'sanbul',gov:'산림청',reg:'2024-002395',name:'산불상황관리원 1급',d:2}
+    {k:'welldying',gov:'보건복지부',reg:'2026-005470',name:'웰다잉지도사 1급',d:2},
+    {k:'parkgolf',gov:'문화체육관광부',reg:'2026-001175',name:'파크골프지도자 1급',d:1},
+    {k:'sanbul',gov:'산림청',reg:'2024-002395',name:'산불상황관리원 1급',d:1}
   ];
   var PRICE=90000,COUPON=EXPIRED?0:10000;
   var won=function(n){return n.toLocaleString('ko-KR')+'원'};
@@ -699,25 +713,33 @@ body.expired .warn,body.expired .price .dl{display:none!important}
   var clock='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="5"/><path d="M6 3v3l2 1.2"/></svg>';
   var tick='<svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg>';
   var dlText=function(d){return d===0?'오늘 마감':'D-'+d};
+  var dlDate=function(d){var k=new Date(Date.now()+9*3600e3+d*86400e3);return (k.getUTCMonth()+1)+'.'+k.getUTCDate()+'('+'일월화수목금토'[k.getUTCDay()]+') 23:59'};
+  /* 2026-12-10: 합격 페이지에서 넘어온 자격증(?c=)만 처음에 선택, 나머지는 '함께 신청 가능'으로 아래에 */
+  var CUR=(location.search.match(/[?&]c=(\w+)/)||[])[1]||'network';
+  if(!items.some(function(it){return it.k===CUR}))CUR=items[0].k;
+  items.sort(function(a,b){return (b.k===CUR)-(a.k===CUR)});
+  var grpSub=EXPIRED?'선택하면 한 번에 함께 신청할 수 있어요':'선택하면 자격증별 할인 기한 안에서 1건당 10,000원 할인돼요';
   var pc=document.getElementById('pcList'),m=document.getElementById('mList');
+  [pc,m].forEach(function(ul){var h=document.createElement('li');h.className='grp';h.textContent='방금 합격한 자격증';ul.appendChild(h)});
   items.forEach(function(it,i){
     var urg=it.d===0;
     var li=document.createElement('li');li.className='item';li.dataset.i=i;
     li.innerHTML='<div class="th"><img src="'+IMG+it.k+'.jpg" alt="'+it.name+'"></div>'+
       '<div class="info"><div class="name">'+it.name+'</div>'+
       '<div class="meta2"><b>'+it.gov+'</b><span>정식 등록번호 '+it.reg+'</span></div></div>'+
-      '<div class="price"><span class="dl '+(EXPIRED?'nor':(it.d===0?'urg':'nor'))+'">'+(EXPIRED?'정상가 발급':clock+'할인 기한 '+dlText(it.d))+'</span><div class="cp"><s>'+won(PRICE)+'</s>'+won(PRICE-COUPON)+'</div></div>'+
+      '<div class="price"><span class="dl '+(EXPIRED?'nor':(it.d===0?'urg':'nor'))+'">'+(EXPIRED?'정상가 발급':clock+(it.d===0?'할인 오늘 23:59 마감':'할인 '+dlDate(it.d)+'까지 · '+dlText(it.d)))+'</span><div class="cp"><s>'+won(PRICE)+'</s>'+won(PRICE-COUPON)+'</div></div>'+
       '<span class="chk">'+tick+'</span>';
     pc.appendChild(li);
     var mc=document.createElement('li');mc.className='mc';mc.dataset.i=i;
     mc.innerHTML='<div class="top"><div class="th"><img src="'+IMG+it.k+'.jpg" alt="'+it.name+'"></div>'+
       '<div class="info"><div class="meta">'+gov+'<span>'+it.gov+'</span></div><div class="name">'+it.name+'</div>'+
-      '<div class="sub">등록번호 <b>'+it.reg+'</b><br>'+(EXPIRED?'결제 후 2~3일 내 택배 수령':'할인 기한 <span class="'+(urg?'urg':'')+'"><b>'+dlText(it.d)+'</b></span>')+'</div></div>'+
+      '<div class="sub">등록번호 <b>'+it.reg+'</b><br>'+(EXPIRED?'결제 후 2~3일 내 택배 수령':'할인 기한 <b>'+dlDate(it.d)+'까지</b> <span class="'+(urg?'urg':'')+'"><b>('+dlText(it.d)+')</b></span>')+'</div></div>'+
       '<span class="chk">'+tick+'</span></div>'+
       '<div class="bot"><span class="lab">발급비<small>상장형 · 카드형 · 전용 케이스</small></span><div><div class="cp"><s>'+won(PRICE)+'</s>'+won(PRICE-COUPON)+'</div></div></div>';
     m.appendChild(mc);
+    if(i===0)[pc,m].forEach(function(ul){var h=document.createElement('li');h.className='grp more';h.innerHTML='함께 신청할 수 있는 합격 자격증 <b>'+(items.length-1)+'개</b><span>'+grpSub+'</span>';ul.appendChild(h)});
   });
-  var sel=items.map(function(){return true});
+  var sel=items.map(function(it){return it.k===CUR});
   function render(){
     var n=sel.filter(Boolean).length,sub=PRICE*n,dis=COUPON*n,tot=sub-dis;
     document.querySelectorAll('.item,.mc').forEach(function(el){el.classList.toggle('on',sel[+el.dataset.i])});
