@@ -490,6 +490,25 @@ body.expired .warn i{border-color:#2563eb;color:#2563eb}
 .mt .pill{font-size:10.5px;padding:3px 9px}
 .mt .big{margin-top:6px;font-size:19px;font-weight:800;color:#fcd34d;letter-spacing:-.03em;white-space:nowrap}
 .mt .bsub{margin-top:3px;font-size:11px;color:#c9d3e8;white-space:nowrap}
+
+/* ===== 2026-12-10 자격증별 발급 구성 시안 ===== */
+.kset{background:#fff;border:1px solid #e6eaf2;border-radius:16px;padding:20px 18px 18px;box-shadow:0 4px 14px rgba(15,31,77,.05)}
+.kset.pc{margin-top:14px}
+.kset.mo{margin:16px 0 0}
+.kset .kh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.kset h4{margin:0;font-size:17px;font-weight:800;color:#111827;letter-spacing:-.03em}
+.kset .kh p{margin:4px 0 0;font-size:12.5px;color:#4b5563;letter-spacing:-.02em}
+.kset .kh p em{font-style:normal;font-weight:800;color:#2563eb}
+.kset .kb{flex:none;background:#0f1f4d;color:#fcd34d;font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.kset .kg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.kset figure{position:relative;margin:0;border:1px solid #e6eaf2;border-radius:12px;overflow:hidden;background:#fff}
+.kset figure img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.kset figure i{position:absolute;left:7px;top:7px;width:22px;height:22px;border-radius:50%;background:#0f1f4d;color:#fff;font-style:normal;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.kset figcaption{padding:9px 4px 10px;text-align:center}
+.kset figcaption b{display:block;font-size:14px;font-weight:800;color:#111827;letter-spacing:-.03em}
+.kset figcaption span{display:block;margin-top:3px;font-size:11px;color:#6b7280;letter-spacing:-.04em;word-break:keep-all;line-height:1.35}
+.kset .kf{margin-top:12px;background:#eff4ff;border-radius:10px;padding:11px 8px;text-align:center;font-size:12.5px;color:#4b5563;letter-spacing:-.03em;word-break:keep-all}
+.kset .kf b{color:#0f1f4d;font-weight:800}
 </style>
 </head>
 <body>
@@ -562,9 +581,10 @@ body.expired .warn i{border-color:#2563eb;color:#2563eb}
           <button class="btn pri js-apply">발급 신청하기</button>
           <p class="rcv">결제 후 2~3일 내 수령 · 추가 비용 없음</p>
         </div>
-        <div class="sum kit2">
-          <h4>자격증별 발급 구성</h4>
-          <div class="ph"><figure><img src="assets/cert_frame.jpg" alt="상장형 자격증">상장형</figure><figure><img src="assets/cert_card.jpg" alt="카드형 자격증">카드형</figure><figure><img src="assets/cert_case.jpg" alt="상장 전용 케이스">전용 케이스</figure></div>
+        <div class="kset pc">
+          <div class="kh"><div><h4>자격증별 발급 구성</h4><p>발급비 한 번이면 <em>아래 3가지를 모두</em> 받아요</p></div><span class="kb">✔ 3종 모두 포함</span></div>
+          <div class="kg"><figure><i>1</i><img src="assets/cert_frame.jpg" alt="상장형 자격증"><figcaption><b>상장형</b><span>액자에 넣는 정식 자격증</span></figcaption></figure><figure><i>2</i><img src="assets/cert_card.jpg" alt="카드형 자격증"><figcaption><b>카드형</b><span>지갑에 넣는 휴대용</span></figcaption></figure><figure><i>3</i><img src="assets/cert_case.jpg" alt="전용 케이스"><figcaption><b>전용 케이스</b><span>보관용 고급 케이스</span></figcaption></figure></div>
+          <div class="kf">자격증 1건당 <b>상장형 + 카드형 + 전용 케이스</b> 함께 발송</div>
         </div>
         <p class="help">발급 신청이 어려우시면 고객센터로 문의해 주세요.<br><b>1600-6735</b> (평일 09:00~18:00)</p>
       </aside>
@@ -590,7 +610,11 @@ body.expired .warn i{border-color:#2563eb;color:#2563eb}
         <div class="bsub">합격일 기준</div>
       </div>
     </div>
-    <div class="kit mkit"><div class="h"><span>자격증 발급 구성</span><em>상장형 + 카드형 2종 함께 발급</em></div><div class="ph"><figure><img src="assets/cert_frame.jpg" alt="상장형 자격증">상장형</figure><figure><img src="assets/cert_card.jpg" alt="카드형 자격증">카드형</figure><figure><img src="assets/cert_case.jpg" alt="상장 전용 케이스">전용 케이스</figure></div><p>상장형 자격증 전용 케이스 제공 · 발급비 외 추가 비용 없음</p></div>
+    <div class="kset mo">
+          <div class="kh"><div><h4>자격증별 발급 구성</h4><p>발급비 한 번이면 <em>아래 3가지를 모두</em> 받아요</p></div><span class="kb">✔ 3종 모두 포함</span></div>
+          <div class="kg"><figure><i>1</i><img src="assets/cert_frame.jpg" alt="상장형 자격증"><figcaption><b>상장형</b><span>액자에 넣는 정식 자격증</span></figcaption></figure><figure><i>2</i><img src="assets/cert_card.jpg" alt="카드형 자격증"><figcaption><b>카드형</b><span>지갑에 넣는 휴대용</span></figcaption></figure><figure><i>3</i><img src="assets/cert_case.jpg" alt="전용 케이스"><figcaption><b>전용 케이스</b><span>보관용 고급 케이스</span></figcaption></figure></div>
+          <div class="kf">자격증 1건당 <b>상장형 + 카드형 + 전용 케이스</b> 함께 발송</div>
+        </div>
     <div class="mcount"><span>신청 가능 7건</span><label class="allchk js-all"><span class="chk"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg></span>전체 선택</label></div>
     <ul class="mlist" id="mList"></ul>
   </main>
@@ -610,12 +634,12 @@ body.expired .warn i{border-color:#2563eb;color:#2563eb}
   var IMG='assets/issue_coupon_';
   var items=[
     {k:'saenghwal',gov:'보건복지부',reg:'2022-003023',name:'생활지원사 1급',d:3},
-    {k:'undong',gov:'문화체육관광부',reg:'2018-000473',name:'운동처방사 1급',d:4},
+    {k:'undong',gov:'문화체육관광부',reg:'2018-000473',name:'운동처방사 1급',d:2},
     {k:'network',gov:'과학기술정보통신부',reg:'2019-003798',name:'네트워크전문가 1급',d:1},
     {k:'chatgpt',gov:'과학기술정보통신부',reg:'2025-006453',name:'ChatGPT활용전문가 1급',d:0,on:true},
-    {k:'welldying',gov:'보건복지부',reg:'2026-005470',name:'웰다잉지도사 1급',d:5},
-    {k:'parkgolf',gov:'문화체육관광부',reg:'2026-001175',name:'파크골프지도자 1급',d:5},
-    {k:'sanbul',gov:'산림청',reg:'2024-002395',name:'산불상황관리원 1급',d:5}
+    {k:'welldying',gov:'보건복지부',reg:'2026-005470',name:'웰다잉지도사 1급',d:3},
+    {k:'parkgolf',gov:'문화체육관광부',reg:'2026-001175',name:'파크골프지도자 1급',d:3},
+    {k:'sanbul',gov:'산림청',reg:'2024-002395',name:'산불상황관리원 1급',d:2}
   ];
   var PRICE=90000,COUPON=EXPIRED?0:10000;
   var won=function(n){return n.toLocaleString('ko-KR')+'원'};
@@ -669,7 +693,7 @@ body.expired .warn i{border-color:#2563eb;color:#2563eb}
   if(EXPIRED){
     document.body.classList.add('expired');
     document.querySelectorAll('.ticket').forEach(function(t){
-      t.querySelector('.l').innerHTML='<span class="tag">할인 기간 종료</span><div class="tt">할인 기간은 끝났지만 <em>지금도 발급할 수 있어요</em></div><div class="ds">유가은 학우님<i>·</i>자격증 1건당 정상 발급비 <b>90,000원</b><i>·</i>상장형 + 카드형 2종 그대로 발급</div>';
+      t.querySelector('.l').innerHTML='<span class="tag">할인 기간 종료</span><div class="tt">할인 기간은 끝났지만 <em>지금도 발급할 수 있어요</em></div><div class="ds">유가은 학우님<i>·</i>자격증 1건당 정상 발급비 <b>90,000원</b><i>·</i>상장형·카드형·전용 케이스 그대로 발급</div>';
       t.querySelector('.r').innerHTML='<div class="amt">90,000<small>원</small></div><div class="exp">자격증 1건당 발급비</div><div class="due">기간 제한 없이 신청 가능</div>';
     });
     document.querySelectorAll('.mt').forEach(function(t){
