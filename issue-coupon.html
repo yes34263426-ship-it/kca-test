@@ -570,6 +570,14 @@ body.expired .warn,body.expired .price .dl{display:none!important}
 .mwhy h4{margin:0;font-size:16px;font-weight:800;color:#111827}
 .mwhy .why{margin:12px 0 0}
 </style>
+<style id="fix-align-1210">
+/* 2026-12-10 정렬 점검: 메뉴 배지 세로 정렬, 화살표·검색 아이콘, PC 본문 폭을 헤더에 맞춤, 모바일 카드·안내 2줄 */
+.k-menu a{display:inline-flex;align-items:center}
+.cv{display:inline-block;width:6px;height:6px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:5px;opacity:.75}
+.k-gnb .k-search svg{display:block}
+@media (min-width:901px){.page{max-width:1400px;padding-left:32px;padding-right:32px}.page .grid{grid-template-columns:minmax(0,1fr) 390px}}
+@media (max-width:900px){.mc .th{width:92px;height:68px}.mc .name{font-size:17px;white-space:nowrap}.mc .sub{white-space:nowrap}.pnote b{white-space:nowrap}}
+</style>
 </head>
 <body>
 <div id="kcaTop">
@@ -597,8 +605,8 @@ body.expired .warn,body.expired .price .dl{display:none!important}
     <a href="#">고객센터</a>
   </nav>
   <div class="k-right">
-    <a class="k-search" href="#">⌕ 검색</a>
-    <span class="k-user"><i>유</i>유가은 님 ⌄</span>
+    <a class="k-search" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>검색</a>
+    <span class="k-user"><i>유</i>유가은 님<span class="cv"></span></span>
     <a class="k-myclass" href="#">▣ 나의 강의실</a>
   </div>
   <a class="k-mo-myclass" href="#">나의 강의실</a>
@@ -625,13 +633,13 @@ body.expired .warn,body.expired .price .dl{display:none!important}
             <div class="bsub">합격일부터 3일간</div>
           </div>
         </div>
-        <p class="pnote"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg><span>할인 기간(합격일부터 3일)이 지나면 할인 없이 정상가 <b>90,000원</b>으로 발급됩니다. 발급 신청은 기간 제한 없이 언제든 가능해요.</span></p>
+        <p class="pnote"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg><span>할인 기간(합격일부터 3일)이 지나면 정상가 <b>90,000원</b>으로 발급돼요. 발급 신청은 언제든 가능해요.</span></p>
         <div class="warn"><i>!</i><span>합격 후 <b>3일 안에</b> 신청하면 자격증 1건당 <b>10,000원</b>이 할인됩니다. 이후에도 발급은 가능해요.</span></div>
         <div class="cnt2"><label class="allchk js-all"><span class="chk"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg></span>전체 선택</label><span class="ok2"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M2 7.5l3.2 3L12 3.5"/></svg>신청 가능 <b>7건</b></span></div>
         <ul class="list" id="pcList"></ul>
         <div class="kset pc">
           <div class="kh"><h4>자격증별 발급 구성</h4><span class="kb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7"/></svg>3종 + 택배비 포함</span><p>발급비 한 번이면 <em>아래 3가지를 모두</em> 받아요</p></div>
-          <div class="kg"><figure><i>1</i><img src="assets/cert_frame.jpg" alt="상장형 자격증"><figcaption><b>상장형</b><span>액자에 넣는 정식 자격증</span></figcaption></figure><figure><i>2</i><img src="assets/cert_card.jpg" alt="카드형 자격증"><figcaption><b>카드형</b><span>지갑에 넣는 휴대용</span></figcaption></figure><figure><i>3</i><img src="assets/cert_case.jpg" alt="전용 케이스"><figcaption><b>전용 케이스</b><span>보관용 고급 케이스</span></figcaption></figure></div>
+          <div class="kg"><figure><i>1</i><img src="assets/cert_frame.jpg" alt="상장형 자격증"><figcaption><b>상장형</b><span>액자용 정식 자격증</span></figcaption></figure><figure><i>2</i><img src="assets/cert_card.jpg" alt="카드형 자격증"><figcaption><b>카드형</b><span>지갑에 넣는 휴대용</span></figcaption></figure><figure><i>3</i><img src="assets/cert_case.jpg" alt="전용 케이스"><figcaption><b>전용 케이스</b><span>보관용 고급 케이스</span></figcaption></figure></div>
           <div class="kf">자격증 1건당 <b>상장형 + 카드형 + 전용 케이스</b> 함께 발송<span class="kship"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>택배비 포함 · 추가 비용 없음</span></div>
         </div>
       </section>
@@ -673,13 +681,13 @@ body.expired .warn,body.expired .price .dl{display:none!important}
         <div class="bsub">합격일부터 3일간</div>
       </div>
     </div>
-    <p class="pnote"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg><span>할인 기간(합격일부터 3일)이 지나면 할인 없이 정상가 <b>90,000원</b>으로 발급됩니다. 발급 신청은 기간 제한 없이 언제든 가능해요.</span></p>
+    <p class="pnote"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg><span>할인 기간(합격일부터 3일)이 지나면 정상가 <b>90,000원</b>으로 발급돼요. 발급 신청은 언제든 가능해요.</span></p>
     <div class="mcount"><span>신청 가능 7건</span><label class="allchk js-all"><span class="chk"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg></span>전체 선택</label></div>
     <ul class="mlist" id="mList"></ul>
     <div class="mwhy"><h4>발급받으면 이렇게 쓸 수 있어요</h4><ul class="why"><li>한국직업능력연구원 정식등록 자격증</li><li>협회 발급번호 부여 · 자격 진위 확인 가능</li><li>이력서 자격 사항에 바로 기재</li></ul></div>
     <div class="kset mo">
           <div class="kh"><h4>자격증별 발급 구성</h4><span class="kb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7"/></svg>3종 + 택배비 포함</span><p>발급비 한 번이면 <em>아래 3가지를 모두</em> 받아요</p></div>
-          <div class="kg"><figure><i>1</i><img src="assets/cert_frame.jpg" alt="상장형 자격증"><figcaption><b>상장형</b><span>액자에 넣는 정식 자격증</span></figcaption></figure><figure><i>2</i><img src="assets/cert_card.jpg" alt="카드형 자격증"><figcaption><b>카드형</b><span>지갑에 넣는 휴대용</span></figcaption></figure><figure><i>3</i><img src="assets/cert_case.jpg" alt="전용 케이스"><figcaption><b>전용 케이스</b><span>보관용 고급 케이스</span></figcaption></figure></div>
+          <div class="kg"><figure><i>1</i><img src="assets/cert_frame.jpg" alt="상장형 자격증"><figcaption><b>상장형</b><span>액자용 정식 자격증</span></figcaption></figure><figure><i>2</i><img src="assets/cert_card.jpg" alt="카드형 자격증"><figcaption><b>카드형</b><span>지갑에 넣는 휴대용</span></figcaption></figure><figure><i>3</i><img src="assets/cert_case.jpg" alt="전용 케이스"><figcaption><b>전용 케이스</b><span>보관용 고급 케이스</span></figcaption></figure></div>
           <div class="kf">자격증 1건당 <b>상장형 + 카드형 + 전용 케이스</b> 함께 발송<span class="kship"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>택배비 포함 · 추가 비용 없음</span></div>
         </div>
   </main>
@@ -737,7 +745,7 @@ body.expired .warn,body.expired .price .dl{display:none!important}
     var mc=document.createElement('li');mc.className='mc';mc.dataset.i=i;
     mc.innerHTML='<div class="top"><div class="th"><img src="'+IMG+it.k+'.jpg" alt="'+it.name+'"></div>'+
       '<div class="info"><div class="meta">'+gov+'<span>'+it.gov+'</span></div><div class="name">'+it.name+'</div>'+
-      '<div class="sub">등록번호 <b>'+it.reg+'</b><br>'+(EXPIRED?'결제 후 2~3일 내 택배 수령':'할인 기한 <b>'+dlDate(it.d)+'까지</b> <span class="'+(urg?'urg':'')+'"><b>('+dlText(it.d)+')</b></span>')+'</div></div>'+
+      '<div class="sub">등록번호 <b>'+it.reg+'</b><br>'+(EXPIRED?'결제 후 2~3일 내 택배 수령':'할인 <b>'+dlDate(it.d)+'까지</b> · <span class="'+(urg?'urg':'')+'"><b>'+dlText(it.d)+'</b></span>')+'</div></div>'+
       '<span class="chk">'+tick+'</span></div>'+
       '<div class="bot"><span class="lab">발급비<small>상장형 · 카드형 · 전용 케이스</small></span><div><div class="cp"><s>'+won(PRICE)+'</s>'+won(PRICE-COUPON)+'</div></div></div>';
     m.appendChild(mc);

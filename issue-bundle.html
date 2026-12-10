@@ -520,6 +520,14 @@ body.expired .warn i{border-color:#2563eb;color:#2563eb}
 .kset.mo figcaption b{font-size:13px}
 .kset.mo figcaption span{font-size:10.5px}
 </style>
+<style id="fix-align-1210">
+/* 2026-12-10 정렬 점검: 메뉴 배지 세로 정렬, 화살표·검색 아이콘, PC 본문 폭을 헤더에 맞춤, 모바일 카드·안내 2줄 */
+.k-menu a{display:inline-flex;align-items:center}
+.cv{display:inline-block;width:6px;height:6px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:5px;opacity:.75}
+.k-gnb .k-search svg{display:block}
+@media (min-width:901px){.page{max-width:1400px;padding-left:32px;padding-right:32px}.page .grid{grid-template-columns:minmax(0,1fr) 390px}}
+@media (max-width:900px){.mc .th{width:92px;height:68px}.mc .name{font-size:17px;white-space:nowrap}.mc .sub{white-space:nowrap}.pnote b{white-space:nowrap}}
+</style>
 </head>
 <body>
 <div class="test-tag">테스트 B안 · 묶음 할인</div>
@@ -548,8 +556,8 @@ body.expired .warn i{border-color:#2563eb;color:#2563eb}
     <a href="#">고객센터</a>
   </nav>
   <div class="k-right">
-    <a class="k-search" href="#">⌕ 검색</a>
-    <span class="k-user"><i>유</i>유가은 님 ⌄</span>
+    <a class="k-search" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>검색</a>
+    <span class="k-user"><i>유</i>유가은 님<span class="cv"></span></span>
     <a class="k-myclass" href="#">▣ 나의 강의실</a>
   </div>
   <a class="k-mo-myclass" href="#">나의 강의실</a>
@@ -596,7 +604,7 @@ body.expired .warn i{border-color:#2563eb;color:#2563eb}
         </div>
         <div class="kset pc">
           <div class="kh"><h4>자격증별 발급 구성</h4><span class="kb">✔ 3종 + 택배비 포함</span><p>발급비 한 번이면 <em>아래 3가지를 모두</em> 받아요</p></div>
-          <div class="kg"><figure><i>1</i><img src="assets/cert_frame.jpg" alt="상장형 자격증"><figcaption><b>상장형</b><span>액자에 넣는 정식 자격증</span></figcaption></figure><figure><i>2</i><img src="assets/cert_card.jpg" alt="카드형 자격증"><figcaption><b>카드형</b><span>지갑에 넣는 휴대용</span></figcaption></figure><figure><i>3</i><img src="assets/cert_case.jpg" alt="전용 케이스"><figcaption><b>전용 케이스</b><span>보관용 고급 케이스</span></figcaption></figure></div>
+          <div class="kg"><figure><i>1</i><img src="assets/cert_frame.jpg" alt="상장형 자격증"><figcaption><b>상장형</b><span>액자용 정식 자격증</span></figcaption></figure><figure><i>2</i><img src="assets/cert_card.jpg" alt="카드형 자격증"><figcaption><b>카드형</b><span>지갑에 넣는 휴대용</span></figcaption></figure><figure><i>3</i><img src="assets/cert_case.jpg" alt="전용 케이스"><figcaption><b>전용 케이스</b><span>보관용 고급 케이스</span></figcaption></figure></div>
           <div class="kf">자격증 1건당 <b>상장형 + 카드형 + 전용 케이스</b> 함께 발송<span class="kship">🚚 택배비 포함 · 추가 비용 없음</span></div>
         </div>
         <p class="help">발급 신청이 어려우시면 고객센터로 문의해 주세요.<br><b>1600-6735</b> (평일 09:00~18:00)</p>
@@ -625,7 +633,7 @@ body.expired .warn i{border-color:#2563eb;color:#2563eb}
     </div>
     <div class="kset mo">
           <div class="kh"><h4>자격증별 발급 구성</h4><span class="kb">✔ 3종 + 택배비 포함</span><p>발급비 한 번이면 <em>아래 3가지를 모두</em> 받아요</p></div>
-          <div class="kg"><figure><i>1</i><img src="assets/cert_frame.jpg" alt="상장형 자격증"><figcaption><b>상장형</b><span>액자에 넣는 정식 자격증</span></figcaption></figure><figure><i>2</i><img src="assets/cert_card.jpg" alt="카드형 자격증"><figcaption><b>카드형</b><span>지갑에 넣는 휴대용</span></figcaption></figure><figure><i>3</i><img src="assets/cert_case.jpg" alt="전용 케이스"><figcaption><b>전용 케이스</b><span>보관용 고급 케이스</span></figcaption></figure></div>
+          <div class="kg"><figure><i>1</i><img src="assets/cert_frame.jpg" alt="상장형 자격증"><figcaption><b>상장형</b><span>액자용 정식 자격증</span></figcaption></figure><figure><i>2</i><img src="assets/cert_card.jpg" alt="카드형 자격증"><figcaption><b>카드형</b><span>지갑에 넣는 휴대용</span></figcaption></figure><figure><i>3</i><img src="assets/cert_case.jpg" alt="전용 케이스"><figcaption><b>전용 케이스</b><span>보관용 고급 케이스</span></figcaption></figure></div>
           <div class="kf">자격증 1건당 <b>상장형 + 카드형 + 전용 케이스</b> 함께 발송<span class="kship">🚚 택배비 포함 · 추가 비용 없음</span></div>
         </div>
     <div class="mcount"><span>신청 가능 7건</span><label class="allchk js-all"><span class="chk"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg></span>전체 선택</label></div>

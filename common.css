@@ -119,3 +119,8 @@ ul{list-style:none}
   .footer .info span+span::before{display:none}
   .footer .copy{display:none}
 }
+
+/* 2026-12-10 정렬 점검: 메뉴 배지 세로 정렬, 화살표·검색 아이콘 */
+.menu a{display:inline-flex;align-items:center}
+.cv{display:inline-block;width:6px;height:6px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:5px;opacity:.75}
+.gnb .search svg{display:block}

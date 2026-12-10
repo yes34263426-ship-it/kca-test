@@ -27,8 +27,8 @@ document.getElementById('header').outerHTML = `
     <a href="#">고객센터</a>
   </nav>
   <div class="right">
-    <a class="search" href="#">⌕ 검색</a>
-    <span class="user"><i>${USER_NAME[0]}</i>${USER_NAME} 님 ⌄</span>
+    <a class="search" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>검색</a>
+    <span class="user"><i>${USER_NAME[0]}</i>${USER_NAME} 님<span class="cv"></span></span>
     <a class="myclass" href="#">▣ 나의 강의실</a>
   </div>
   <a class="mo-myclass" href="#">나의 강의실</a>
