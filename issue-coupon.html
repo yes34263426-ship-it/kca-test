@@ -717,6 +717,10 @@ body.expired .warn,body.expired .price .dl{display:none!important}
   /* 2026-12-10: 합격 페이지에서 넘어온 자격증(?c=)만 처음에 선택, 나머지는 '함께 신청 가능'으로 아래에 */
   var CUR=(location.search.match(/[?&]c=(\w+)/)||[])[1]||'network';
   if(!items.some(function(it){return it.k===CUR}))CUR=items[0].k;
+  /* 합격 페이지와 같은 기한: ?d= 로 넘어오면 그 값, 아니면 같은 합격 시각(localStorage) 기준 */
+  (function(){var dn=function(t){return Math.floor((t+9*3600e3)/86400e3)},dq=location.search.match(/[?&]d=(\d+)/),dv=null;
+    if(dq)dv=Math.min(2,+dq[1]);else{try{var s1=+localStorage.getItem('kca_coupon_start_v1');if(s1)dv=Math.max(0,dn(s1)+2-dn(Date.now()))}catch(e){}}
+    if(dv!==null)items.forEach(function(it){if(it.k===CUR)it.d=dv})})();
   items.sort(function(a,b){return (b.k===CUR)-(a.k===CUR)});
   var grpSub=EXPIRED?'선택하면 한 번에 함께 신청할 수 있어요':'선택하면 자격증별 할인 기한 안에서 1건당 10,000원 할인돼요';
   var pc=document.getElementById('pcList'),m=document.getElementById('mList');

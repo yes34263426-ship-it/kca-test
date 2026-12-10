@@ -426,7 +426,7 @@ document.querySelectorAll('[data-f]').forEach(el => {
   el.innerHTML = (k === 'dday' && !el.closest('.dday-box')) ? `${PASS.dday}<em>${PASS.deadline}까지 신청 시 할인</em>` : PASS[k];
 });
 document.querySelectorAll('.js-dl').forEach(el => el.textContent = PASS.deadline);
-if (EXPIRED) document.querySelectorAll('a[href^="issue-coupon.html"]').forEach(a => a.setAttribute('href', a.getAttribute('href') + '&expired=1'));
+document.querySelectorAll('a[href^="issue-coupon.html"]').forEach(a => a.setAttribute('href', a.getAttribute('href') + (EXPIRED ? '&expired=1' : '&d=' + left)));
 /* 할인 기간이 끝난 뒤: 초기화 경고 대신 '지금도 발급 가능' 안내 */
 if (EXPIRED) {
   document.querySelectorAll('.dday-box').forEach(b => { b.classList.add('done'); b.innerHTML = '<b>합격한 자격증,<br><span class="hl2">이제 받아보세요</span></b><span class="sub">상장형 · 카드형 · 전용 케이스를 결제 후 2~3일 안에 택배로 보내드려요</span>'; });
