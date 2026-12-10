@@ -35,7 +35,6 @@ document.getElementById('header').outerHTML = `
 </div></header>`;
 
 document.getElementById('footer').outerHTML = `
-<a class="mo-blog" href="#"><img src="assets/blog_icon.png" alt="">공식 블로그 바로가기</a>
 <footer class="footer">
   <div class="mo-foot">
     <button type="button" onclick="this.closest('.footer').classList.toggle('expand')"><img src="${LOGO}" alt=""><span><b>한국자격증협회</b><small>KOREA CERTIFICATION ASSOCIATION</small></span><i>⌄</i></button>
