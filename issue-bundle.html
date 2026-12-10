@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>자격증 발급 신청 (묶음 할인 테스트) | 한국자격증협회 테스트 페이지</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:16px/1.5 'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;color:#111827;background:#f3f5f8;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.pc-only{display:block}.m-only{display:none}
+
+/* ===== PC top banner ===== */
+.topban{height:170px;background:radial-gradient(120% 140% at 50% 120%,#1d4ed8 0%,#0b2a66 38%,#071a45 70%,#06153a 100%);position:relative;overflow:hidden;border-bottom:3px solid #3b82f6}
+.topban:after{content:'';position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(180deg,transparent,rgba(96,165,250,.35))}
+.topban .in{max-width:1400px;margin:0 auto;position:relative;height:100%}
+.topban .chips{position:absolute;left:150px;top:10px;display:flex;gap:6px}
+.topban .chips span{font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);padding:4px 10px;border-radius:4px}
+.topban .ev{position:absolute;right:165px;top:12px;font-size:11px;color:#cbd5e1;border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:3px 14px}
+.topban h2{position:absolute;left:0;right:0;top:44px;margin:0;text-align:center;font-size:58px;font-weight:800;letter-spacing:-2px;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.35)}
+.topban h2 b{background:linear-gradient(180deg,#7dd3fc 0%,#60a5fa 45%,#3b82f6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ===== PC header ===== */
+.gnb{background:#fff;border-bottom:1px solid #e5e7eb}
+.gnb .in{max-width:1400px;margin:0 auto;height:78px;display:flex;align-items:center;gap:16px}.gnb *{white-space:nowrap}
+.gnb .logo{display:flex;align-items:center;gap:8px}.gnb .logo img{width:47px;height:47px}.lt{display:flex;flex-direction:column;line-height:1}.lt b{font-size:23px;font-weight:700;color:#000;line-height:23px}.lt small{font-size:7.2px;font-weight:400;letter-spacing:.5px;text-transform:uppercase;color:#000005;margin-top:1px}
+.gnb .all{display:flex;align-items:center;gap:8px;background:#f1f3f6;border-radius:22px;padding:10px 18px;font-size:14px;font-weight:600;color:#374151}
+.gnb nav{display:flex;align-items:center;gap:26px;margin-left:6px;font-size:17px;font-weight:700;color:#111827}
+.gnb .live{display:inline-flex;align-items:center;gap:6px;margin-left:8px;background:#eef2ff;color:#1d4ed8;font-size:13px;font-weight:800;padding:4px 10px;border-radius:14px}
+.gnb .live:before{content:'';width:6px;height:6px;border-radius:50%;background:#1d4ed8}
+.gnb .right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.gnb .srch{display:flex;align-items:center;gap:6px;font-size:14px;color:#4b5563}
+.gnb .user{display:flex;align-items:center;gap:8px;background:#f1f3f6;border-radius:22px;padding:6px 12px 6px 6px;font-size:14px;font-weight:700}
+.gnb .user i{width:28px;height:28px;border-radius:50%;background:#2563eb;color:#fff;font-style:normal;font-size:13px;display:grid;place-items:center}
+.gnb .myroom{display:flex;align-items:center;gap:8px;background:#0f1f3d;color:#fff;font-weight:800;font-size:15px;padding:13px 18px;border-radius:8px}
+
+/* ===== PC body ===== */
+.page{max-width:1400px;margin:0 auto;padding:58px 0 120px}
+.crumb{color:#1d4ed8;font-weight:800;font-size:15px}
+.page h1{margin:8px 0 34px;font-size:42px;font-weight:800;letter-spacing:-1.2px}
+.grid{display:grid;grid-template-columns:930px 420px;gap:50px;align-items:start}
+
+/* coupon ticket */
+.ticket{position:relative;display:flex;border-radius:18px;background:linear-gradient(100deg,#0f2a6b 0%,#1a3fa0 55%,#2563eb 100%);color:#fff;box-shadow:0 10px 26px rgba(29,78,216,.25);overflow:hidden}
+.ticket .l{flex:1;padding:28px 34px 28px 34px}
+.ticket .r{width:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:2px dashed rgba(255,255,255,.45);position:relative}
+.ticket .r:before,.ticket .r:after{content:'';position:absolute;left:-12px;width:22px;height:22px;border-radius:50%;background:#f3f5f8}
+.ticket .r:before{top:-11px}.ticket .r:after{bottom:-11px}
+.tag{display:inline-flex;align-items:center;gap:5px;background:#facc15;color:#1f2937;font-weight:800;font-size:14px;padding:5px 12px;border-radius:16px}
+.ticket .tt{margin:14px 0 6px;font-size:28px;font-weight:800;letter-spacing:-.8px}
+.ticket .tt em{font-style:normal;color:#facc15}
+.ticket .ds{font-size:15px;color:#dbeafe}
+.ticket .amt{font-size:52px;font-weight:800;letter-spacing:-1px;line-height:1}
+.ticket .amt small{font-size:26px;margin-left:2px}
+.ticket .exp{margin-top:12px;display:flex;align-items:center;gap:8px;font-size:13px;color:#dbeafe}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;color:#fff;background:rgba(10,25,70,.55);padding:4px 9px;border-radius:6px;font-size:17px;letter-spacing:.5px}
+
+.note{display:flex;justify-content:space-between;align-items:center;margin:24px 0 10px;font-size:15px;color:#374151}
+.note .w b{color:#dc2626}
+.note .w:before{content:'!';color:#dc2626;font-weight:800;margin:0 8px 0 4px}
+.note .cnt{display:flex;gap:18px;color:#4b5563}
+.note .cnt b{color:#1d4ed8}
+
+/* list (PC) */
+.list{list-style:none;margin:0;padding:0}
+.item{display:flex;align-items:center;gap:26px;padding:18px 18px;border-bottom:1px solid #e5e7eb;border:2px solid transparent;border-bottom-color:#e5e7eb;border-radius:0;cursor:pointer;transition:background .15s}
+.item:hover{background:#fafbfd}
+.item.on{border:2px solid #1d4ed8;border-radius:10px;background:#fff}
+.item .th{width:144px;height:96px;border-radius:6px;overflow:hidden;flex:none}
+.item .th img{width:100%;height:100%;object-fit:cover}
+.item .info{flex:1;min-width:0}
+.meta{display:flex;align-items:center;gap:8px;font-size:15px;color:#374151}
+.meta .gov{width:18px;height:18px;flex:none}
+.meta b{font-weight:700}
+.meta .reg{display:flex;align-items:center;gap:6px;color:#4b5563}
+.meta .reg svg{width:14px;height:14px}
+.item .name{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:27px;font-weight:800;letter-spacing:-.8px}
+.ok{font-size:13px;font-weight:700;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:2px 9px;border-radius:12px;letter-spacing:0}
+.price{text-align:right;flex:none;width:190px}
+.dl{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;padding:4px 11px;border-radius:14px;border:1px solid}
+.dl.urg{color:#dc2626;background:#fef2f2;border-color:#fecaca}
+.dl.nor{color:#1d4ed8;background:#eff6ff;border-color:#bfdbfe}
+.dl svg{width:12px;height:12px}
+.price s{display:block;margin-top:14px;font-size:14px;color:#9ca3af}
+.price .cp{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:25px;font-weight:800;letter-spacing:-.5px}
+.cpb{font-size:12px;font-weight:800;color:#fff;background:#1d4ed8;padding:3px 7px;border-radius:4px;letter-spacing:0}
+.chk{width:28px;height:28px;border:2px solid #d1d5db;border-radius:7px;flex:none;display:grid;place-items:center;background:#fff}
+.chk svg{width:18px;height:18px;opacity:0}
+.on .chk{background:#1d4ed8;border-color:#1d4ed8}
+.on .chk svg{opacity:1}
+
+/* summary (PC) */
+.side .cap{font-size:15px;color:#4b5563;margin:2px 0 14px}
+.sum{background:#fff;border-radius:16px;padding:28px 28px 28px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.row{display:flex;justify-content:space-between;font-size:16px;margin-bottom:14px}
+.row b{font-weight:800}
+.cbox{display:flex;align-items:center;gap:12px;border:1.5px solid #3b82f6;background:#f5f8ff;border-radius:10px;padding:14px 16px;margin-top:6px}
+.cbox .ic{width:40px;height:40px;border-radius:8px;background:#2563eb;color:#fff;font-weight:800;display:grid;place-items:center}
+.cbox .t{flex:1}
+.cbox .t b{display:block;font-size:15px}
+.cbox .t small{font-size:12px;color:#1d4ed8;font-weight:700}
+.cbox .m{font-size:19px;font-weight:800;color:#dc2626}
+.chg{display:block;text-align:right;margin:8px 0 18px;font-size:13px;color:#4b5563;text-decoration:underline}
+.hr{border-top:1px solid #e5e7eb;margin:0 0 18px}
+.fin{display:flex;justify-content:space-between;align-items:flex-end}
+.fin span{font-size:17px;font-weight:800}
+.fin div{text-align:right}
+.fin s{display:block;font-size:14px;color:#9ca3af}
+.fin strong{font-size:38px;font-weight:800;color:#1d4ed8;letter-spacing:-1px;line-height:1.15}
+.saved{margin:14px 0 18px;background:#fef9e7;color:#92400e;font-weight:800;font-size:14px;text-align:center;padding:9px;border-radius:8px}
+.btn{display:block;width:100%;text-align:center;border-radius:10px;font-weight:800;font-size:19px;padding:17px}
+.btn.pri{background:#1d4ed8;color:#fff}
+.btn.pri:hover{background:#1e40af}
+.btn.out{margin-top:12px;border:1.5px solid #111827;background:#fff;font-size:16px;font-weight:800;padding:14px}
+.help{margin-top:22px;font-size:13px;color:#6b7280}
+.help b{color:#111827}
+.disabled{opacity:.45;pointer-events:none}
+
+/* ===== Mobile ===== */
+@media (max-width:900px){
+  .pc-only{display:none!important}.m-only{display:block}
+  body{background:#f3f5f8;font-size:15px}
+  .appban{display:flex;align-items:center;height:54px;background:#0f1f4d;padding:0 10px 0 12px;gap:6px;position:relative;overflow:hidden}
+  .appban p{margin:0;font-size:13px;flex:none;font-weight:800;color:#a3e635;letter-spacing:-.3px;white-space:nowrap}
+  .appban p span{color:#fff;font-size:11px;font-weight:700;margin-left:4px}
+  .appban img{height:48px;margin-left:auto;margin-right:0;flex:0 1 auto;min-width:0;object-fit:contain}
+  .appban .open{background:#fff;color:#0f1f4d;font-size:13px;font-weight:800;padding:5px 12px;border-radius:14px;white-space:nowrap}
+  .appban .x{width:22px;height:22px;border-radius:50%;background:#e5e7eb;color:#0f1f4d;font-size:14px;font-weight:800;display:grid;place-items:center;margin-left:2px;flex:none}
+  .mh{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 16px;background:#fff}
+  .mh .ham{width:26px;display:grid;gap:5px}.mh .ham i{display:block;height:3px;background:#111827;border-radius:2px}
+  .mh .logo{display:flex;align-items:center;gap:6px}.mh .logo img{width:40px;height:40px}.mh .lt b{font-size:20px;line-height:20px}.mh .lt small{font-size:6.2px;letter-spacing:.4px}
+  .mh .my{font-size:13px;font-weight:700}
+  .mpage{padding:4px 16px 170px;background:#fff}
+  .mpage .crumb{font-size:14px}
+  .mpage h1{margin:4px 0 18px;font-size:27px;font-weight:800;letter-spacing:-.8px}
+  .mt{display:flex;border-radius:14px;background:linear-gradient(100deg,#0f2a6b 0%,#1a3fa0 60%,#2563eb 100%);color:#fff;overflow:hidden;box-shadow:0 8px 18px rgba(29,78,216,.25)}
+  .mt .l{flex:1;min-width:0;padding:16px 8px 16px 14px}
+  .mt .r{width:118px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:2px dashed rgba(255,255,255,.45);position:relative;padding:8px 4px}
+  .mt .r:before,.mt .r:after{content:'';position:absolute;left:-9px;width:16px;height:16px;border-radius:50%;background:#fff}
+  .mt .r:before{top:-8px}.mt .r:after{bottom:-8px}
+  .mt .tag{font-size:12px;padding:3px 9px}
+  .mt .tt{margin:8px 0 4px;font-size:16.5px;white-space:nowrap;font-weight:800;line-height:1.35;letter-spacing:-.5px}
+  .mt .tt em{font-style:normal;color:#facc15}
+  .mt .ds{font-size:11.5px;color:#dbeafe}
+  .mt .amt{font-size:27px;font-weight:800;letter-spacing:-.5px;line-height:1}
+  .mt .amt small{font-size:15px}
+  .mt .exp{font-size:11px;color:#dbeafe;margin:6px 0 4px}
+  .mt .timer{font-size:13px;padding:3px 7px}
+  .mcount{margin:20px 0 10px;font-size:16px;font-weight:800}
+  .mlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .mc{background:#fff;border:1.5px solid #e5e7eb;border-radius:14px;padding:14px 14px 12px;cursor:pointer;box-shadow:0 1px 4px rgba(15,23,42,.04)}
+  .mc.on{border:2px solid #1d4ed8}
+  .mc .top{display:flex;gap:12px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid #eef0f3}
+  .mc .th{width:118px;height:80px;border-radius:6px;overflow:hidden;flex:none}
+  .mc .th img{width:100%;height:100%;object-fit:cover}
+  .mc .info{flex:1;min-width:0}
+  .mc .meta{font-size:12px;gap:6px}
+  .mc .meta .gov{width:15px;height:15px}
+  .mc .name{margin:3px 0 4px;font-size:18px;font-weight:800;letter-spacing:-.5px;line-height:1.3}
+  .mc .sub{font-size:12.5px;color:#374151;line-height:1.55}
+  .mc .sub b{font-weight:800}
+  .mc .sub .urg{color:#dc2626;font-weight:800}
+  .mc .chk{width:24px;height:24px;border-radius:6px}
+  .mc .chk svg{width:15px;height:15px}
+  .mc .bot{display:flex;justify-content:space-between;align-items:flex-end;padding-top:8px}
+  .mc .bot span{font-size:13px;color:#374151}
+  .mc .bot div{text-align:right}
+  .mc .bot s{display:block;font-size:12px;color:#9ca3af}
+  .mc .bot .cp{display:flex;align-items:center;gap:6px;font-size:21px;font-weight:800}
+  .mc .bot .cpb{font-size:11px;padding:2px 6px;color:#fff}
+  .mbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;padding:10px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(15,23,42,.06);z-index:20}
+  .mbar .a{display:flex;justify-content:space-between;font-size:13px;color:#374151;margin-bottom:6px}
+  .mbar .a b{color:#1d4ed8;font-weight:800}
+  .mbar .b{display:flex;align-items:center;gap:12px}
+  .mbar .b .p s{display:block;font-size:12px;color:#9ca3af;line-height:1.1}
+  .mbar .b .p strong{font-size:25px;font-weight:800;color:#1d4ed8;letter-spacing:-.5px}
+  .mbar .btn{flex:1;font-size:17px;padding:15px;border-radius:10px}
+}
+
+.kit{margin:2px 0 16px;padding:14px 14px 12px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px}
+.kit .h{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:800;margin-bottom:10px}
+.kit .h em{font-style:normal;font-size:12px;font-weight:800;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;padding:2px 8px;border-radius:10px}
+.kit .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kit figure{margin:0;text-align:center;font-size:12px;font-weight:700;color:#374151}
+.kit figure img{width:100%;aspect-ratio:438/236;object-fit:cover;border-radius:6px;margin-bottom:4px}
+.kit p{margin:8px 0 0;font-size:12px;color:#6b7280;line-height:1.5}
+.price .inc{margin-top:2px;font-size:12.5px;font-weight:700;color:#1d4ed8}.two{font-size:12px;font-weight:700;color:#374151;background:#f3f4f6;border:1px solid #e5e7eb;padding:2px 8px;border-radius:12px;letter-spacing:0}
+@media (max-width:900px){.mkit{margin:16px 0 0}.mc .bot span.lab{display:flex;flex-direction:column;gap:2px}.mc .bot span.lab small{font-size:11.5px;color:#1d4ed8;font-weight:700}}
+
+/* ===== 2026-12-09 발급페이지 시안(KCA_Issuance_1440) 적용 : PC 전용 ===== */
+@media (min-width:901px){
+.gnb .in{max-width:1240px;gap:12px}
+.gnb .logo{flex:none}
+.gnb .logo img{width:40px;height:40px}
+.gnb .lt b{font-size:21px;line-height:21px}
+.gnb .lt small{font-size:6.6px}
+.gnb .all{padding:8px 13px;font-size:13.5px}
+.gnb nav{gap:17px;font-size:15px;margin-left:4px}
+.gnb .live{font-size:12px;padding:3px 8px;margin-left:6px}
+.gnb .right{gap:8px}
+.gnb .srch{font-size:13.5px}
+.gnb .user{font-size:13.5px}
+.gnb .myroom{padding:11px 15px;font-size:14px}
+.gnb nav a.cur{color:#1d4ed8;position:relative}
+.gnb nav a.cur:after{content:'';position:absolute;left:-8px;right:-8px;bottom:-28px;height:3px;background:#1d4ed8}
+.page{max-width:1240px;padding:50px 0 120px}
+.page h1{font-size:38px;margin:6px 0 24px}
+.grid{grid-template-columns:820px 390px;gap:30px}
+.ticket{background:#14295e;border-radius:16px;box-shadow:0 8px 20px rgba(15,31,77,.18)}
+.ticket .l{padding:22px 26px}
+.ticket .r{width:220px}
+.ticket .tag{background:transparent;border:1px solid rgba(255,255,255,.75);color:#fff;border-radius:4px;font-size:13px;font-weight:700;padding:4px 16px}
+.ticket .tt{font-size:27px;margin:10px 0 4px}
+.ticket .ds{font-size:14px;color:#c7d2fe}
+.ticket .amt{font-size:38px}
+.ticket .amt small{font-size:inherit;margin:0}
+.ticket .exp{font-size:13px;color:#cbd5e1;gap:10px}
+.ticket .timer{background:#0b1b45;font-size:14px;padding:5px 10px}
+.warn{display:flex;align-items:center;gap:8px;margin:16px 0 0;padding:9px 14px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;font-size:14px;color:#4b5563}
+.warn i{font-style:normal;flex:none;width:18px;height:18px;border:1.5px solid #b45309;color:#b45309;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800}
+.warn b{color:#111827;font-weight:800}
+.cnt2{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin:14px 0 10px;font-size:14px;color:#6b7280}
+.cnt2 .ok2{display:inline-flex;align-items:center;gap:5px;color:#111827;font-weight:800}
+.cnt2 .ok2 b{color:#1d4ed8}
+.list{display:grid;gap:14px}
+.item,.item.on{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 20px 16px 22px;gap:20px;position:relative;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.item:hover{background:#fafbfd}
+.item:before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 3px 3px 0;background:transparent}
+.item.on:before{background:#1d4ed8}
+.item .th{width:116px;height:77px}
+.item .name{margin:0;font-size:26px}
+.meta2{margin-top:10px;display:flex;align-items:center;font-size:14px;color:#4b5563}
+.meta2 b{font-weight:700;color:#374151}
+.meta2 span{margin-left:10px;padding-left:10px;border-left:1px solid #d1d5db;line-height:1.1}
+.price{width:auto}
+.dl{font-size:12px;padding:3px 9px}
+.dl.nor{color:#4b5563;background:#fff;border-color:#e5e7eb}
+.price s{margin-top:10px;font-size:13px}
+.price .cp{font-size:26px;color:#0f1f4d;gap:10px}
+.price .cpb{background:#fff;color:#1d4ed8;border:1px solid #93c5fd;font-weight:700;font-size:12px;padding:2px 6px}
+.chk{width:24px;height:24px;border-radius:5px}
+.on .chk{background:#2563eb;border-color:#2563eb}
+.side .cap{font-size:14px}
+.sum{border:1px solid #e5e7eb;padding:22px 20px 24px}
+.row{font-size:15px;margin-bottom:10px;color:#4b5563}
+.row b{color:#111827;font-size:16px}
+.cbox{background:#f1f5fe;border:1px solid #dbe4f5;padding:12px 14px}
+.cbox .ic{background:#dbe7ff;color:#1d4ed8;width:30px;height:30px;font-size:14px;border-radius:6px}
+.cbox .t b{font-size:15px;font-weight:800}
+.cbox .t small{color:#6b7280;font-weight:500;font-size:11.5px;white-space:nowrap}
+.cbox .m{color:#1d4ed8;font-size:17px}
+.fin span{font-size:16px}
+.fin strong{font-size:44px;color:#0f1f4d}
+.fin s{font-size:12px}
+.saved{background:#eef4ff;color:#1d4ed8;font-size:13px;margin:10px 0 14px}
+.btn.pri{font-size:18px;padding:15px}
+.rcv{margin:14px 0 0;text-align:center;font-size:13px;color:#6b7280}
+}
+
+/* ===== 2026-12-09 로열블루 시안(KCA_Issuance_Royal_Blue_1440) 적용 ===== */
+body{background:#f5f7fb}
+.ticket .r:before,.ticket .r:after{background:#f5f7fb}
+@media (min-width:901px){
+.gnb .all{background:#eef2f9;color:#0b1f4d;font-weight:800}
+.gnb nav{color:#0b1f4d}
+.gnb .live{background:#e8f0ff;color:#2563eb}
+.gnb .live:before{display:none}
+.gnb nav a.cur{color:#2563eb}
+.gnb nav a.cur:after{background:#2563eb}
+.gnb .user{background:#e8f0ff;color:#0b1f4d;padding:7px 12px}
+.gnb .user i{background:none;color:#2563eb;width:20px;height:20px}
+.gnb .myroom{background:#0b1f4d}
+.crumb{color:#2563eb}
+.page h1{color:#0b1f4d}
+.ticket{background:#1e3a8a;box-shadow:0 10px 24px rgba(30,58,138,.22)}
+.ticket .tt em{color:#fcd34d}
+.ticket .ds,.ticket .exp{color:#c7d6f5}
+.ticket .timer{background:#142b6e;color:#fcd34d}
+.cnt2 .ok2 svg{color:#2563eb;stroke:#2563eb}
+.cnt2 .ok2 b{color:#2563eb}
+.item,.item.on{background:#fbfcff;border-color:#e1e7f2;box-shadow:0 1px 3px rgba(11,31,77,.04)}
+.item.on:before{background:#2563eb;top:12px;bottom:12px}
+.item .name{color:#0b1f4d}
+.ok{background:#e8f0ff;border-color:#e8f0ff;color:#1d4ed8}
+.dl.nor{color:#374151;background:#eef1f6;border-color:#eef1f6}
+.price .cp{color:#0b1f4d}
+.price .cpb{background:#fff;color:#2563eb;border-color:#9ab8f0}
+.on .chk{background:#2563eb;border-color:#2563eb}
+.sum{border-color:#e1e7f2;box-shadow:0 2px 10px rgba(11,31,77,.05)}
+.row b{color:#0b1f4d}
+.kit{background:#f7f9fe;border-color:#dfe6f3}
+.kit .h{color:#0b1f4d}
+.kit .h em{background:#e1ecff;border-color:#e1ecff;color:#1d4ed8}
+.cbox{background:#eef4ff;border-color:#d6e2f8}
+.cbox .ic{background:#dbe7ff;color:#1d4ed8}
+.cbox .t b{color:#0b1f4d}
+.cbox .m{color:#1d54c5}
+.fin span{color:#0b1f4d}
+.fin strong{color:#0b1f4d}
+.saved{background:#eef4ff;color:#1d4ed8}
+.btn.pri{background:#1e53d4}
+.btn.pri:hover{background:#1d47b8}
+}
+@media (max-width:900px){
+.mt{background:#1e3a8a}
+.mt .tt em{color:#fcd34d}
+.mt .timer{background:#142b6e;color:#fcd34d}
+.mc.on{border-color:#2563eb}
+.mc .name{color:#0b1f4d}
+.mbar .b .p strong{color:#0b1f4d}
+.mbar .btn.pri{background:#1e53d4}
+}
+
+/* ===== 2026-12-09 상단 제목 영역 수정 ===== */
+.crumb.hb{display:inline-block;background:#E8EFFF;color:#2563EB;font-size:15px;font-weight:700;line-height:1.4;padding:6px 12px;border-radius:999px}
+h1.ht,.page h1.ht,.mpage h1.ht{margin:12px 0 26px;font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1.3;color:#111827}
+h1.ht em{font-style:normal;color:#2563EB}
+@media (max-width:900px){.mpage .crumb.hb{font-size:15px;margin-top:8px}.mpage h1.ht{font-size:24px;margin:10px 0 26px}}
+
+/* ===== 2026-12-09 톤 정리: 상업적 요소 완화(네이비·화이트), Pretendard 적용 ===== */
+body{letter-spacing:-.01em}
+.ticket,.ticket.ticket{background:#0f1f4d;box-shadow:0 6px 18px rgba(15,31,77,.16)}
+.ticket .tag,.mt .tag{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:4px;font-weight:600}
+.ticket .tt{font-weight:700;letter-spacing:-.02em;font-size:27px;white-space:nowrap}
+.ticket .tt em,.mt .tt em{color:#fff;font-weight:800}
+.mt .tt{white-space:nowrap;font-size:18px}
+.ticket .ds,.mt .ds{color:#c9d3e8}
+.ticket .amt,.mt .amt{font-weight:800;letter-spacing:-.02em}
+.ticket .exp,.mt .exp{color:#c9d3e8;font-weight:500}
+.due{margin-top:6px;font-size:15px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.page h1.ht,.mpage h1.ht{font-weight:700}
+.item .name{font-weight:700;letter-spacing:-.02em}
+.price .pb{display:flex;flex-direction:column;align-items:flex-end;margin:10px 0 4px;font-size:12.5px;line-height:1.5;color:#6b7280}
+.price .pb .sp,.mc .bot .pb .sp{color:#1d4ed8;font-weight:600}
+.price .cp,.mc .bot .cp{font-weight:800}
+.price .cpb,.mc .bot .cpb{background:#fff;color:#0f1f4d;border:1px solid #cbd5e1;font-weight:600}
+.fin strong{font-weight:800}
+.cbox .m{color:#1d4ed8}
+.mt{background:#0f1f4d}
+.mt .tt{font-weight:700}
+.mt .due{font-size:12.5px;margin-top:2px}
+.mc .bot .pb{display:flex;gap:8px;justify-content:flex-end;font-size:11.5px;color:#6b7280}
+.mbar .b .p small{display:block;font-size:11.5px;color:#6b7280;line-height:1.1}
+
+/* ===== 전체 선택 ===== */
+.allchk{display:inline-flex;align-items:center;gap:8px;margin-right:auto;font-size:14px;font-weight:700;color:#111827;cursor:pointer;user-select:none}
+.allchk .chk{width:22px;height:22px;border-radius:5px}
+.allchk.on .chk{background:#2563eb;border-color:#2563eb}
+.allchk.on .chk svg{opacity:1}
+.cnt2{justify-content:flex-end}
+.mcount{display:flex;justify-content:space-between;align-items:center}
+.mcount .allchk{margin-right:0;font-size:14px}
+/* ===== 2026-12-09 상단(배너·메뉴)을 시험 합격 페이지(pass-coupon.html)와 동일하게 ===== */
+:where(#kcaTop) *{margin:0;padding:0}
+#kcaTop{font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;color:#191c22;letter-spacing:normal;line-height:normal;font-size:16px}
+#kcaTop *{font-family:inherit}
+#kcaTop button{font-family:inherit}
+.k-wrap{max-width:1400px;margin:0 auto;padding:0 32px}
+.k-menu a,.k-recruit,.k-allmenu,.k-user,.k-myclass,.k-search{white-space:nowrap}
+#brandBanner .proof-btn{font-size:11px;line-height:normal}
+@media (max-width:900px){.k-wrap{padding:0 20px}#brandBanner{display:none!important}}
+/* 상단 배너 */
+.topbanner{background:linear-gradient(180deg,#0b1f4d 0%,#123a80 70%,#3d7be0 100%);color:#fff;position:relative;border-bottom:3px solid #5b9bff}
+.topbanner .k-wrap{position:relative;height:100px;display:flex;align-items:center;justify-content:center}
+.topbanner .k-chips{position:absolute;left:32px;top:10px;display:flex;gap:6px}
+.topbanner .k-chips a{font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:5px 9px;background:rgba(255,255,255,.05)}
+.topbanner .k-proof{position:absolute;right:32px;top:10px;font-size:11px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px}
+.topbanner h2{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:14px}
+.topbanner h2 em{font-style:normal;color:#6fb2ff}
+
+/* 메뉴 */
+.k-gnb{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e6e9ef}
+.k-gnb .k-wrap{height:76px;display:flex;align-items:center;gap:22px}
+.k-logo{display:flex;align-items:center;gap:8px;flex:none}
+.k-logo img{width:40px;height:40px}
+.k-logo b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.k-logo small{display:block;font-size:7px;letter-spacing:.06em;color:#555c68;margin-top:3px}
+.k-allmenu{display:inline-flex;align-items:center;gap:8px;background:#f2f4f7;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;color:#555c68;flex:none}
+.k-menu{display:flex;align-items:center;gap:30px;font-size:16px;font-weight:600}
+.k-menu .k-recruit{display:inline-flex;align-items:center;gap:6px;margin-left:6px;font-size:13px;color:#1f6bff;background:#eaf1ff;border-radius:999px;padding:5px 10px}
+.k-menu .k-recruit::before{content:"";width:6px;height:6px;border-radius:50%;background:#1f6bff}
+.k-gnb .k-right{margin-left:auto;display:flex;align-items:center;gap:14px;flex:none}
+.k-gnb .k-search{font-size:15px;color:#555c68;display:inline-flex;align-items:center;gap:6px}
+.k-user{display:inline-flex;align-items:center;gap:8px;background:#f2f4f7;border-radius:999px;padding:6px 14px 6px 6px;font-size:14px;font-weight:600}
+.k-user i{width:28px;height:28px;border-radius:50%;background:#1f6bff;color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px}
+.k-myclass{display:inline-flex;align-items:center;gap:8px;background:#0f2a5c;color:#fff;border-radius:10px;padding:13px 18px;font-size:15px;font-weight:700}
+.k-hamburger{display:none;font-size:26px;background:none;border:0;color:#191c22}
+.k-appbar,.k-mo-myclass,.mo-blog,.mo-foot{display:none}
+
+
+@media (max-width:1280px){
+  .k-allmenu,.k-gnb .k-search{display:none}
+  .k-menu{gap:20px;font-size:15px}
+}
+@media (max-width:1024px){
+  .k-menu,.k-gnb .k-right{display:none}
+  .k-hamburger{display:block}
+  .k-gnb .k-wrap{position:relative}
+  .k-gnb.k-open .k-menu{display:flex;flex-direction:column;align-items:flex-start;position:absolute;left:0;right:0;top:100%;background:#fff;padding:20px 32px;border-bottom:1px solid #e6e9ef;gap:18px}
+}
+@media (max-width:900px){
+  .k-wrap{padding:0 20px}
+  .topbanner{display:none}
+  .k-appbar{display:flex;align-items:center;gap:6px;height:50px;padding:0 12px 0 16px;background:#141d5e;color:#fff;overflow:hidden}
+  .k-appbar p{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+  .k-appbar b{font-size:13px;font-weight:800;letter-spacing:-.03em}
+  .k-appbar b em{font-style:normal;color:#b8f05a}
+  .k-appbar small{font-size:10px;font-weight:700;opacity:.9}
+  .k-appbar img{height:50px;width:auto;margin-left:2px}
+  .k-appbar .k-open{margin-left:auto;background:#fff;color:#1b2447;border-radius:6px;padding:6px 11px;font-size:12px;font-weight:700}
+  .k-appbar .k-close{width:24px;height:24px;border-radius:50%;border:0;background:#d7deee;color:#1f3a8a;font-size:11px;font-weight:800;margin-left:6px}
+  .k-gnb .k-wrap{height:64px;display:grid;grid-template-columns:44px 1fr auto;gap:8px}
+  .k-hamburger{justify-self:start}
+  .k-logo{justify-self:center}
+  .k-logo img{width:36px;height:36px}
+  .k-logo b{font-size:19px}
+  .k-mo-myclass{display:block;font-size:13px;font-weight:700}
+  .k-gnb.k-open .k-menu{padding:16px 20px}
+}
+
+/* ===== 2026-12-09 결제 요약·가격줄 정리 시안 ===== */
+.pay2{padding:26px 24px 22px}
+.pay2 .pt{margin:0 0 18px;font-size:19px;font-weight:700;color:#111827}
+.pay2 .row{font-size:15px;color:#4b5563;margin-bottom:12px;align-items:flex-start}
+.pay2 .row b{font-size:15px;font-weight:700;color:#111827}
+.pay2 .row.sup b{color:#2563eb}
+.pay2 .row.sup small{display:block;margin-top:2px;font-size:12px;color:#9ca3af;font-weight:400}
+.pay2 .hr{margin:16px 0 18px}
+.pay2 .fin{align-items:flex-end}
+.pay2 .fin > span{font-size:16px;font-weight:700;color:#111827;padding-bottom:22px}
+.pay2 .fin strong{display:block;font-size:40px;font-weight:800;color:#111827;letter-spacing:-.02em;line-height:1.1}
+.pay2 .fin .per{display:block;margin-top:4px;font-size:12.5px;color:#9ca3af}
+.pay2 .btn.pri{margin-top:20px;background:#1d4ed8;font-size:18px;font-weight:700;padding:16px}
+.pay2 .rcv{margin:12px 0 0;text-align:center;font-size:13px;color:#9ca3af}
+.kit2{margin-top:14px;padding:20px 24px 18px}
+.kit2 h4{margin:0 0 12px;font-size:15px;font-weight:700;color:#111827}
+.kit2 .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kit2 figure{margin:0;text-align:center;font-size:13px;color:#4b5563}
+.kit2 figure img{width:100%;aspect-ratio:438/276;object-fit:cover;border-radius:8px;margin-bottom:6px}
+.side .help{margin-top:18px}
+.price .cp{display:flex;align-items:baseline;justify-content:flex-end;gap:10px;margin-top:12px;font-size:27px;font-weight:800;color:#111827}
+.price .cp s{font-size:14px;font-weight:400;color:#9ca3af}
+.price .spt{margin-top:4px;font-size:12.5px;font-weight:700;color:#1d4ed8}
+.mc .bot .cp{display:flex;align-items:baseline;justify-content:flex-end;gap:8px;font-size:21px;font-weight:800;color:#111827}
+.mc .bot .cp s{font-size:12px;font-weight:400;color:#9ca3af}
+.mc .bot .spt{margin-top:2px;font-size:11.5px;font-weight:700;color:#1d4ed8;text-align:right}
+
+/* ===== 2026-12-09 발급쿠폰 시안 ===== */
+.ticket .tt{font-size:30px;font-weight:800}
+.ticket .tt em{color:#fcd34d}
+.ticket .ds{font-size:15px;color:#c9d3e8}
+.ticket .ds i{font-style:normal;margin:0 8px;opacity:.7}
+.ticket .ds s{color:#9aa6c4}
+.ticket .ds b{color:#fff;font-weight:700}
+.ticket .tag{font-weight:700}
+.ticket .amt{font-size:42px;white-space:nowrap}
+.ticket .ds{white-space:nowrap}
+.ticket .due{white-space:nowrap}
+.ticket .amt small{font-size:inherit}
+.ticket .exp{margin-top:10px}
+.ticket .due{font-size:17px;font-weight:800}
+.mt .tt em{color:#fcd34d}
+.mt .ds s{color:#9aa6c4}
+.mt .ds b{color:#fff}
+.mt .amt{font-size:24px}
+.warn{font-size:15px}
+.warn b{font-weight:800;color:#111827}
+
+/* ===== 2026-12-10 묶음 할인 테스트 (2건 이상 건당 1만원, 합격 후 3일 이내) ===== */
+.ticket .tt{font-size:27px}
+.spt.off,.mc .bot .spt.off{color:#9ca3af;font-weight:600}
+.pay2 .row.sup b.zero{color:#9ca3af}
+.nudge{display:none;margin:-2px 0 10px;padding:9px 12px;border-radius:8px;background:#fff7e6;color:#9a5b00;font-size:13px;font-weight:700}
+.mbar .a b.hint{color:#c2410c}
+.test-tag{position:fixed;right:12px;bottom:12px;z-index:999;background:#111827;color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;opacity:.85}
+@media (max-width:900px){.test-tag{bottom:auto;top:8px;right:8px;font-size:11px}}
+</style>
+</head>
+<body>
+<div class="test-tag">테스트 B안 · 묶음 할인</div>
+<div id="kcaTop">
+<div class="k-appbar" id="appbar">
+  <p><b><em>무료 수강권</em> 100% 발급!</b><small>앱설치 즉시!</small></p>
+  <img src="assets/app_char.png" alt="">
+  <a class="k-open" href="#">앱열기</a>
+  <button type="button" class="k-close" aria-label="닫기" onclick="document.getElementById('appbar').remove()">✕</button>
+</div>
+<div class="topbanner"><div class="k-wrap">
+  <div class="k-chips"><a href="#">AI 교육</a><a href="#">시니어 교육</a><a href="#">글로벌 교육</a></div>
+  <a class="k-proof" href="#">근거보기</a>
+  <h2><em>144만</em> 회원의 선택, 한국자격증협회!</h2>
+</div></div>
+<header class="k-gnb"><div class="k-wrap">
+  <button class="k-hamburger" aria-label="메뉴" onclick="this.closest('.k-gnb').classList.toggle('open')">☰</button>
+  <a class="k-logo" href="#"><img src="https://korea-kca.com/StreamLine/theme/korea-kca/img/kca_logo_pc.webp" alt=""><span><b>한국자격증협회</b><small>KOREA CERTIFICATION ASSOCIATION</small></span></a>
+  <a class="k-allmenu" href="#">⠿ 전체 교육과정</a>
+  <nav class="k-menu">
+    <a href="#">협회소개</a>
+    <a href="#">수강신청<span class="k-recruit">모집중</span></a>
+    <a href="#">시험응시</a>
+    <a href="issue.html">자격증 발급</a>
+    <a href="#">합격후기</a>
+    <a href="#">고객센터</a>
+  </nav>
+  <div class="k-right">
+    <a class="k-search" href="#">⌕ 검색</a>
+    <span class="k-user"><i>유</i>유가은 님 ⌄</span>
+    <a class="k-myclass" href="#">▣ 나의 강의실</a>
+  </div>
+  <a class="k-mo-myclass" href="#">나의 강의실</a>
+</div></header></div>
+
+<!-- ===================== PC ===================== -->
+<div class="pc-only">
+  
+
+  <main class="page">
+    <div class="crumb hb">🎉 합격을 축하드립니다</div>
+    <h1 class="ht">이제 자격증 <em>발급신청</em>이 가능합니다</h1>
+    <div class="grid">
+      <section>
+        <div class="ticket">
+          <div class="l">
+            <span class="tag">합격자 묶음 할인</span>
+            <div class="tt">2개 이상 함께 신청하면 <em>건당 10,000원</em> 할인</div>
+            <div class="ds">유가은 학우님 전용<i>·</i>발급비 <s>90,000원</s> → <b>80,000원</b> (2건 이상)<i>·</i>결제 시 자동 적용</div>
+          </div>
+          <div class="r">
+            <div class="amt">-10,000<small>원</small></div>
+            <div class="exp">할인 조건 (건당)</div>
+            <div class="due">2건 이상 · 합격 후 3일 이내</div>
+          </div>
+        </div>
+        <div class="warn"><i>!</i><span>합격 후 <b>7일 안에</b> 발급신청하지 않은 자격증은 학습 기록이 <b>자동 초기화</b>됩니다.</span></div>
+        <div class="cnt2"><label class="allchk js-all"><span class="chk"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg></span>전체 선택</label><span class="ok2"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M2 7.5l3.2 3L12 3.5"/></svg>발급 가능 <b>7건</b></span><span>신청중 0건</span><span>발급 0건</span></div>
+        <ul class="list" id="pcList"></ul>
+      </section>
+
+      <aside class="side">
+        <div class="sum pay2">
+          <h3 class="pt">결제 정보</h3>
+          <div class="row"><span>선택한 자격증</span><b class="js-cnt">1건</b></div>
+          <div class="row"><span>정상 발급비</span><b class="js-sub">90,000원</b></div>
+          <div class="row sup"><span>묶음 할인<small>2건 이상 · 자격증별 합격 후 3일 이내</small></span><b class="js-cdis">−10,000원</b></div>
+          <div class="nudge js-nudge"></div>
+          <div class="hr"></div>
+          <div class="fin"><span>최종 결제금액</span><div><strong class="js-total">80,000원</strong><small class="per js-per">1건당 80,000원</small></div></div>
+          <button class="btn pri js-apply">발급 신청하기</button>
+          <p class="rcv">결제 후 2~3일 내 수령 · 추가 비용 없음</p>
+        </div>
+        <div class="sum kit2">
+          <h4>자격증별 발급 구성</h4>
+          <div class="ph"><figure><img src="assets/cert_frame.jpg" alt="상장형 자격증">상장형</figure><figure><img src="assets/cert_card.jpg" alt="카드형 자격증">카드형</figure><figure><img src="assets/cert_case.jpg" alt="상장 전용 케이스">전용 케이스</figure></div>
+        </div>
+        <p class="help">발급 신청이 어려우시면 고객센터로 문의해 주세요.<br><b>1600-6735</b> (평일 09:00~18:00)</p>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<!-- ===================== Mobile ===================== -->
+<div class="m-only">
+  
+  <main class="mpage">
+    <div class="crumb hb">🎉 합격을 축하드립니다</div>
+    <h1 class="ht">이제 자격증 <em>발급신청</em>이 가능합니다</h1>
+    <div class="mt">
+      <div class="l">
+        <span class="tag">합격자 묶음 할인</span>
+        <div class="tt">2개 이상 <em>건당 1만원</em> 할인</div>
+        <div class="ds"><s>90,000원</s> → <b>80,000원</b> (2건↑)</div>
+      </div>
+      <div class="r">
+        <div class="amt">-10,000<small>원</small></div>
+        <div class="exp">할인 조건</div>
+        <span class="due">2건↑ · 3일 내</span>
+      </div>
+    </div>
+    <div class="kit mkit"><div class="h"><span>자격증 발급 구성</span><em>상장형 + 카드형 2종 함께 발급</em></div><div class="ph"><figure><img src="assets/cert_frame.jpg" alt="상장형 자격증">상장형</figure><figure><img src="assets/cert_card.jpg" alt="카드형 자격증">카드형</figure><figure><img src="assets/cert_case.jpg" alt="상장 전용 케이스">전용 케이스</figure></div><p>상장형 자격증 전용 케이스 제공 · 발급비 외 추가 비용 없음</p></div>
+    <div class="mcount"><span>신청 가능 7건</span><label class="allchk js-all"><span class="chk"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg></span>전체 선택</label></div>
+    <ul class="mlist" id="mList"></ul>
+  </main>
+  <div class="mbar">
+    <div class="a"><span>선택 <span class="js-cnt">1건</span> · <span class="js-sub">90,000원</span></span><b class="js-mcp">묶음 할인 적용</b></div>
+    <div class="b">
+      <div class="p"><small>최종 결제금액</small><strong class="js-total">80,000원</strong></div>
+      <button class="btn pri js-apply">발급 신청하기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var IMG='assets/issue_coupon_';
+  var items=[
+    {k:'saenghwal',gov:'보건복지부',reg:'2022-003023',name:'생활지원사 1급',d:3},
+    {k:'undong',gov:'문화체육관광부',reg:'2018-000473',name:'운동처방사 1급',d:4},
+    {k:'network',gov:'과학기술정보통신부',reg:'2019-003798',name:'네트워크전문가 1급',d:1},
+    {k:'chatgpt',gov:'과학기술정보통신부',reg:'2025-006453',name:'ChatGPT활용전문가 1급',d:0,on:true},
+    {k:'welldying',gov:'보건복지부',reg:'2026-005470',name:'웰다잉지도사 1급',d:5},
+    {k:'parkgolf',gov:'문화체육관광부',reg:'2026-001175',name:'파크골프지도자 1급',d:5},
+    {k:'sanbul',gov:'산림청',reg:'2024-002395',name:'산불상황관리원 1급',d:5}
+  ];
+  var PRICE=90000,COUPON=10000;
+  var won=function(n){return n.toLocaleString('ko-KR')+'원'};
+  var gov='<svg class="gov" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#fff"/><path d="M1 10a9 9 0 0 1 18 0a4.5 4.5 0 0 1-9 0a4.5 4.5 0 0 0-9 0z" fill="#cd2e3a"/><path d="M1 10a9 9 0 0 0 18 0a4.5 4.5 0 0 1-9 0a4.5 4.5 0 0 0-9 0z" fill="#0047a0"/></svg>';
+  var shield='<svg viewBox="0 0 16 16" fill="none" stroke="#2563eb" stroke-width="1.5"><path d="M8 1.5l5.5 2v4.2c0 3.2-2.3 5.6-5.5 6.8-3.2-1.2-5.5-3.6-5.5-6.8V3.5z"/></svg>';
+  var clock='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="5"/><path d="M6 3v3l2 1.2"/></svg>';
+  var tick='<svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg>';
+  var dlText=function(d){return d===0?'오늘 마감':'D-'+d};
+  var pc=document.getElementById('pcList'),m=document.getElementById('mList');
+  items.forEach(function(it,i){
+    var urg=it.d<=3;
+    var li=document.createElement('li');li.className='item';li.dataset.i=i;
+    li.innerHTML='<div class="th"><img src="'+IMG+it.k+'.jpg" alt="'+it.name+'"></div>'+
+      '<div class="info"><div class="name">'+it.name+'<span class="ok">발급 가능</span></div>'+
+      '<div class="meta2"><b>'+it.gov+'</b><span>정식 등록번호 '+it.reg+'</span></div></div>'+
+      '<div class="price"><span class="dl '+(it.d<=1?'urg':'nor')+'">'+clock+'신청 기한 '+dlText(it.d)+'</span><div class="cp"><s class="js-io">'+won(PRICE)+'</s><span class="js-ip">'+won(PRICE-COUPON)+'</span></div><div class="spt js-it">묶음 할인 적용</div></div>'+
+      '<span class="chk">'+tick+'</span>';
+    pc.appendChild(li);
+    var mc=document.createElement('li');mc.className='mc';mc.dataset.i=i;
+    mc.innerHTML='<div class="top"><div class="th"><img src="'+IMG+it.k+'.jpg" alt="'+it.name+'"></div>'+
+      '<div class="info"><div class="meta">'+gov+'<span>'+it.gov+'</span></div><div class="name">'+it.name+'</div>'+
+      '<div class="sub">등록번호 <b>'+it.reg+'</b><br>신청 기한 <span class="'+(urg?'urg':'')+'"><b>'+dlText(it.d)+'</b></span></div></div>'+
+      '<span class="chk">'+tick+'</span></div>'+
+      '<div class="bot"><span class="lab">자격 취득 비용<small>상장형+카드형 2종</small></span><div><div class="cp"><s class="js-io">'+won(PRICE)+'</s><span class="js-ip">'+won(PRICE-COUPON)+'</span></div><div class="spt js-it">묶음 할인 적용</div></div></div>';
+    m.appendChild(mc);
+  });
+  var sel=items.map(function(){return true});
+  function render(){
+    var n=sel.filter(Boolean).length,bundle=n>=2,sub=PRICE*n,dis=bundle?COUPON*n:0,tot=sub-dis;
+    document.querySelectorAll('.item,.mc').forEach(function(el){el.classList.toggle('on',sel[+el.dataset.i])});
+    document.querySelectorAll('.js-cnt').forEach(function(e){e.textContent=n+'건'});
+    document.querySelectorAll('.js-sub').forEach(function(e){e.textContent=won(sub)});
+    document.querySelectorAll('.js-orig').forEach(function(e){e.textContent=won(sub);e.style.visibility=n?'visible':'hidden'});
+    document.querySelectorAll('.js-total').forEach(function(e){e.textContent=won(tot)});
+    document.querySelectorAll('.js-cbox,.js-saved').forEach(function(e){e.style.opacity=n?1:.4});
+    document.querySelectorAll('.js-mcp').forEach(function(e){e.textContent=!n?'자격증을 선택해 주세요':bundle?'묶음 할인 −'+won(dis)+' 적용':'1개 더 선택하면 건당 −10,000원';e.classList.toggle('hint',n===1)});
+    document.querySelectorAll('.item,.mc').forEach(function(el){var on=sel[+el.dataset.i]&&bundle;el.querySelectorAll('.js-io').forEach(function(x){x.style.display=on?'':'none'});el.querySelectorAll('.js-ip').forEach(function(x){x.textContent=won(on?PRICE-COUPON:PRICE)});el.querySelectorAll('.js-it').forEach(function(x){x.textContent=on?'묶음 할인 적용':'2건 이상 신청 시 −10,000원';x.classList.toggle('off',!on)})});
+    document.querySelectorAll('.js-nudge').forEach(function(e){e.textContent=n===1?'자격증을 1개 더 선택하면 건당 10,000원씩 할인돼요':'';e.style.display=n===1?'block':'none'});
+    document.querySelectorAll('.js-per').forEach(function(e){e.textContent='1건당 '+won(bundle?PRICE-COUPON:PRICE)});
+    document.querySelectorAll('.js-cdis').forEach(function(e){e.textContent=bundle?'−'+won(dis):'0원';e.classList.toggle('zero',!bundle)});
+    document.querySelectorAll('.js-dis').forEach(function(e){e.textContent=won(dis)});
+    document.querySelectorAll('.js-cname').forEach(function(e){e.textContent=n>1?'발급 지원금 10,000원 × '+n+'건':'발급 지원금 10,000원'});
+    document.querySelectorAll('.js-apply').forEach(function(e){e.classList.toggle('disabled',!n)});
+    document.querySelectorAll('.per').forEach(function(e){e.style.visibility=n?'visible':'hidden'});
+    document.querySelectorAll('.js-all').forEach(function(e){e.classList.toggle('on',n===items.length)});
+  }
+  document.addEventListener('click',function(e){
+    var row=e.target.closest('.item,.mc');
+    if(row){var i=+row.dataset.i;sel[i]=!sel[i];render();return}
+    if(e.target.closest('.js-all')){e.preventDefault();var all=sel.every(Boolean);sel=items.map(function(){return !all});render();return}
+    if(e.target.closest('.js-apply')){alert('테스트 페이지입니다. 실제 발급 신청은 진행되지 않습니다.')}
+  });
+  render();
+  // 합격 시점(테스트: 첫 방문 시각)부터 3일(72시간) 뒤 소멸
+  function tickTimer(){
+    var now=Date.now(),kst=new Date(now+9*3600e3);
+    var mid=EXP;
+    var s=Math.max(0,Math.floor((mid-now)/1000)),h=Math.floor(s/3600),mi=Math.floor(s%3600/60),se=s%60;
+    var dd=Math.floor(h/24);h=h%24;var t=(dd?dd+'일 ':'')+[h,mi,se].map(function(v){return String(v).padStart(2,'0')}).join(':');
+    document.querySelectorAll('.js-timer').forEach(function(e){e.textContent=t});
+  }
+  var KEY='kca_coupon_start_v1',start;try{if(/[?&]reset=1/.test(location.search))localStorage.removeItem(KEY);start=+localStorage.getItem(KEY);if(!start){start=Date.now();localStorage.setItem(KEY,String(start))}}catch(e){start=Date.now()}
+  var EXP=start+72*3600e3;
+  (function(){var k=new Date(EXP+9*3600e3),W='일월화수목금토'[k.getUTCDay()],hm=String(k.getUTCHours()).padStart(2,'0')+':'+String(k.getUTCMinutes()).padStart(2,'0');
+    document.querySelectorAll('.js-expd').forEach(function(e){e.textContent=(k.getUTCMonth()+1)+'월 '+k.getUTCDate()+'일('+W+') '+hm});
+    document.querySelectorAll('.js-expds').forEach(function(e){e.textContent=(k.getUTCMonth()+1)+'.'+k.getUTCDate()+'('+W+') '+hm})})();
+  /* 실시간 카운트다운은 쓰지 않음 (2026-12-09 사용자 요청: 기한 날짜만 표기) */
+  /* 발급신청 기한: 합격일 + 7일 (시험 합격 페이지와 같은 기준) */
+  (function(){var d=new Date(start+9*3600e3+7*86400e3),W='일월화수목금토'[d.getUTCDay()];document.querySelectorAll('.js-issuedl').forEach(function(e){e.textContent=(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일('+W+')'})})();
+})();
+</script>
+<script src="kca-banner.js?v=1"></script>
+</body>
+</html>
