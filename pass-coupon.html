@@ -228,6 +228,32 @@
 .pass-title .nm{color:#2563eb}
 .pass-hero .sec-label{position:relative;z-index:3}
 .fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:.45}
+
+/* ===== 2026-12-10 디자인 정리: 기한 박스 톤 다운, 반복 제거, 폭죽은 합격 영역 안에서만 ===== */
+.pass-hero{position:relative;overflow:hidden}
+.pass-hero > .wrap{position:relative;z-index:3}
+.fx-canvas{position:absolute!important;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.45}
+.course .meta .pc-only svg{color:#6b7280}
+.dday-box.v3{background:#f6f8fd;border:1px solid #e0e7f5;border-radius:14px;padding:16px 18px}
+.dday-box.v3 .dh{display:flex;align-items:center;gap:8px;font-size:14px;color:#4b5563;font-weight:600}
+.dday-box.v3 .dh em{flex:none;font-style:normal;font-size:12.5px;font-weight:800;color:#fff;background:#e5484d;border-radius:999px;padding:3px 9px}
+.dday-box.v3 b{display:block;margin-top:8px;font-size:19px;font-weight:800;color:#111827}
+.dday-box.v3 b .hl{color:#2563eb}
+.dday-box.v3 .sub{display:block;margin-top:6px;padding:0;border:0;font-size:13.5px;font-weight:500;color:#6b7280;word-break:keep-all;line-height:1.5}
+.dday-box.v3.done b{margin-top:0;line-height:1.45}
+.dday-box.v3.done b .hl2{color:#2563eb}
+.kit3{margin-top:16px;padding:22px 26px}
+.kit3 .kh3{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.kit3 .kh3 b{font-size:16px;font-weight:800;color:#111827}
+.kit3 .kh3 span{font-size:13px;color:#2563eb;font-weight:700;background:#eef3ff;padding:5px 12px;border-radius:999px}
+.kit3 .kg3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kit3 figure{margin:0;font-size:14px;font-weight:700;color:#374151;text-align:center}
+.kit3 figure img{display:block;width:100%;aspect-ratio:438/236;object-fit:cover;border-radius:10px;margin-bottom:8px}
+@media (max-width:768px){
+  .dday-box.v3 b{font-size:17px}
+  .dday-box.v3 .sub{font-size:13px}
+  .course .meta .mo-only.reg{display:block;width:100%;white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -253,7 +279,7 @@
           <div>
             <div class="meta">
               <span class="gov"><img src="assets/gov.png" alt=""><span data-f="ministry"></span></span>
-              <span class="pc-only">🛡 정식 등록번호 <span data-f="regNo"></span></span><span class="mo-only">· 자격등록 <span data-f="regNo"></span></span>
+              <span class="pc-only"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>정식 등록번호 <span data-f="regNo"></span></span><span class="mo-only reg">정식 등록번호 <span data-f="regNo"></span></span>
             </div>
             <h4><span data-f="course"></span> <span class="badge-pass">최종 합격</span></h4>
             <p class="mo-only when">응시일 <span data-f="examDate"></span></p>
@@ -271,25 +297,20 @@
           <span class="note">총 4단계 · 신청부터 배송까지</span>
         </div>
 
-        <div class="deadline pc-only">
-          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <div>
-            <small>할인 신청 기한</small>
-            <span class="d" data-f="dday"></span>
-          </div>
-          <div class="mo-only dl-date"><b data-f="deadline"></b><b>까지 할인</b></div>
-          <span class="note">기한 후에도 발급은 가능하지만 10,000원 할인은 적용되지 않아요.</span>
+        <div class="card kit3 pc-only">
+          <div class="kh3"><b>자격증 발급 구성</b><span>자격증 1건당 3종 · 택배비 포함</span></div>
+          <div class="kg3"><figure><img src="assets/cert_frame.jpg" alt="상장형 자격증">상장형</figure><figure><img src="assets/cert_card.jpg" alt="카드형 자격증">카드형</figure><figure><img src="assets/cert_case.jpg" alt="전용 케이스">전용 케이스</figure></div>
         </div>
 
         <!-- 모바일 전용: 쿠폰 적용 신청 영역 (시안) -->
         <div class="mo-only m-pay">
-          <div class="dday-box"><b><em data-f="dday"></em> · <span class="js-dl"></span>까지<br>신청하면 발급비 <span class="hl">10,000원 할인</span></b><span class="sub"><i class="ex">!</i><span>이후에도 발급은 가능하지만 <mark>할인은 적용되지 않아요</mark></span></span></div>
+          <div class="dday-box v3"><div class="dh"><em data-f="dday"></em><span><span class="js-dl"></span>까지 신청 시</span></div><b>발급비 <span class="hl">10,000원 할인</span></b><span class="sub">기한이 지나도 발급은 가능해요. 할인만 적용되지 않아요.</span></div>
           <div class="card"><div class="pay">
             <div class="r"><span>자격증 발급비</span><b class="js-fee">90,000원</b></div>
-            <div class="r js-cprow"><span>학우님 할인쿠폰 (자동 적용)<small class="spu"><span class="js-spu"></span>까지 신청 시</small></span><b class="cp">−10,000원</b></div>
+            <div class="r js-cprow"><span>합격자 할인 (자동 적용)</span><b class="cp">−10,000원</b></div>
             <hr>
             <div class="tot"><span>결제 금액</span><div><s class="js-orig">90,000원</s><strong class="js-total">80,000원</strong></div></div>
-            <div class="chips"><span>상장형 + 카드형</span><span>상장 케이스</span><span>배송비 무료</span></div>
+            <div class="chips"><span>상장형 + 카드형</span><span>전용 케이스</span><span>택배비 포함</span></div>
             <a class="btn-apply" href="issue-coupon.html"><span class="js-total">80,000원</span>으로 발급 신청하기</a>
             <a class="score-link" href="#">합격 성적 확인하기</a>
           </div></div>
@@ -309,13 +330,13 @@
         <div class="card apply">
           <h3>자격증 발급 신청</h3>
           <p>이제 자격증 발급만 남았어요</p>
-          <div class="dday-box"><b><em data-f="dday"></em> · <span class="js-dl"></span>까지<br>신청하면 발급비 <span class="hl">10,000원 할인</span></b><span class="sub"><i class="ex">!</i><span>이후에도 발급은 가능하지만 <mark>할인은 적용되지 않아요</mark></span></span></div>
+          <div class="dday-box v3"><div class="dh"><em data-f="dday"></em><span><span class="js-dl"></span>까지 신청 시</span></div><b>발급비 <span class="hl">10,000원 할인</span></b><span class="sub">기한이 지나도 발급은 가능해요. 할인만 적용되지 않아요.</span></div>
           <div class="pay">
             <div class="r"><span>자격증 발급비</span><b class="js-fee">90,000원</b></div>
-            <div class="r js-cprow"><span>학우님 할인쿠폰 (자동 적용)<small class="spu"><span class="js-spu"></span>까지 신청 시</small></span><b class="cp">−10,000원</b></div>
+            <div class="r js-cprow"><span>합격자 할인 (자동 적용)</span><b class="cp">−10,000원</b></div>
             <hr>
             <div class="tot"><span>결제 금액</span><div><s class="js-orig">90,000원</s><strong class="js-total">80,000원</strong></div></div>
-            <div class="chips"><span>상장형 + 카드형</span><span>상장 케이스</span><span>배송비 무료</span></div>
+            <div class="chips"><span>상장형 + 카드형</span><span>전용 케이스</span><span>택배비 포함</span></div>
             <a class="btn-apply" href="issue-coupon.html"><span class="js-total">80,000원</span>으로 발급 신청하기</a>
             <a class="score-link" href="#">합격 성적 확인하기</a>
           </div>
@@ -334,12 +355,12 @@
         <span>한국직업능력연구원 정식등록 자격증</span>
         <span>공식 협회 발급번호 부여</span>
         <span>상장형 · 카드형 동시 발급</span>
-        <small>* 자격증 발급 시 배송비 무료</small>
+        <small>* 자격증 1건당 상장형 · 카드형 · 전용 케이스, 택배비 포함</small>
       </div>
       <div class="cert-grid">
         <div class="cert"><img src="assets/cert_frame.jpg" alt=""><b>상장형 자격증</b></div>
         <div class="cert"><img src="assets/cert_card.jpg" alt=""><b>카드형 자격증</b></div>
-        <div class="cert"><img src="assets/cert_case.jpg" alt=""><b>전용 상장 케이스</b></div>
+        <div class="cert"><img src="assets/cert_case.jpg" alt=""><b>전용 케이스</b></div>
       </div>
     </div>
   </section>
@@ -429,12 +450,13 @@ if (moCta && inBtn && 'IntersectionObserver' in window) new IntersectionObserver
   const t = document.querySelector('.pass-title');
   const colors = ['#2563eb', '#60a5fa', '#facc15', '#f97316', '#ef4444', '#22c55e', '#a855f7'];
   const fire = () => {
-    const r = t.getBoundingClientRect();
-    const y = Math.min(Math.max((r.top + r.height / 2) / innerHeight, 0.05), 0.9);
-    const x1 = Math.max(r.left / innerWidth, 0.05), x2 = Math.min((r.left + Math.min(r.width, 560)) / innerWidth, 0.95);
-    /* 2026-12-10 제목 시안: 폭죽은 제목 뒤에서 연하게 */
+    const hero = document.querySelector('.pass-hero');
     let fx = window.__kcaFx;
-    if (!fx) { const cv = document.createElement('canvas'); cv.className = 'fx-canvas'; document.body.appendChild(cv); fx = window.__kcaFx = confetti.create(cv, { resize: true, disableForReducedMotion: true }); }
+    if (!fx) { const cv = document.createElement('canvas'); cv.className = 'fx-canvas'; hero.prepend(cv); fx = window.__kcaFx = confetti.create(cv, { resize: true, disableForReducedMotion: true }); }
+    const r = t.getBoundingClientRect(), h = hero.getBoundingClientRect();
+    const y = Math.min(Math.max((r.top + r.height / 2 - h.top) / h.height, 0.03), 0.9);
+    const x1 = Math.max((r.left - h.left) / h.width, 0.05), x2 = Math.min((r.left - h.left + Math.min(r.width, 560)) / h.width, 0.95);
+    /* 2026-12-10 제목 시안: 폭죽은 제목 뒤에서 연하게 */
     const base = { colors };
     fx({ ...base, particleCount: 90, spread: 70, startVelocity: 45, angle: 60, origin: { x: x1, y } });
     fx({ ...base, particleCount: 90, spread: 70, startVelocity: 45, angle: 120, origin: { x: x2, y } });
