@@ -416,7 +416,7 @@ const EXPIRED = /[?&]expired=1/.test(location.search) || (!mq && Date.now() > EN
 left = Math.max(0, left);
 const dl = kst(END), HM = String(dl.getUTCHours()).padStart(2, '0') + ':' + String(dl.getUTCMinutes()).padStart(2, '0');
 PASS.dday = left === 0 ? 'D-Day' : 'D-' + left;
-PASS.deadline = left === 0 ? '오늘 ' + HM : (dl.getUTCMonth() + 1) + '월 ' + dl.getUTCDate() + '일(' + W[dl.getUTCDay()] + ') ' + HM;
+PASS.deadline = left === 0 ? '오늘' : (dl.getUTCMonth() + 1) + '월 ' + dl.getUTCDate() + '일(' + W[dl.getUTCDay()] + ')';
 const sp = kst(START + SUPPORT_HOURS * 3600e3);
 const SUPPORT_UNTIL = (sp.getUTCMonth() + 1) + '월 ' + sp.getUTCDate() + '일(' + W[sp.getUTCDay()] + ') ' + String(sp.getUTCHours()).padStart(2, '0') + ':' + String(sp.getUTCMinutes()).padStart(2, '0');
 /* 기한 박스는 남은 일수와 관계없이 항상 빨간 경고 (2026-12-09 경고강조 시안) */
