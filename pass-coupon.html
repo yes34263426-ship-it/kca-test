@@ -284,6 +284,50 @@
   .rv .foot{border-top:0;padding-top:0}
 }
 </style>
+<style id="direct-pay">
+/* 2026-12-10 바로 결제 시안: 합격 페이지 안에서 발급 신청·결제까지 (발급 신청 페이지로 넘어가지 않음) */
+.ps-dim{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:2147483000;display:none}
+.ps-dim.open{display:block}
+.ps{position:fixed;z-index:2147483001;background:#fff;display:none;flex-direction:column;box-shadow:0 20px 60px rgba(15,23,42,.25)}
+.ps.open{display:flex}
+@media (min-width:769px){.ps{left:50%;top:50%;transform:translate(-50%,-50%);width:560px;max-height:88vh;border-radius:20px}}
+@media (max-width:768px){.ps{left:0;right:0;bottom:0;max-height:90vh;border-radius:20px 20px 0 0}}
+.ps-hd{display:flex;justify-content:space-between;align-items:center;padding:20px 24px 14px;border-bottom:1px solid #eef0f3}
+.ps-hd h3{font-size:19px;font-weight:800}
+.ps-hd button{width:34px;height:34px;border:0;background:#f2f4f7;border-radius:50%;font-size:18px;color:#555c68;cursor:pointer}
+.ps-bd{overflow-y:auto;padding:18px 24px 8px}
+.ps-lb{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 10px;font-size:14px;font-weight:700;color:#191c22}
+.ps-lb span{font-size:12.5px;font-weight:500;color:#8a909b}
+.ps-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #e6e9ef;border-radius:12px;margin-bottom:8px;cursor:pointer;background:#fff}
+.ps-row.main{border:1.5px solid #2563eb;background:#f7faff;cursor:default}
+.ps-row.on{border-color:#2563eb;background:#f7faff}
+.ps-row img{width:56px;height:40px;border-radius:6px;object-fit:cover;flex:none}
+.ps-row .nm{flex:1;min-width:0}
+.ps-row .nm b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps-row .nm small{display:block;margin-top:2px;font-size:12px;color:#8a909b}
+.ps-row .nm small.urg{color:#dc2626}
+.ps-row .pr{text-align:right;flex:none}
+.ps-row .pr s{display:block;font-size:11.5px;color:#9ca3af}
+.ps-row .pr b{font-size:15px;font-weight:800}
+.ps-row .bdg{font-size:11px;font-weight:700;color:#2563eb;background:#eaf1ff;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:1px}
+.ps-ck{width:22px;height:22px;border-radius:6px;border:1.5px solid #cbd5e1;flex:none;display:grid;place-items:center;background:#fff}
+.ps-row.on .ps-ck,.ps-row.main .ps-ck{background:#2563eb;border-color:#2563eb}
+.ps-ck svg{width:13px;height:13px;display:none}
+.ps-row.on .ps-ck svg,.ps-row.main .ps-ck svg{display:block}
+.ps-more{display:block;width:100%;margin:2px 0 6px;padding:10px;border:1px dashed #cbd5e1;border-radius:10px;background:#fff;font-size:13.5px;font-weight:600;color:#555c68;cursor:pointer}
+.ps-kit{margin:14px 0 6px;padding:12px 14px;background:#f5f7fb;border-radius:10px;font-size:13px;color:#555c68;line-height:1.6}
+.ps-kit b{color:#191c22}
+.ps-ft{border-top:1px solid #eef0f3;padding:14px 24px 20px;background:#fff}
+@media (max-width:768px){.ps-hd,.ps-bd,.ps-ft{padding-left:18px;padding-right:18px}.ps-row{gap:10px;padding:11px 12px}.ps-row img{width:46px;height:34px}.ps-row .nm b{font-size:14.5px}.ps-row .nm small{font-size:11.5px;white-space:nowrap}.ps-row .pr b{font-size:14.5px}.ps-tot strong{font-size:24px}.ps-ft{padding-bottom:calc(16px + env(safe-area-inset-bottom))}}
+.ps-sum{display:flex;justify-content:space-between;font-size:13.5px;color:#555c68;margin-bottom:6px}
+.ps-sum .cp{color:#2563eb;font-weight:700}
+.ps-tot{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px}
+.ps-tot span{font-size:15px;font-weight:700}
+.ps-tot strong{font-size:26px;font-weight:800}
+.ps-pay{display:block;width:100%;height:56px;border:0;border-radius:14px;background:#2563eb;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+.ps-note{margin-top:8px;text-align:center;font-size:12px;color:#8a909b}
+.ps-toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#191c22;color:#fff;font-size:14px;padding:12px 18px;border-radius:10px;z-index:2147483002;display:none;white-space:nowrap}
+</style>
 </head>
 <body>
 <div class="test-ribbon">테스트 페이지 · 실제 서비스 화면이 아닙니다</div>
@@ -409,6 +453,26 @@
 <!-- 모바일 전용: 화면 아래 고정 발급 버튼 -->
 <div class="mo-only mo-cta"><a href="issue-coupon.html?c=network"><span class="js-total">80,000원</span>으로 발급 신청하기</a></div>
 
+<div class="ps-dim" id="psDim"></div>
+<div class="ps" id="ps" role="dialog" aria-modal="true" aria-labelledby="psTitle">
+  <div class="ps-hd"><h3 id="psTitle">자격증 발급 신청</h3><button type="button" id="psClose" aria-label="닫기">✕</button></div>
+  <div class="ps-bd">
+    <div class="ps-lb">신청 자격증</div>
+    <div id="psMain"></div>
+    <div class="ps-lb" style="margin-top:16px">함께 신청하기 <span id="psExtraLb"></span></div>
+    <div id="psExtra"></div>
+    <button type="button" class="ps-more" id="psMore"></button>
+    <div class="ps-kit">자격증 1건당 <b>상장형 + 카드형 + 전용 케이스</b> · 택배비 포함</div>
+  </div>
+  <div class="ps-ft">
+    <div class="ps-sum"><span>선택 <b id="psCnt">1건</b> · 정상 발급비</span><span id="psSub">90,000원</span></div>
+    <div class="ps-sum" id="psCpRow"><span>합격자 할인</span><span class="cp" id="psCp">−10,000원</span></div>
+    <div class="ps-tot"><span>최종 결제금액</span><strong id="psTot">80,000원</strong></div>
+    <button type="button" class="ps-pay" id="psPay">80,000원 결제하기</button>
+    <p class="ps-note">다음 화면에서 배송지와 결제 수단을 입력해요</p>
+  </div>
+</div>
+<div class="ps-toast" id="psToast">테스트 페이지입니다. 실제 결제는 되지 않아요.</div>
 <div id="footer"></div>
 
 <script src="common.js?v=4"></script>
@@ -507,6 +571,58 @@ document.querySelectorAll('.rv-nav button').forEach(b => b.addEventListener('cli
   rvGrid.scrollTo({ left: n * rvGrid.clientWidth, behavior: 'smooth' });
 }));
 document.querySelectorAll('[data-src]').forEach(el => el.src = PASS[el.dataset.src]);
+</script>
+<script>
+/* 2026-12-10 바로 결제 시안: 발급 버튼을 누르면 이 페이지 안에서 신청서(시트)가 열림 */
+(function(){
+  var EXP = (typeof EXPIRED !== 'undefined') ? EXPIRED : /[?&]expired=1/.test(location.search);
+  var PRICE = 90000, CP = EXP ? 0 : 10000;
+  var won = function(n){ return n.toLocaleString('ko-KR') + '원'; };
+  var dl = function(d){ if (EXP) return '정상가 발급'; var k = new Date(Date.now() + 9*3600e3 + d*86400e3); var W='일월화수목금토'; return '할인 ' + (k.getUTCMonth()+1) + '.' + k.getUTCDate() + '(' + W[k.getUTCDay()] + ')까지 · ' + (d===0 ? '오늘 마감' : 'D-' + d); };
+  var tick = '<svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg>';
+  var MAIN = { name: (typeof PASS !== 'undefined' ? PASS.course : '네트워크전문가 1급'), img: (typeof PASS !== 'undefined' ? PASS.thumb : 'assets/course_network.jpg') };
+  var EXTRA = [
+    {k:'saenghwal',name:'생활지원사 1급',d:2},
+    {k:'undong',name:'운동처방사 1급',d:1},
+    {k:'chatgpt',name:'ChatGPT활용전문가 1급',d:0},
+    {k:'welldying',name:'웰다잉지도사 1급',d:2},
+    {k:'parkgolf',name:'파크골프지도자 1급',d:1},
+    {k:'sanbul',name:'산불상황관리원 1급',d:1}
+  ];
+  var SHOW = 3, expanded = false;
+  var price = function(){ return '<div class="pr">' + (CP ? '<s>' + won(PRICE) + '</s>' : '') + '<b>' + won(PRICE - CP) + '</b></div>'; };
+  document.getElementById('psMain').innerHTML = '<div class="ps-row main"><span class="ps-ck">' + tick + '</span><img src="' + MAIN.img + '" alt=""><div class="nm"><b>' + MAIN.name + '<span class="bdg">합격</span></b><small>' + (EXP ? '정상가 발급' : '합격자 할인 적용') + '</small></div>' + price() + '</div>';
+  var ex = document.getElementById('psExtra');
+  EXTRA.forEach(function(it, i){
+    var r = document.createElement('div'); r.className = 'ps-row'; r.dataset.i = i; if (i >= SHOW) r.style.display = 'none';
+    r.innerHTML = '<span class="ps-ck">' + tick + '</span><img src="assets/issue_coupon_' + it.k + '.jpg" alt=""><div class="nm"><b>' + it.name + '</b><small class="' + (!EXP && it.d===0 ? 'urg' : '') + '">' + dl(it.d) + '</small></div>' + price();
+    r.addEventListener('click', function(){ r.classList.toggle('on'); calc(); });
+    ex.appendChild(r);
+  });
+  document.getElementById('psExtraLb').textContent = '합격한 자격증 ' + EXTRA.length + '개 더 있어요';
+  var more = document.getElementById('psMore');
+  var setMore = function(){ more.textContent = expanded ? '접기' : '나머지 ' + (EXTRA.length - SHOW) + '개 더 보기'; };
+  more.addEventListener('click', function(){ expanded = !expanded; ex.querySelectorAll('.ps-row').forEach(function(r){ if (+r.dataset.i >= SHOW) r.style.display = expanded ? '' : 'none'; }); setMore(); });
+  setMore();
+  function calc(){
+    var n = 1 + ex.querySelectorAll('.ps-row.on').length;
+    document.getElementById('psCnt').textContent = n + '건';
+    document.getElementById('psSub').textContent = won(PRICE * n);
+    document.getElementById('psCpRow').style.display = CP ? '' : 'none';
+    document.getElementById('psCp').textContent = '−' + won(CP * n);
+    document.getElementById('psTot').textContent = won((PRICE - CP) * n);
+    document.getElementById('psPay').textContent = won((PRICE - CP) * n) + ' 결제하기';
+  }
+  calc();
+  var ps = document.getElementById('ps'), dim = document.getElementById('psDim');
+  var open = function(e){ if (e) e.preventDefault(); ps.classList.add('open'); dim.classList.add('open'); document.body.style.overflow = 'hidden'; };
+  var close = function(){ ps.classList.remove('open'); dim.classList.remove('open'); document.body.style.overflow = ''; };
+  document.querySelectorAll('a[href^="issue-coupon.html"]').forEach(function(a){ a.addEventListener('click', open); });
+  dim.addEventListener('click', close); document.getElementById('psClose').addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  document.getElementById('psPay').addEventListener('click', function(){ var t = document.getElementById('psToast'); t.style.display = 'block'; setTimeout(function(){ t.style.display = 'none'; }, 2200); });
+  if (/[?&]open=1/.test(location.search)) open();
+})();
 </script>
 </body>
 </html>
