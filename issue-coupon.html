@@ -539,6 +539,13 @@ body:not(.expired) .warn{display:none}
 .mc,.mc.on{border:1px solid #e3e8f2!important}
 .mc.on{background:#fbfcff;box-shadow:0 2px 8px rgba(37,99,235,.08)}
 .kset.mo{margin:18px 0 0}
+
+/* ===== 2026-12-10 정상가 안내 공지 (티켓 아래 한 줄) ===== */
+.pnote{display:flex;align-items:flex-start;gap:7px;margin:12px 2px 4px;font-size:14px;line-height:1.55;color:#6b7280;word-break:keep-all}
+.pnote svg{flex:none;margin-top:3px;color:#9ca3af}
+.pnote b{color:#374151;font-weight:700}
+body.expired .pnote{display:none}
+@media (max-width:900px){.pnote{margin:12px 2px 2px;font-size:13px}.pnote svg{margin-top:2px}}
 </style>
 </head>
 <body>
@@ -592,9 +599,10 @@ body:not(.expired) .warn{display:none}
           <div class="r">
             <span class="pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>할인 기간</span>
             <div class="big">합격 후 3일</div>
-            <div class="bsub">자격증별 합격일 기준<i>·</i>이후엔 정상가 발급</div>
+            <div class="bsub">자격증별 합격일 기준</div>
           </div>
         </div>
+        <p class="pnote"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg><span>합격 후 3일이 지나면 할인 없이 정상가 <b>90,000원</b>으로 발급됩니다. 발급 신청은 기간 제한 없이 언제든 가능해요.</span></p>
         <div class="warn"><i>!</i><span>합격 후 <b>3일 안에</b> 신청하면 자격증 1건당 <b>10,000원</b>이 할인됩니다. 이후에도 발급은 가능해요.</span></div>
         <div class="cnt2"><label class="allchk js-all"><span class="chk"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg></span>전체 선택</label><span class="ok2"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M2 7.5l3.2 3L12 3.5"/></svg>신청 가능 <b>7건</b></span></div>
         <ul class="list" id="pcList"></ul>
@@ -641,6 +649,7 @@ body:not(.expired) .warn{display:none}
         <div class="bsub">합격일 기준</div>
       </div>
     </div>
+    <p class="pnote"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg><span>합격 후 3일이 지나면 할인 없이 정상가 <b>90,000원</b>으로 발급됩니다. 발급 신청은 기간 제한 없이 언제든 가능해요.</span></p>
     <div class="mcount"><span>신청 가능 7건</span><label class="allchk js-all"><span class="chk"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg></span>전체 선택</label></div>
     <ul class="mlist" id="mList"></ul>
     <div class="kset mo">
