@@ -345,6 +345,22 @@
 .pay .kit3-note{margin:8px 0 20px;text-align:center;font-size:12.5px;color:#6b7280}
 @media (max-width:768px){.pay .kit3{gap:6px}.pay .kit3 figcaption{font-size:12.5px}}
 </style>
+<style id="kitbig">
+/* 2026-12-10 B안: PC 왼쪽 빈 공간에 실물 사진 크게, 오른쪽 카드는 글자 칩 */
+.card.kitbig{margin-top:16px;padding:26px 28px 28px}
+.kitbig .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.kitbig .hd b{font-size:18px;font-weight:800;color:var(--text)}
+.kitbig .hd span{font-size:14px;color:var(--text-3)}
+.kitbig .kb-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kitbig figure{margin:0}
+.kitbig img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px}
+.kitbig figcaption{margin-top:10px;display:flex;flex-direction:column;gap:2px}
+.kitbig figcaption b{font-size:16px;font-weight:800;color:var(--text)}
+.kitbig figcaption span{font-size:13.5px;color:var(--text-3)}
+.pay .chips + .why{margin-top:0}
+.card.kitbig{margin-top:16px;margin-bottom:0}
+.pass-grid>aside.side{position:relative;top:0}
+</style>
 </head>
 <body>
 <div class="test-ribbon">테스트 페이지 · 실제 서비스 화면이 아닙니다</div>
@@ -378,6 +394,15 @@
           
         </div>
 
+        <!-- B안: PC 왼쪽 빈 공간에 받게 될 실물 크게 -->
+        <div class="card kitbig pc-only">
+          <div class="hd"><b>받게 될 자격증 실물</b><span>자격증 1건당 3종 모두 발송 · 택배비 포함</span></div>
+          <div class="kb-g">
+            <figure><img src="assets/cert_frame.jpg" alt="상장형 자격증"><figcaption><b>상장형</b><span>액자용 정식 자격증</span></figcaption></figure>
+            <figure><img src="assets/cert_card.jpg?v=2" alt="카드형 자격증"><figcaption><b>카드형</b><span>지갑에 넣는 휴대용</span></figcaption></figure>
+            <figure><img src="assets/cert_case.jpg" alt="전용 케이스"><figcaption><b>전용 케이스</b><span>보관용 고급 케이스</span></figcaption></figure>
+          </div>
+        </div>
         <div class="card steps2 pc-only">
           <div class="hd"><b>발급 절차</b><span>총 4단계 · 신청부터 배송까지</span></div>
           <ol>
@@ -424,7 +449,7 @@
             <div class="r js-cprow"><span>합격자 할인 (자동 적용)</span><b class="cp">−10,000원</b></div>
             <hr>
             <div class="tot"><span>결제 금액</span><div><s class="js-orig">90,000원</s><strong class="js-total">80,000원</strong></div></div>
-            <div class="kit3"><figure><img src="assets/cert_frame.jpg" alt="상장형 자격증"><figcaption>상장형</figcaption></figure><figure><img src="assets/cert_card.jpg?v=2" alt="카드형 자격증"><figcaption>카드형</figcaption></figure><figure><img src="assets/cert_case.jpg" alt="전용 케이스"><figcaption>전용 케이스</figcaption></figure></div><p class="kit3-note">3종 모두 발송 · 택배비 포함</p>
+            <div class="chips"><span>상장형 + 카드형</span><span>전용 케이스</span><span>택배비 포함</span></div>
             <ul class="why"><li>한국직업능력연구원 정식등록 자격증</li><li>협회 발급번호 부여 · 자격 진위 확인 가능</li><li>이력서 자격 사항에 바로 기재</li></ul>
             <a class="btn-apply" href="issue-coupon.html?c=network"><span class="js-total">80,000원</span>으로 발급 신청하기</a>
             <a class="score-link" href="#">합격 성적 확인하기</a>
