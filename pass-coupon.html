@@ -222,6 +222,12 @@
 .dday-box.done{background:#f3f6fd;border-color:#bcd0f5}
 .dday-box.done b .hl2{color:#2563eb}
 .dday-box.done .sub{color:#4b5563;font-weight:600;border-top-color:#c9d6f0}
+
+/* ===== 2026-12-10 합격 제목 시안: 남색 제목 + 파란 이름, 폭죽은 제목 뒤 연하게 ===== */
+.pass-title{position:relative;z-index:3;color:#1b2a4a}
+.pass-title .nm{color:#2563eb}
+.pass-hero .sec-label{position:relative;z-index:3}
+.fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:.45}
 </style>
 </head>
 <body>
@@ -234,7 +240,7 @@
     <div class="wrap pass-grid">
       <div>
         <p class="sec-label">시험 합격 확인</p>
-        <h1 class="pass-title">축하합니다, <span data-f="name"></span>님</h1>
+        <h1 class="pass-title">축하합니다, <span class="nm"><span data-f="name"></span>님</span></h1>
         <p class="mo-only lead">이제 자격증 발급만 남았어요</p>
 
         <div class="row-head">
@@ -426,10 +432,13 @@ if (moCta && inBtn && 'IntersectionObserver' in window) new IntersectionObserver
     const r = t.getBoundingClientRect();
     const y = Math.min(Math.max((r.top + r.height / 2) / innerHeight, 0.05), 0.9);
     const x1 = Math.max(r.left / innerWidth, 0.05), x2 = Math.min((r.left + Math.min(r.width, 560)) / innerWidth, 0.95);
-    const base = { colors, zIndex: 9999, disableForReducedMotion: true };
-    confetti({ ...base, particleCount: 90, spread: 70, startVelocity: 45, angle: 60, origin: { x: x1, y } });
-    confetti({ ...base, particleCount: 90, spread: 70, startVelocity: 45, angle: 120, origin: { x: x2, y } });
-    setTimeout(() => confetti({ ...base, particleCount: 120, spread: 120, startVelocity: 35, origin: { x: (x1 + x2) / 2, y: Math.max(y - 0.05, 0.05) }, scalar: 1.1 }), 350);
+    /* 2026-12-10 제목 시안: 폭죽은 제목 뒤에서 연하게 */
+    let fx = window.__kcaFx;
+    if (!fx) { const cv = document.createElement('canvas'); cv.className = 'fx-canvas'; document.body.appendChild(cv); fx = window.__kcaFx = confetti.create(cv, { resize: true, disableForReducedMotion: true }); }
+    const base = { colors };
+    fx({ ...base, particleCount: 90, spread: 70, startVelocity: 45, angle: 60, origin: { x: x1, y } });
+    fx({ ...base, particleCount: 90, spread: 70, startVelocity: 45, angle: 120, origin: { x: x2, y } });
+    setTimeout(() => fx({ ...base, particleCount: 120, spread: 120, startVelocity: 35, origin: { x: (x1 + x2) / 2, y: Math.max(y - 0.05, 0.05) }, scalar: 1.1 }), 350);
   };
   if (document.readyState === 'complete') setTimeout(fire, 300); else addEventListener('load', () => setTimeout(fire, 300));
 })();
