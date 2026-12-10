@@ -479,6 +479,17 @@ body.expired .ticket .tt em,body.expired .mt .tt em{color:#93c5fd}
 body.expired .price .cp s,body.expired .mc .bot .cp s,body.expired .spt,body.expired .pay2 .row.sup,body.expired .nudge,body.expired .js-mcp{display:none!important}
 body.expired .warn{background:#f3f6fd;border-color:#d6e0f5}
 body.expired .warn i{border-color:#2563eb;color:#2563eb}
+
+/* ===== 2026-12-10 쿠폰 시안 (오른쪽: 할인 기간 합격 후 3일) ===== */
+.ticket .r{width:330px}
+.ticket .pill,.mt .pill{display:inline-flex;align-items:center;gap:4px;background:#fcd34d;color:#0f1f4d;border-radius:999px;font-weight:800;white-space:nowrap}
+.ticket .pill{font-size:14px;padding:6px 16px}
+.ticket .big{margin-top:10px;font-size:40px;font-weight:800;color:#fcd34d;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.ticket .bsub{margin-top:8px;font-size:13.5px;color:#c9d3e8;white-space:nowrap}
+.ticket .bsub i{font-style:normal;margin:0 6px;opacity:.7}
+.mt .pill{font-size:10.5px;padding:3px 9px}
+.mt .big{margin-top:6px;font-size:19px;font-weight:800;color:#fcd34d;letter-spacing:-.03em;white-space:nowrap}
+.mt .bsub{margin-top:3px;font-size:11px;color:#c9d3e8;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -530,9 +541,9 @@ body.expired .warn i{border-color:#2563eb;color:#2563eb}
             <div class="ds">유가은 학우님 전용<i>·</i>자격증 1건당 발급비 <s>90,000원</s> → <b>80,000원</b><i>·</i>결제 시 자동 적용</div>
           </div>
           <div class="r">
-            <div class="amt">-10,000<small>원</small></div>
-            <div class="exp">할인 기간</div>
-            <div class="due">자격증별 합격 후 3일 이내</div>
+            <span class="pill">⏰ 할인 기간</span>
+            <div class="big">합격 후 3일</div>
+            <div class="bsub">자격증별 합격일 기준<i>·</i>기간 지나면 종료</div>
           </div>
         </div>
         <div class="warn"><i>!</i><span>합격 후 <b>3일 안에</b> 신청하면 자격증 1건당 <b>10,000원</b>이 할인됩니다. 이후에도 발급은 가능해요.</span></div>
@@ -574,9 +585,9 @@ body.expired .warn i{border-color:#2563eb;color:#2563eb}
         <div class="ds">1건당 <s>90,000원</s> → <b>80,000원</b></div>
       </div>
       <div class="r">
-        <div class="amt">-10,000<small>원</small></div>
-        <div class="exp">할인 기간</div>
-        <span class="due">합격 후 3일</span>
+        <span class="pill">⏰ 할인 기간</span>
+        <div class="big">합격 후 3일</div>
+        <div class="bsub">합격일 기준</div>
       </div>
     </div>
     <div class="kit mkit"><div class="h"><span>자격증 발급 구성</span><em>상장형 + 카드형 2종 함께 발급</em></div><div class="ph"><figure><img src="assets/cert_frame.jpg" alt="상장형 자격증">상장형</figure><figure><img src="assets/cert_card.jpg" alt="카드형 자격증">카드형</figure><figure><img src="assets/cert_case.jpg" alt="상장 전용 케이스">전용 케이스</figure></div><p>상장형 자격증 전용 케이스 제공 · 발급비 외 추가 비용 없음</p></div>
