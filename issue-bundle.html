@@ -481,6 +481,13 @@ body{letter-spacing:-.01em}
 .mbar .a b.hint{color:#c2410c}
 .test-tag{position:fixed;right:12px;bottom:12px;z-index:999;background:#111827;color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;opacity:.85}
 @media (max-width:900px){.test-tag{bottom:auto;top:8px;right:8px;font-size:11px}}
+
+/* ===== 2026-12-10 할인 종료 화면 ===== */
+body.expired .ticket{background:#1e2b4d}
+body.expired .ticket .tt em,body.expired .mt .tt em{color:#93c5fd}
+body.expired .price .cp s,body.expired .mc .bot .cp s,body.expired .spt,body.expired .pay2 .row.sup,body.expired .nudge,body.expired .js-mcp{display:none!important}
+body.expired .warn{background:#f3f6fd;border-color:#d6e0f5}
+body.expired .warn i{border-color:#2563eb;color:#2563eb}
 </style>
 </head>
 <body>
@@ -598,6 +605,8 @@ body{letter-spacing:-.01em}
 
 <script>
 (function(){
+  /* 2026-12-10 할인 종료 화면: 합격 후 72시간이 지났거나 ?expired=1 이면 할인 없이 정상가 + '지금도 발급 가능' 안내 */
+  var EXPIRED=(function(){if(/[?&]expired=1/.test(location.search))return true;try{var s0=+localStorage.getItem('kca_coupon_start_v1');return !!s0&&Date.now()>s0+72*3600e3}catch(e){return false}})();
   var IMG='assets/issue_coupon_';
   var items=[
     {k:'saenghwal',gov:'보건복지부',reg:'2022-003023',name:'생활지원사 1급',d:3},
@@ -608,7 +617,7 @@ body{letter-spacing:-.01em}
     {k:'parkgolf',gov:'문화체육관광부',reg:'2026-001175',name:'파크골프지도자 1급',d:5},
     {k:'sanbul',gov:'산림청',reg:'2024-002395',name:'산불상황관리원 1급',d:5}
   ];
-  var PRICE=90000,COUPON=10000;
+  var PRICE=90000,COUPON=EXPIRED?0:10000;
   var won=function(n){return n.toLocaleString('ko-KR')+'원'};
   var gov='<svg class="gov" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#fff"/><path d="M1 10a9 9 0 0 1 18 0a4.5 4.5 0 0 1-9 0a4.5 4.5 0 0 0-9 0z" fill="#cd2e3a"/><path d="M1 10a9 9 0 0 0 18 0a4.5 4.5 0 0 1-9 0a4.5 4.5 0 0 0-9 0z" fill="#0047a0"/></svg>';
   var shield='<svg viewBox="0 0 16 16" fill="none" stroke="#2563eb" stroke-width="1.5"><path d="M8 1.5l5.5 2v4.2c0 3.2-2.3 5.6-5.5 6.8-3.2-1.2-5.5-3.6-5.5-6.8V3.5z"/></svg>';
@@ -660,6 +669,18 @@ body{letter-spacing:-.01em}
     if(e.target.closest('.js-apply')){alert('테스트 페이지입니다. 실제 발급 신청은 진행되지 않습니다.')}
   });
   render();
+  if(EXPIRED){
+    document.body.classList.add('expired');
+    document.querySelectorAll('.ticket').forEach(function(t){
+      t.querySelector('.l').innerHTML='<span class="tag">할인 기간 종료</span><div class="tt">할인 기간은 끝났지만 <em>지금도 발급할 수 있어요</em></div><div class="ds">유가은 학우님<i>·</i>자격증 1건당 정상 발급비 <b>90,000원</b><i>·</i>상장형 + 카드형 2종 그대로 발급</div>';
+      t.querySelector('.r').innerHTML='<div class="amt">90,000<small>원</small></div><div class="exp">자격증 1건당 발급비</div><div class="due">기간 제한 없이 신청 가능</div>';
+    });
+    document.querySelectorAll('.mt').forEach(function(t){
+      t.querySelector('.l').innerHTML='<span class="tag">할인 기간 종료</span><div class="tt"><em>지금도 발급 가능</em>해요</div><div class="ds">1건당 정상 발급비 90,000원</div>';
+      t.querySelector('.r').innerHTML='<div class="amt">90,000<small>원</small></div><div class="exp">1건당 발급비</div><span class="due">언제든 신청</span>';
+    });
+    document.querySelectorAll('.warn span').forEach(function(w){w.innerHTML='묶음 할인 기간(합격 후 3일)은 끝났어요. 지금 신청해도 자격증은 <b>정상 발급</b>됩니다.'});
+  }
   // 합격 시점(테스트: 첫 방문 시각)부터 3일(72시간) 뒤 소멸
   function tickTimer(){
     var now=Date.now(),kst=new Date(now+9*3600e3);
