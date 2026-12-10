@@ -620,13 +620,13 @@ body.expired .warn i{border-color:#2563eb;color:#2563eb}
     li.innerHTML='<div class="th"><img src="'+IMG+it.k+'.jpg" alt="'+it.name+'"></div>'+
       '<div class="info"><div class="name">'+it.name+'<span class="ok">발급 가능</span></div>'+
       '<div class="meta2"><b>'+it.gov+'</b><span>정식 등록번호 '+it.reg+'</span></div></div>'+
-      '<div class="price"><span class="dl '+(it.d<=1?'urg':'nor')+'">'+clock+'신청 기한 '+dlText(it.d)+'</span><div class="cp"><s>'+won(PRICE)+'</s>'+won(PRICE-COUPON)+'</div><div class="spt">'+won(COUPON)+' 지원 적용</div></div>'+
+      '<div class="price"><span class="dl '+(EXPIRED?'nor':(it.d<=1?'urg':'nor'))+'">'+(EXPIRED?'정상가 발급':clock+'할인 기한 '+dlText(it.d))+'</span><div class="cp"><s>'+won(PRICE)+'</s>'+won(PRICE-COUPON)+'</div><div class="spt">'+won(COUPON)+' 지원 적용</div></div>'+
       '<span class="chk">'+tick+'</span>';
     pc.appendChild(li);
     var mc=document.createElement('li');mc.className='mc';mc.dataset.i=i;
     mc.innerHTML='<div class="top"><div class="th"><img src="'+IMG+it.k+'.jpg" alt="'+it.name+'"></div>'+
       '<div class="info"><div class="meta">'+gov+'<span>'+it.gov+'</span></div><div class="name">'+it.name+'</div>'+
-      '<div class="sub">등록번호 <b>'+it.reg+'</b><br>신청 기한 <span class="'+(urg?'urg':'')+'"><b>'+dlText(it.d)+'</b></span></div></div>'+
+      '<div class="sub">등록번호 <b>'+it.reg+'</b><br>'+(EXPIRED?'정상가 발급':'할인 기한 <span class="'+(urg?'urg':'')+'"><b>'+dlText(it.d)+'</b></span>')+'</div></div>'+
       '<span class="chk">'+tick+'</span></div>'+
       '<div class="bot"><span class="lab">자격 취득 비용<small>상장형+카드형 2종</small></span><div><div class="cp"><s>'+won(PRICE)+'</s>'+won(PRICE-COUPON)+'</div><div class="spt">'+won(COUPON)+' 지원 적용</div></div></div>';
     m.appendChild(mc);
@@ -645,7 +645,7 @@ body.expired .warn i{border-color:#2563eb;color:#2563eb}
     document.querySelectorAll('.js-dis').forEach(function(e){e.textContent=won(dis)});
     document.querySelectorAll('.js-cname').forEach(function(e){e.textContent=n>1?'발급 지원금 10,000원 × '+n+'건':'발급 지원금 10,000원'});
     document.querySelectorAll('.js-apply').forEach(function(e){e.classList.toggle('disabled',!n)});
-    document.querySelectorAll('.per').forEach(function(e){e.style.visibility=n?'visible':'hidden'});
+    document.querySelectorAll('.per').forEach(function(e){if(EXPIRED)e.textContent='1건당 90,000원';e.style.visibility=n?'visible':'hidden'});
     document.querySelectorAll('.js-all').forEach(function(e){e.classList.toggle('on',n===items.length)});
   }
   document.addEventListener('click',function(e){
