@@ -587,7 +587,7 @@ document.querySelectorAll('[data-src]').forEach(el => el.src = PASS[el.dataset.s
   var EXP = (typeof EXPIRED !== 'undefined') ? EXPIRED : /[?&]expired=1/.test(location.search);
   var PRICE = 90000, CP = EXP ? 0 : 10000;
   var won = function(n){ return n.toLocaleString('ko-KR') + '원'; };
-  var dl = function(d){ if (EXP) return '정상가 발급'; var k = new Date(Date.now() + 9*3600e3 + d*86400e3); var W='일월화수목금토'; return '할인 ' + (k.getUTCMonth()+1) + '.' + k.getUTCDate() + '(' + W[k.getUTCDay()] + ')까지 · ' + (d===0 ? '오늘 마감' : 'D-' + d); };
+  var dl = function(d){ if (EXP) return '카드형 + 상장형 함께 발급'; var k = new Date(Date.now() + 9*3600e3 + d*86400e3); var W='일월화수목금토'; return '할인 ' + (k.getUTCMonth()+1) + '.' + k.getUTCDate() + '(' + W[k.getUTCDay()] + ')까지 · ' + (d===0 ? '오늘 마감' : 'D-' + d); };
   var tick = '<svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3"><path d="M4 10.5l4 4 8-9"/></svg>';
   var MAIN = { name: (typeof PASS !== 'undefined' ? PASS.course : '네트워크전문가 1급'), img: (typeof PASS !== 'undefined' ? PASS.thumb : 'assets/course_network.jpg') };
   var EXTRA = [
