@@ -39,9 +39,15 @@ function putDate(s){const parts=s.trim().match(/^(\d{4})\D+(\d{1,2})\D+(\d{1,2})
  const nums=parts?parts.slice(1):[n.slice(0,4),n.slice(4,6),n.slice(6)];fields.forEach((f,i)=>f.value=nums[i].padStart(widths[i],'0'));result.hidden=true;check(true);return true}
 fields.forEach((f,i)=>{
  f.addEventListener('focus',()=>f.select());f.addEventListener('click',()=>f.select());
+ f.addEventListener('beforeinput',e=>{
+  if(e.inputType.startsWith('insert')&&e.data){
+   if(!digits(e.data)){e.preventDefault();return}
+   if(f.value.length===widths[i]&&f.selectionStart===f.selectionEnd)f.select();
+  }
+ });
  f.addEventListener('paste',e=>{const s=e.clipboardData.getData('text');if(putDate(s)){e.preventDefault();return}if(digits(s).length>widths[i]||!digits(s)){e.preventDefault();result.hidden=true;hint.dataset.state='error';hint.textContent='생년월일을 숫자 8자리로 입력해 주세요.';}});
  f.addEventListener('input',e=>{result.hidden=true;if(e.data&&digits(e.data).length===8&&putDate(e.data))return;
- f.value=digits(f.value).slice(0,widths[i]);check();if(i<2&&f.value.length===widths[i]&&f.getAttribute('aria-invalid')!=='true'&&e.inputType!=='deleteContentBackward')focusAt(i+1)});
+ const raw=digits(f.value);f.value=raw.length>widths[i]&&e.data?digits(e.data).slice(0,widths[i]):raw.slice(0,widths[i]);check();if(i<2&&f.value.length===widths[i]&&f.getAttribute('aria-invalid')!=='true'&&e.inputType!=='deleteContentBackward')focusAt(i+1)});
  f.addEventListener('blur',()=>{if(i&&f.value.length===1)f.value=f.value.padStart(2,'0');check()});
  f.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!f.value&&i>0){e.preventDefault();focusAt(i-1)}if(e.key==='Enter'){e.preventDefault();f.blur();confirmDate()}});
 });
