@@ -201,7 +201,7 @@ document.querySelector('.price p:first-child b').textContent=feeText;
 document.querySelector('.price .total strong').textContent=feeText;
 document.querySelector('.passDock strong').textContent=feeText;
 el('apply').disabled=el('passDockAction').disabled=!passedCode;
-el('apply').onclick=el('passDockAction').onclick=()=>{if(!passedCode)return;const mobile=window.matchMedia('(max-width:990px)').matches;const dest=new URL(mobile?'issue-hybrid-event-261231.html':'issue-mobile-pick.html',location.href);dest.searchParams.set('v',mobile?'standard-3d-270101':'wide-standard-270101');dest.searchParams.set('from','pass');dest.searchParams.set('eligible',issueCount);dest.searchParams.set('kit','standard');if(new URLSearchParams(location.search).get('empty')==='1')dest.searchParams.set('empty','1');dest.hash='picked='+passedCode;location.assign(dest.href)};
+el('apply').onclick=el('passDockAction').onclick=()=>{if(!passedCode)return;const mobile=window.matchMedia('(max-width:990px)').matches;const dest=new URL(mobile?'issue-hybrid-event-261231.html':'issue-pc-checkout-270101.html',location.href);dest.searchParams.set('v',mobile?'standard-3d-270101':'checkout-270101');dest.searchParams.set('from','pass');dest.searchParams.set('eligible',issueCount);dest.searchParams.set('kit','standard');if(new URLSearchParams(location.search).get('empty')==='1')dest.searchParams.set('empty','1');dest.hash='picked='+passedCode;location.assign(dest.href)};
 
 const vm=el('videoModal'), player=el('videoModalPlayer');
 function clearVideo(){vm.classList.remove('active');player.pause();player.removeAttribute('src');player.load()}
